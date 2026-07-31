@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="design_doc_mode" content="canvas"><title>Header Texture Options</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Archivo,system-ui,sans-serif;background:#eceef4}
+a{color:#2f6bff}a:hover{color:#0a004f}
+.cap{position:absolute;width:440px;white-space:nowrap;font:900 13px/1 Archivo;letter-spacing:.18em;text-transform:uppercase;color:#0a004f}
+.capsub{position:absolute;width:420px;font:700 11px/1.4 Archivo;color:#5c6480}
+.shell{position:absolute;width:390px;background:#f7f8fb;border-radius:30px;overflow:hidden;box-shadow:0 18px 44px rgba(10,0,79,.16)}
+.hdr{position:relative;height:116px}
+.hsvg{position:absolute;inset:0;width:100%;height:100%}
+.hz{position:relative;z-index:10}
+.sbar{height:48px;padding:0 28px 6px;display:flex;align-items:flex-end;justify-content:space-between;color:#fff}
+.sbar .t{font:600 15px/1 Archivo;letter-spacing:-.01em}
+.ind{display:flex;align-items:center;gap:6px}
+.toprow{padding:0 24px;margin-top:-2px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.min0{min-width:0}
+.htitle{font:900 italic 24px/1 Archivo;text-transform:uppercase;color:#fff;letter-spacing:-.025em}
+.hsub{font:700 10px/1 Archivo;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:6px}
+.prof{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:17px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);font:900 10px/1 Archivo;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.body{padding:16px;min-height:118px}
+.stub{height:56px;border-radius:18px;background:#fff;border:1.5px solid #0a004f}
+.stub2{height:40px;border-radius:14px;background:#fff;border:1.5px solid #e5e9f2;margin-top:10px}
+</style></head><body>
+<div class="cap" style="left:60px;top:44px">1 · Concentric arcs</div>
+<div class="capsub" style="left:60px;top:66px">Two hairline circles bleeding off the top-right.</div>
+<div class="shell" style="left:60px;top:102px">
+  <div class="hdr">
+    <svg class="hsvg" viewBox="0 0 390 116" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <clipPath id="clip-o1"><path d="M0,0 H390 V98 L0,110 Z"/></clipPath>
+        
+        <radialGradient id="rg-o1" cx="0.85" cy="0.05" r="0.95"><stop offset="0" stop-color="#2f6bff" stop-opacity="0.95"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="fd-o1" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#0a004f" stop-opacity="0"/><stop offset="0.6" stop-color="#0a004f"/></linearGradient>
+      </defs>
+      <g clip-path="url(#clip-o1)">
+        <rect width="390" height="116" fill="#0a004f"/>
+        <g stroke="#7ea2ff" fill="none" opacity="0.42"><circle cx="330" cy="34" r="96" stroke-width="1.2"/><circle cx="330" cy="34" r="56" stroke-width="1.2"/></g>
+        <rect width="390" height="116" fill="url(#fd-o1)"/>
+        <rect width="390" height="116" fill="url(#rg-o1)" opacity="0.45"/>
+        <polygon points="0,107 390,95 390,98 0,110" fill="#2f6bff"/>
+      </g>
+    </svg>
+    <div class="hz">
+      <div class="sbar">
+  <span class="t">9:41</span>
+  <div class="ind">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.5" width="3" height="7.5" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity="0.35"/></svg>
+    <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 2.2c2.6 0 5 1 6.8 2.6l1.4-1.6A12 12 0 0 0 8.5.2 12 12 0 0 0 .3 3.2l1.4 1.6A10 10 0 0 1 8.5 2.2Z"/><path d="M8.5 6c1.5 0 2.9.6 3.9 1.5l1.4-1.5A8 8 0 0 0 8.5 3.8 8 8 0 0 0 3.2 6l1.4 1.5A5.6 5.6 0 0 1 8.5 6Z"/><path d="M8.5 9.4 11 7a3.6 3.6 0 0 0-5 0l2.5 2.4Z"/></svg>
+    <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.6" height="5" rx="0.8" fill="currentColor" opacity="0.4"/></svg>
+  </div>
+</div>
+      <div class="toprow">
+        <div class="min0"><h1 class="htitle">Home</h1><p class="hsub">Dashboard</p></div>
+        <span class="prof"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>My Profile</span>
+      </div>
+    </div>
+  </div>
+  <div class="body"><div class="stub"></div><div class="stub2"></div></div>
+</div>
+<div class="cap" style="left:530px;top:44px">2 · Diagonal pinstripes</div>
+<div class="capsub" style="left:530px;top:66px">Fine 45° rules; the navy fade thins them to the left.</div>
+<div class="shell" style="left:530px;top:102px">
+  <div class="hdr">
+    <svg class="hsvg" viewBox="0 0 390 116" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <clipPath id="clip-o2"><path d="M0,0 H390 V98 L0,110 Z"/></clipPath>
+        <pattern id="px-o2" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)"><rect width="1.2" height="13" fill="#7ea2ff"/></pattern>
+        <radialGradient id="rg-o2" cx="0.85" cy="0.05" r="0.95"><stop offset="0" stop-color="#2f6bff" stop-opacity="0.95"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="fd-o2" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#0a004f" stop-opacity="0"/><stop offset="0.6" stop-color="#0a004f"/></linearGradient>
+      </defs>
+      <g clip-path="url(#clip-o2)">
+        <rect width="390" height="116" fill="#0a004f"/>
+        <rect width="390" height="116" fill="url(#px-o2)" opacity="0.5"/>
+        <rect width="390" height="116" fill="url(#fd-o2)"/>
+        <rect width="390" height="116" fill="url(#rg-o2)" opacity="0.45"/>
+        <polygon points="0,107 390,95 390,98 0,110" fill="#2f6bff"/>
+      </g>
+    </svg>
+    <div class="hz">
+      <div class="sbar">
+  <span class="t">9:41</span>
+  <div class="ind">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.5" width="3" height="7.5" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity="0.35"/></svg>
+    <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 2.2c2.6 0 5 1 6.8 2.6l1.4-1.6A12 12 0 0 0 8.5.2 12 12 0 0 0 .3 3.2l1.4 1.6A10 10 0 0 1 8.5 2.2Z"/><path d="M8.5 6c1.5 0 2.9.6 3.9 1.5l1.4-1.5A8 8 0 0 0 8.5 3.8 8 8 0 0 0 3.2 6l1.4 1.5A5.6 5.6 0 0 1 8.5 6Z"/><path d="M8.5 9.4 11 7a3.6 3.6 0 0 0-5 0l2.5 2.4Z"/></svg>
+    <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.6" height="5" rx="0.8" fill="currentColor" opacity="0.4"/></svg>
+  </div>
+</div>
+      <div class="toprow">
+        <div class="min0"><h1 class="htitle">Home</h1><p class="hsub">Dashboard</p></div>
+        <span class="prof"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>My Profile</span>
+      </div>
+    </div>
+  </div>
+  <div class="body"><div class="stub"></div><div class="stub2"></div></div>
+</div>
+<div class="cap" style="left:1000px;top:44px">3 · Contour arcs</div>
+<div class="capsub" style="left:1000px;top:66px">Nested sweeps from the bottom-right — topographic.</div>
+<div class="shell" style="left:1000px;top:102px">
+  <div class="hdr">
+    <svg class="hsvg" viewBox="0 0 390 116" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <clipPath id="clip-o3"><path d="M0,0 H390 V98 L0,110 Z"/></clipPath>
+        
+        <radialGradient id="rg-o3" cx="0.85" cy="0.05" r="0.95"><stop offset="0" stop-color="#2f6bff" stop-opacity="0.95"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="fd-o3" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#0a004f" stop-opacity="0"/><stop offset="0.6" stop-color="#0a004f"/></linearGradient>
+      </defs>
+      <g clip-path="url(#clip-o3)">
+        <rect width="390" height="116" fill="#0a004f"/>
+        <g stroke="#7ea2ff" fill="none" opacity="0.45" stroke-width="1.2"><path d="M390 -6C300 12 240 56 220 116"/><path d="M390 26C324 42 278 78 262 116"/><path d="M390 58C348 70 316 92 302 116"/><path d="M390 86C366 94 350 104 342 116"/></g>
+        <rect width="390" height="116" fill="url(#fd-o3)"/>
+        <rect width="390" height="116" fill="url(#rg-o3)" opacity="0.45"/>
+        <polygon points="0,107 390,95 390,98 0,110" fill="#2f6bff"/>
+      </g>
+    </svg>
+    <div class="hz">
+      <div class="sbar">
+  <span class="t">9:41</span>
+  <div class="ind">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.5" width="3" height="7.5" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity="0.35"/></svg>
+    <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 2.2c2.6 0 5 1 6.8 2.6l1.4-1.6A12 12 0 0 0 8.5.2 12 12 0 0 0 .3 3.2l1.4 1.6A10 10 0 0 1 8.5 2.2Z"/><path d="M8.5 6c1.5 0 2.9.6 3.9 1.5l1.4-1.5A8 8 0 0 0 8.5 3.8 8 8 0 0 0 3.2 6l1.4 1.5A5.6 5.6 0 0 1 8.5 6Z"/><path d="M8.5 9.4 11 7a3.6 3.6 0 0 0-5 0l2.5 2.4Z"/></svg>
+    <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.6" height="5" rx="0.8" fill="currentColor" opacity="0.4"/></svg>
+  </div>
+</div>
+      <div class="toprow">
+        <div class="min0"><h1 class="htitle">Home</h1><p class="hsub">Dashboard</p></div>
+        <span class="prof"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>My Profile</span>
+      </div>
+    </div>
+  </div>
+  <div class="body"><div class="stub"></div><div class="stub2"></div></div>
+</div>
+<div class="cap" style="left:60px;top:400px">4 · Vertical rules</div>
+<div class="capsub" style="left:60px;top:422px">Evenly spaced verticals — very quiet behind the type.</div>
+<div class="shell" style="left:60px;top:458px">
+  <div class="hdr">
+    <svg class="hsvg" viewBox="0 0 390 116" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <clipPath id="clip-o4"><path d="M0,0 H390 V98 L0,110 Z"/></clipPath>
+        <pattern id="px-o4" width="15" height="15" patternUnits="userSpaceOnUse"><rect width="1.2" height="15" fill="#7ea2ff"/></pattern>
+        <radialGradient id="rg-o4" cx="0.85" cy="0.05" r="0.95"><stop offset="0" stop-color="#2f6bff" stop-opacity="0.95"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="fd-o4" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#0a004f" stop-opacity="0"/><stop offset="0.6" stop-color="#0a004f"/></linearGradient>
+      </defs>
+      <g clip-path="url(#clip-o4)">
+        <rect width="390" height="116" fill="#0a004f"/>
+        <rect width="390" height="116" fill="url(#px-o4)" opacity="0.42"/>
+        <rect width="390" height="116" fill="url(#fd-o4)"/>
+        <rect width="390" height="116" fill="url(#rg-o4)" opacity="0.45"/>
+        <polygon points="0,107 390,95 390,98 0,110" fill="#2f6bff"/>
+      </g>
+    </svg>
+    <div class="hz">
+      <div class="sbar">
+  <span class="t">9:41</span>
+  <div class="ind">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.5" width="3" height="7.5" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity="0.35"/></svg>
+    <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 2.2c2.6 0 5 1 6.8 2.6l1.4-1.6A12 12 0 0 0 8.5.2 12 12 0 0 0 .3 3.2l1.4 1.6A10 10 0 0 1 8.5 2.2Z"/><path d="M8.5 6c1.5 0 2.9.6 3.9 1.5l1.4-1.5A8 8 0 0 0 8.5 3.8 8 8 0 0 0 3.2 6l1.4 1.5A5.6 5.6 0 0 1 8.5 6Z"/><path d="M8.5 9.4 11 7a3.6 3.6 0 0 0-5 0l2.5 2.4Z"/></svg>
+    <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.6" height="5" rx="0.8" fill="currentColor" opacity="0.4"/></svg>
+  </div>
+</div>
+      <div class="toprow">
+        <div class="min0"><h1 class="htitle">Home</h1><p class="hsub">Dashboard</p></div>
+        <span class="prof"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>My Profile</span>
+      </div>
+    </div>
+  </div>
+  <div class="body"><div class="stub"></div><div class="stub2"></div></div>
+</div>
+<div class="cap" style="left:530px;top:400px">5 · Single arc</div>
+<div class="capsub" style="left:530px;top:422px">One arc over the existing electric bloom. Most restrained.</div>
+<div class="shell" style="left:530px;top:458px">
+  <div class="hdr">
+    <svg class="hsvg" viewBox="0 0 390 116" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <clipPath id="clip-o5"><path d="M0,0 H390 V98 L0,110 Z"/></clipPath>
+        
+        <radialGradient id="rg-o5" cx="0.85" cy="0.05" r="0.95"><stop offset="0" stop-color="#2f6bff" stop-opacity="0.95"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="fd-o5" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#0a004f" stop-opacity="0"/><stop offset="0.6" stop-color="#0a004f"/></linearGradient>
+      </defs>
+      <g clip-path="url(#clip-o5)">
+        <rect width="390" height="116" fill="#0a004f"/>
+        <circle cx="322" cy="26" r="88" stroke="#a0bcff" stroke-width="1.3" fill="none" opacity="0.42"/>
+        <rect width="390" height="116" fill="url(#fd-o5)"/>
+        <rect width="390" height="116" fill="url(#rg-o5)" opacity="0.45"/>
+        <polygon points="0,107 390,95 390,98 0,110" fill="#2f6bff"/>
+      </g>
+    </svg>
+    <div class="hz">
+      <div class="sbar">
+  <span class="t">9:41</span>
+  <div class="ind">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.5" width="3" height="7.5" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity="0.35"/></svg>
+    <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 2.2c2.6 0 5 1 6.8 2.6l1.4-1.6A12 12 0 0 0 8.5.2 12 12 0 0 0 .3 3.2l1.4 1.6A10 10 0 0 1 8.5 2.2Z"/><path d="M8.5 6c1.5 0 2.9.6 3.9 1.5l1.4-1.5A8 8 0 0 0 8.5 3.8 8 8 0 0 0 3.2 6l1.4 1.5A5.6 5.6 0 0 1 8.5 6Z"/><path d="M8.5 9.4 11 7a3.6 3.6 0 0 0-5 0l2.5 2.4Z"/></svg>
+    <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.6" height="5" rx="0.8" fill="currentColor" opacity="0.4"/></svg>
+  </div>
+</div>
+      <div class="toprow">
+        <div class="min0"><h1 class="htitle">Home</h1><p class="hsub">Dashboard</p></div>
+        <span class="prof"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>My Profile</span>
+      </div>
+    </div>
+  </div>
+  <div class="body"><div class="stub"></div><div class="stub2"></div></div>
+</div>
+<div class="cap" style="left:1000px;top:400px">6 · Angled chevrons</div>
+<div class="capsub" style="left:1000px;top:422px">Angled rules echoing the slanted electric baseline.</div>
+<div class="shell" style="left:1000px;top:458px">
+  <div class="hdr">
+    <svg class="hsvg" viewBox="0 0 390 116" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <clipPath id="clip-o6"><path d="M0,0 H390 V98 L0,110 Z"/></clipPath>
+        
+        <radialGradient id="rg-o6" cx="0.85" cy="0.05" r="0.95"><stop offset="0" stop-color="#2f6bff" stop-opacity="0.95"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="fd-o6" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#0a004f" stop-opacity="0"/><stop offset="0.6" stop-color="#0a004f"/></linearGradient>
+      </defs>
+      <g clip-path="url(#clip-o6)">
+        <rect width="390" height="116" fill="#0a004f"/>
+        <g stroke="#7ea2ff" fill="none" opacity="0.44" stroke-width="1.3"><path d="M244 -10 L390 62"/><path d="M262 -10 L390 53"/><path d="M280 -10 L390 44"/><path d="M298 -10 L390 35"/><path d="M226 120 L390 84"/><path d="M248 120 L390 91"/></g>
+        <rect width="390" height="116" fill="url(#fd-o6)"/>
+        <rect width="390" height="116" fill="url(#rg-o6)" opacity="0.45"/>
+        <polygon points="0,107 390,95 390,98 0,110" fill="#2f6bff"/>
+      </g>
+    </svg>
+    <div class="hz">
+      <div class="sbar">
+  <span class="t">9:41</span>
+  <div class="ind">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.5" width="3" height="7.5" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity="0.35"/></svg>
+    <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 2.2c2.6 0 5 1 6.8 2.6l1.4-1.6A12 12 0 0 0 8.5.2 12 12 0 0 0 .3 3.2l1.4 1.6A10 10 0 0 1 8.5 2.2Z"/><path d="M8.5 6c1.5 0 2.9.6 3.9 1.5l1.4-1.5A8 8 0 0 0 8.5 3.8 8 8 0 0 0 3.2 6l1.4 1.5A5.6 5.6 0 0 1 8.5 6Z"/><path d="M8.5 9.4 11 7a3.6 3.6 0 0 0-5 0l2.5 2.4Z"/></svg>
+    <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.6" height="5" rx="0.8" fill="currentColor" opacity="0.4"/></svg>
+  </div>
+</div>
+      <div class="toprow">
+        <div class="min0"><h1 class="htitle">Home</h1><p class="hsub">Dashboard</p></div>
+        <span class="prof"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>My Profile</span>
+      </div>
+    </div>
+  </div>
+  <div class="body"><div class="stub"></div><div class="stub2"></div></div>
+</div>
+<div class="cap" style="left:60px;top:756px">7 · Vaulte V — solid watermark</div>
+<div class="capsub" style="left:60px;top:778px">The mark filled in electric at low opacity, bleeding off the right edge.</div>
+<div class="shell" style="left:60px;top:814px">
+  <div class="hdr">
+    <svg class="hsvg" viewBox="0 0 390 116" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <clipPath id="clip-o7"><path d="M0,0 H390 V98 L0,110 Z"/></clipPath>
+        
+        <radialGradient id="rg-o7" cx="0.85" cy="0.05" r="0.95"><stop offset="0" stop-color="#2f6bff" stop-opacity="0.95"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="fd-o7" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#0a004f" stop-opacity="0"/><stop offset="0.6" stop-color="#0a004f"/></linearGradient>
+      </defs>
+      <g clip-path="url(#clip-o7)">
+        <rect width="390" height="116" fill="#0a004f"/>
+        <g transform="translate(232,0) scale(1.15)" opacity="0.18"><path d="M2,-24 H46 L74,64 L126,-24 H162 L84,116 H44 Z" fill="#2f6bff"/></g>
+        <rect width="390" height="116" fill="url(#fd-o7)"/>
+        <rect width="390" height="116" fill="url(#rg-o7)" opacity="0.45"/>
+        <polygon points="0,107 390,95 390,98 0,110" fill="#2f6bff"/>
+      </g>
+    </svg>
+    <div class="hz">
+      <div class="sbar">
+  <span class="t">9:41</span>
+  <div class="ind">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.5" width="3" height="7.5" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity="0.35"/></svg>
+    <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 2.2c2.6 0 5 1 6.8 2.6l1.4-1.6A12 12 0 0 0 8.5.2 12 12 0 0 0 .3 3.2l1.4 1.6A10 10 0 0 1 8.5 2.2Z"/><path d="M8.5 6c1.5 0 2.9.6 3.9 1.5l1.4-1.5A8 8 0 0 0 8.5 3.8 8 8 0 0 0 3.2 6l1.4 1.5A5.6 5.6 0 0 1 8.5 6Z"/><path d="M8.5 9.4 11 7a3.6 3.6 0 0 0-5 0l2.5 2.4Z"/></svg>
+    <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.6" height="5" rx="0.8" fill="currentColor" opacity="0.4"/></svg>
+  </div>
+</div>
+      <div class="toprow">
+        <div class="min0"><h1 class="htitle">Home</h1><p class="hsub">Dashboard</p></div>
+        <span class="prof"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>My Profile</span>
+      </div>
+    </div>
+  </div>
+  <div class="body"><div class="stub"></div><div class="stub2"></div></div>
+</div>
+<div class="cap" style="left:530px;top:756px">8 · Vaulte V — outline</div>
+<div class="capsub" style="left:530px;top:778px">Same mark as a hairline outline. Reads as branding, not texture.</div>
+<div class="shell" style="left:530px;top:814px">
+  <div class="hdr">
+    <svg class="hsvg" viewBox="0 0 390 116" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <clipPath id="clip-o8"><path d="M0,0 H390 V98 L0,110 Z"/></clipPath>
+        
+        <radialGradient id="rg-o8" cx="0.85" cy="0.05" r="0.95"><stop offset="0" stop-color="#2f6bff" stop-opacity="0.95"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="fd-o8" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#0a004f" stop-opacity="0"/><stop offset="0.6" stop-color="#0a004f"/></linearGradient>
+      </defs>
+      <g clip-path="url(#clip-o8)">
+        <rect width="390" height="116" fill="#0a004f"/>
+        <g transform="translate(214,0) scale(1.25)" opacity="0.5"><path d="M2,-24 H46 L74,64 L126,-24 H162 L84,116 H44 Z" fill="none" stroke="#7ea2ff" stroke-width="2.2"/></g>
+        <rect width="390" height="116" fill="url(#fd-o8)"/>
+        <rect width="390" height="116" fill="url(#rg-o8)" opacity="0.45"/>
+        <polygon points="0,107 390,95 390,98 0,110" fill="#2f6bff"/>
+      </g>
+    </svg>
+    <div class="hz">
+      <div class="sbar">
+  <span class="t">9:41</span>
+  <div class="ind">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.5" width="3" height="7.5" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity="0.35"/></svg>
+    <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 2.2c2.6 0 5 1 6.8 2.6l1.4-1.6A12 12 0 0 0 8.5.2 12 12 0 0 0 .3 3.2l1.4 1.6A10 10 0 0 1 8.5 2.2Z"/><path d="M8.5 6c1.5 0 2.9.6 3.9 1.5l1.4-1.5A8 8 0 0 0 8.5 3.8 8 8 0 0 0 3.2 6l1.4 1.5A5.6 5.6 0 0 1 8.5 6Z"/><path d="M8.5 9.4 11 7a3.6 3.6 0 0 0-5 0l2.5 2.4Z"/></svg>
+    <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.6" height="5" rx="0.8" fill="currentColor" opacity="0.4"/></svg>
+  </div>
+</div>
+      <div class="toprow">
+        <div class="min0"><h1 class="htitle">Home</h1><p class="hsub">Dashboard</p></div>
+        <span class="prof"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>My Profile</span>
+      </div>
+    </div>
+  </div>
+  <div class="body"><div class="stub"></div><div class="stub2"></div></div>
+</div>
+<div class="cap" style="left:1000px;top:756px">9 · Vaulte V — outline + arc</div>
+<div class="capsub" style="left:1000px;top:778px">Outlined V paired with one contour arc for depth.</div>
+<div class="shell" style="left:1000px;top:814px">
+  <div class="hdr">
+    <svg class="hsvg" viewBox="0 0 390 116" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <clipPath id="clip-o9"><path d="M0,0 H390 V98 L0,110 Z"/></clipPath>
+        
+        <radialGradient id="rg-o9" cx="0.85" cy="0.05" r="0.95"><stop offset="0" stop-color="#2f6bff" stop-opacity="0.95"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="fd-o9" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#0a004f" stop-opacity="0"/><stop offset="0.6" stop-color="#0a004f"/></linearGradient>
+      </defs>
+      <g clip-path="url(#clip-o9)">
+        <rect width="390" height="116" fill="#0a004f"/>
+        <g opacity="0.45"><circle cx="300" cy="20" r="92" stroke="#7ea2ff" stroke-width="1.2" fill="none"/></g><g transform="translate(228,4) scale(1.05)" opacity="0.55"><path d="M2,-24 H46 L74,64 L126,-24 H162 L84,116 H44 Z" fill="none" stroke="#a0bcff" stroke-width="2.2"/></g>
+        <rect width="390" height="116" fill="url(#fd-o9)"/>
+        <rect width="390" height="116" fill="url(#rg-o9)" opacity="0.45"/>
+        <polygon points="0,107 390,95 390,98 0,110" fill="#2f6bff"/>
+      </g>
+    </svg>
+    <div class="hz">
+      <div class="sbar">
+  <span class="t">9:41</span>
+  <div class="ind">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.5" width="3" height="7.5" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity="0.35"/></svg>
+    <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 2.2c2.6 0 5 1 6.8 2.6l1.4-1.6A12 12 0 0 0 8.5.2 12 12 0 0 0 .3 3.2l1.4 1.6A10 10 0 0 1 8.5 2.2Z"/><path d="M8.5 6c1.5 0 2.9.6 3.9 1.5l1.4-1.5A8 8 0 0 0 8.5 3.8 8 8 0 0 0 3.2 6l1.4 1.5A5.6 5.6 0 0 1 8.5 6Z"/><path d="M8.5 9.4 11 7a3.6 3.6 0 0 0-5 0l2.5 2.4Z"/></svg>
+    <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.6" height="5" rx="0.8" fill="currentColor" opacity="0.4"/></svg>
+  </div>
+</div>
+      <div class="toprow">
+        <div class="min0"><h1 class="htitle">Home</h1><p class="hsub">Dashboard</p></div>
+        <span class="prof"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>My Profile</span>
+      </div>
+    </div>
+  </div>
+  <div class="body"><div class="stub"></div><div class="stub2"></div></div>
+</div>
+</body></html>

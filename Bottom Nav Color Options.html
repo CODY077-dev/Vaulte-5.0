@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bottom Nav — Colour Options</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+<style>
+  body { background:#eef0f4; font-family:'Geist',ui-sans-serif,system-ui,sans-serif; }
+  .screen { width:390px; height:300px; background:#fff; border-radius:26px 26px 34px 34px; overflow:hidden; box-shadow:0 20px 50px -22px rgba(10,0,79,0.3); position:relative; }
+  .nav { position:absolute; bottom:20px; left:16px; right:16px; border-radius:9999px; padding:6px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 18px 40px -12px rgba(0,0,0,0.4); }
+  .tab { flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:7px 0; border-radius:9999px; }
+  .tab svg { width:20px; height:20px; }
+  .tab .t { font-size:8px; font-weight:900; text-transform:uppercase; letter-spacing:0.06em; }
+</style>
+</head>
+<body class="min-h-screen py-12 px-6">
+  <div class="max-w-[1320px] mx-auto">
+    <header class="mb-10 text-center">
+      <h1 class="text-2xl font-black uppercase italic tracking-tight text-slate-900">Bottom Nav — Colour Options</h1>
+      <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mt-2">Which blue for the menu bar?</p>
+    </header>
+    <div id="grid" class="flex flex-wrap gap-12 justify-center items-start"></div>
+    <p class="text-center text-[11px] font-bold text-slate-400 mt-10 max-w-md mx-auto leading-relaxed">Tell me which one and I'll apply it to the live menu bar.</p>
+  </div>
+<script>
+const I = {
+  Home:'<path d="M3 9.5 12 3l9 6.5"/><path d="M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M9 21v-7h6v7"/>',
+  Users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/>',
+  Cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+  Msg:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/>',
+  Cup:'<path d="M6 9a6 6 0 0 0 12 0V3H6z"/><path d="M6 5H3v2a3 3 0 0 0 3 3"/><path d="M18 5h3v2a3 3 0 0 1-3 3"/><line x1="12" y1="15" x2="12" y2="19"/><line x1="8" y1="22" x2="16" y2="22"/>',
+};
+const tabs=[['Home',I.Home,true],['Teams',I.Users],['Schedule',I.Cal],['Chat',I.Msg],['Matches',I.Cup]];
+
+const opts=[
+  { id:'1', name:'Current · Deep Indigo', bg:'#0a004f', activeBg:'rgba(255,255,255,0.16)', inactive:'rgba(255,255,255,0.55)' },
+  { id:'2', name:'Logo Navy', bg:'#021962', activeBg:'rgba(255,255,255,0.18)', inactive:'rgba(255,255,255,0.6)' },
+  { id:'3', name:'Electric Blue', bg:'#2f6bff', activeBg:'rgba(255,255,255,0.22)', inactive:'rgba(255,255,255,0.7)' },
+];
+
+function nav(o){
+  return `<div class="nav" style="background:${o.bg};">${tabs.map(([label,path,active])=>`
+    <div class="tab" style="${active?`background:${o.activeBg};`:''}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="${active?'#fff':o.inactive}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${path}</svg>
+      <span class="t" style="color:${active?'#fff':o.inactive};">${label}</span>
+    </div>`).join('')}</div>`;
+}
+
+document.getElementById('grid').innerHTML = opts.map(o=>`
+  <div class="flex flex-col items-center gap-4">
+    <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">${o.id} · ${o.name}</span>
+    <div class="screen">
+      <div style="padding:26px 18px 0;">
+        <div style="height:54px;border-radius:18px;background:#f5f6fa;margin-bottom:12px;"></div>
+        <div style="height:80px;border-radius:18px;background:#f5f6fa;margin-bottom:12px;"></div>
+        <div style="height:54px;border-radius:18px;background:#f5f6fa;"></div>
+      </div>
+      ${nav(o)}
+    </div>
+    <span class="text-[10px] font-bold text-slate-400 tracking-widest">${o.bg.toUpperCase()}</span>
+  </div>
+`).join('');
+</script>
+</body>
+</html>

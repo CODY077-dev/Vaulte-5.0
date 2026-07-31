@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="design_doc_mode" content="canvas"><title>Blue Action Cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Archivo,system-ui,sans-serif;background:#eef0f5}
+a{color:#2f6bff}a:hover{color:#0a004f}
+.stage{position:absolute;width:390px;background:#f7f8fb;border-radius:26px;padding:18px 16px;box-shadow:0 18px 40px rgba(10,0,79,.14)}
+.cap{position:absolute;width:420px;white-space:nowrap;font:900 13px/1 Archivo;letter-spacing:.18em;text-transform:uppercase;color:#0a004f}
+.capsub{position:absolute;width:400px;font:700 11px/1.4 Archivo;color:#5c6480}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:stretch}
+.tile{border-radius:16px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;overflow:hidden}
+.navy{background:#0a004f}
+.lbl{font:900 italic 9px/1.1 Archivo;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.lblw{color:#fff}
+.ico{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+svg{display:block}
+/* white This Week card */
+.tw{background:#fff;border:1px solid rgba(10,0,79,.6);border-radius:16px;padding:11px 10px;display:flex;flex-direction:column;justify-content:center}
+.twhead{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.twt{font:900 italic 10px/1 Archivo;letter-spacing:.12em;text-transform:uppercase;color:#0f172a;white-space:nowrap}
+.twof{font:900 7.5px/1 Archivo;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;white-space:nowrap}
+.nums{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:8px;text-align:center}
+.num{font:900 italic 19px/1 Archivo}
+.numl{font:900 7px/1 Archivo;letter-spacing:.13em;text-transform:uppercase;color:#94a3b8;margin-top:5px}
+/* navy This Week variant */
+.twn{background:#0a004f;border-radius:16px;padding:11px 10px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#2f6bff 1.5px,transparent 1.6px);background-size:10px 10px;-webkit-mask-image:radial-gradient(130% 120% at 90% 4%,#000 0%,transparent 55%);mask-image:radial-gradient(130% 120% at 90% 4%,#000 0%,transparent 55%);opacity:.45}
+.strip{position:absolute;left:0;right:0;bottom:0;height:3px;background:#2f6bff}
+</style></head><body>
+
+<!-- A -->
+<div class="cap" style="left:60px;top:44px">A · Solid navy, bare white icon</div>
+<div class="capsub" style="left:60px;top:66px">No inner tile — icon sits straight on the navy. Quietest, reads as two buttons flanking a stat card.</div>
+<div class="stage" style="left:60px;top:102px">
+  <div class="row">
+    <div class="tile navy">
+      <span class="ico" style="background:transparent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(-1,1) translate(-24,0)"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></g></svg></span>
+      <span class="lbl lblw">Announcement</span>
+    </div>
+    <div class="tw">
+      <div class="twhead"><span class="twt">This Week</span><span class="twof">of 7</span></div>
+      <div class="nums">
+        <div><div class="num" style="color:#2f9e6b">2</div><div class="numl">Going</div></div>
+        <div><div class="num" style="color:#d63b4b">0</div><div class="numl">Out</div></div>
+        <div><div class="num" style="color:#9aa6bf">5</div><div class="numl">TBD</div></div>
+      </div>
+    </div>
+    <div class="tile navy">
+      <span class="ico" style="background:transparent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span>
+      <span class="lbl lblw">Event</span>
+    </div>
+  </div>
+</div>
+
+<!-- B -->
+<div class="cap" style="left:530px;top:44px">B · Navy + halftone and electric stripe</div>
+<div class="capsub" style="left:530px;top:66px">Same treatment as the headers and sheets: dot texture, translucent icon square, 3px electric baseline.</div>
+<div class="stage" style="left:530px;top:102px">
+  <div class="row">
+    <div class="tile navy">
+      <span class="dots"></span><span class="strip"></span>
+      <span class="ico" style="background:rgba(255,255,255,.14);position:relative"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(-1,1) translate(-24,0)"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></g></svg></span>
+      <span class="lbl lblw" style="position:relative">Announcement</span>
+    </div>
+    <div class="tw">
+      <div class="twhead"><span class="twt">This Week</span><span class="twof">of 7</span></div>
+      <div class="nums">
+        <div><div class="num" style="color:#2f9e6b">2</div><div class="numl">Going</div></div>
+        <div><div class="num" style="color:#d63b4b">0</div><div class="numl">Out</div></div>
+        <div><div class="num" style="color:#9aa6bf">5</div><div class="numl">TBD</div></div>
+      </div>
+    </div>
+    <div class="tile navy">
+      <span class="dots"></span><span class="strip"></span>
+      <span class="ico" style="background:rgba(255,255,255,.14);position:relative"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span>
+      <span class="lbl lblw" style="position:relative">Event</span>
+    </div>
+  </div>
+</div>
+
+<!-- C -->
+<div class="cap" style="left:1000px;top:44px">C · Navy with electric icon ring</div>
+<div class="capsub" style="left:1000px;top:66px">Icon in an electric-outlined circle, label under it — echoes the event-card type badges.</div>
+<div class="stage" style="left:1000px;top:102px">
+  <div class="row">
+    <div class="tile navy">
+      <span class="ico" style="width:34px;height:34px;border-radius:50%;border:1.5px solid #2f6bff"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(-1,1) translate(-24,0)"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></g></svg></span>
+      <span class="lbl lblw">Announcement</span>
+    </div>
+    <div class="tw">
+      <div class="twhead"><span class="twt">This Week</span><span class="twof">of 7</span></div>
+      <div class="nums">
+        <div><div class="num" style="color:#2f9e6b">2</div><div class="numl">Going</div></div>
+        <div><div class="num" style="color:#d63b4b">0</div><div class="numl">Out</div></div>
+        <div><div class="num" style="color:#9aa6bf">5</div><div class="numl">TBD</div></div>
+      </div>
+    </div>
+    <div class="tile navy">
+      <span class="ico" style="width:34px;height:34px;border-radius:50%;border:1.5px solid #2f6bff"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span>
+      <span class="lbl lblw">Event</span>
+    </div>
+  </div>
+</div>
+
+<!-- optional: all-navy row -->
+<div class="cap" style="left:60px;top:300px">Optional · This Week navy too</div>
+<div class="capsub" style="left:60px;top:322px">If you want the whole row solid: numbers stay coloured, labels go light blue.</div>
+<div class="stage" style="left:60px;top:358px">
+  <div class="row">
+    <div class="tile navy">
+      <span class="dots"></span><span class="strip"></span>
+      <span class="ico" style="background:rgba(255,255,255,.14);position:relative"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(-1,1) translate(-24,0)"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></g></svg></span>
+      <span class="lbl lblw" style="position:relative">Announcement</span>
+    </div>
+    <div class="twn">
+      <span class="dots"></span><span class="strip"></span>
+      <div class="twhead" style="position:relative"><span class="twt" style="color:#fff">This Week</span><span class="twof" style="color:#9db4ff">of 7</span></div>
+      <div class="nums" style="position:relative">
+        <div><div class="num" style="color:#4ade80">2</div><div class="numl" style="color:#9db4ff">Going</div></div>
+        <div><div class="num" style="color:#fb7185">0</div><div class="numl" style="color:#9db4ff">Out</div></div>
+        <div><div class="num" style="color:#c3d2ff">5</div><div class="numl" style="color:#9db4ff">TBD</div></div>
+      </div>
+    </div>
+    <div class="tile navy">
+      <span class="dots"></span><span class="strip"></span>
+      <span class="ico" style="background:rgba(255,255,255,.14);position:relative"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span>
+      <span class="lbl lblw" style="position:relative">Event</span>
+    </div>
+  </div>
+</div>
+
+</body></html>

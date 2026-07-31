@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="design_doc_mode" content="canvas"><title>Event Card Directions</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Archivo,system-ui,sans-serif;background:#eceef4}
+a{color:#2f6bff}a:hover{color:#0a004f}
+.cap{position:absolute;width:440px;white-space:nowrap;font:900 13px/1 Archivo;letter-spacing:.18em;text-transform:uppercase;color:#0a004f}
+.capsub{position:absolute;width:410px;font:700 11px/1.45 Archivo;color:#5c6480}
+.pane{position:absolute;width:390px;background:#fff;border-radius:26px;padding:16px;box-shadow:0 18px 44px rgba(10,0,79,.14)}
+.vtex{position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 429 284'%3E%3Cpath d='M0,0 H101 L196,218 L342,0 H429 L231,284 H156 Z' fill='%232f6bff'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right -14px center;background-size:auto 210%;opacity:.17}
+.estripe{position:absolute;left:0;right:0;bottom:0;height:4px;background:#2f6bff;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}
+svg{display:block}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;font:900 9px/1 Archivo;letter-spacing:.16em;text-transform:uppercase}
+.title{font:900 italic 22px/1 Archivo;text-transform:uppercase;letter-spacing:-.02em}
+.team{font:900 9.5px/1 Archivo;letter-spacing:.18em;text-transform:uppercase}
+.meta{font:800 10px/1 Archivo;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.meta svg{flex-shrink:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+</style></head><body>
+
+<!-- A -->
+<div class="cap" style="left:60px;top:44px">A · Navy + V watermark</div>
+<div class="capsub" style="left:60px;top:66px">Same navy surface as the headers and sheets: V watermark, electric slanted baseline, outlined electric chips.</div>
+<div class="pane" style="left:60px;top:112px">
+  <div style="position:relative;overflow:hidden;border-radius:22px;padding:16px 16px 18px;background:#0a004f">
+    <div class="vtex"></div><div class="estripe"></div>
+    <div style="position:relative">
+      <div class="row">
+        <span class="chip" style="color:#9db4ff;border:1.5px solid rgba(157,180,255,.5)">Upcoming</span>
+        <span class="chip" style="color:#2f6bff;border:1.5px solid #2f6bff">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/></svg>Event</span>
+      </div>
+      <h3 class="title" style="color:#fff;margin-top:16px">Club Fundraiser BBQ</h3>
+      <p class="team" style="color:#9db4ff;margin-top:9px">Kingsford United</p>
+      <div style="display:flex;flex-direction:column;gap:9px;margin-top:15px;padding-top:12px;border-top:1.5px solid rgba(255,255,255,.14)">
+        <span class="meta" style="color:#d5deff"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9db4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg>Sat 13 Jun · 12:00 PM</span>
+        <span class="meta" style="color:#d5deff"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9db4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Kingsford Clubhouse</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- B -->
+<div class="cap" style="left:530px;top:44px">B · Navy date block, white body</div>
+<div class="capsub" style="left:530px;top:66px">Matches the new match cards — navy when-column on the left, hard navy outline, venue in a hairline footer.</div>
+<div class="pane" style="left:530px;top:112px">
+  <div style="border:1.5px solid #0a004f;border-radius:22px;overflow:hidden;display:flex">
+    <div style="width:96px;flex-shrink:0;background:#0a004f;position:relative;overflow:hidden;padding:14px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px">
+      <div class="vtex" style="background-size:auto 240%;opacity:.2"></div>
+      <span style="position:relative;font:900 8.5px/1 Archivo;letter-spacing:.16em;text-transform:uppercase;color:#9db4ff">Sat 13 Jun</span>
+      <span style="position:relative;font:900 italic 17px/1 Archivo;color:#fff">12:00<span style="font-size:10px;margin-left:3px">PM</span></span>
+      <span style="position:relative;font:900 7.5px/1 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#2f6bff;border:1.5px solid #2f6bff;border-radius:11px;padding:5px 7px">Upcoming</span>
+    </div>
+    <div style="flex:1;min-width:0;padding:14px 14px 0">
+      <div class="row">
+        <p class="team" style="color:#2f6bff">Kingsford United</p>
+        <span class="chip" style="color:#0a004f;background:#eef2fe;height:22px;font-size:8px">Event</span>
+      </div>
+      <h3 class="title" style="color:#0a004f;font-size:19px;margin-top:8px">Club Fundraiser BBQ</h3>
+      <div class="meta" style="color:#8b93a7;margin:12px -14px 0;padding:10px 14px;border-top:1.5px solid #eef0f6">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Kingsford Clubhouse
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C -->
+<div class="cap" style="left:1000px;top:44px">C · White card, electric rail</div>
+<div class="capsub" style="left:1000px;top:66px">Lightest option: white with a hard navy outline, electric rail down the left, status as a small eyebrow.</div>
+<div class="pane" style="left:1000px;top:112px">
+  <div style="border:1.5px solid #0a004f;border-radius:22px;overflow:hidden;display:flex">
+    <span style="width:6px;flex-shrink:0;background:#2f6bff"></span>
+    <div style="flex:1;min-width:0;padding:15px 16px 0">
+      <div class="row">
+        <span style="font:900 8.5px/1 Archivo;letter-spacing:.18em;text-transform:uppercase;color:#8b93a7">Upcoming · Event</span>
+        <span class="chip" style="color:#0a004f;border:1.5px solid #0a004f;height:24px;font-size:8px">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/></svg>Event</span>
+      </div>
+      <h3 class="title" style="color:#0a004f;font-size:21px;margin-top:11px">Club Fundraiser BBQ</h3>
+      <p class="team" style="color:#2f6bff;margin-top:9px">Kingsford United</p>
+      <div class="row" style="margin:13px -16px 0;padding:11px 16px;border-top:1.5px solid #eef0f6">
+        <span class="meta" style="color:#5c6480"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8b93a7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg>Sat 13 Jun · 12:00 PM</span>
+        <span class="meta" style="color:#5c6480"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8b93a7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Clubhouse</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body></html>

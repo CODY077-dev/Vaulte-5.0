@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section Tab Explorations</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { colors: { primary: '#0a004f', 'primary-foreground': '#ffffff' } } } };
+</script>
+<style>
+  body { background: #eef0f4; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+  .screen { width: 390px; background: #ffffff; border-radius: 28px; overflow: hidden; box-shadow: 0 20px 50px -20px rgba(10,0,79,0.25); }
+  .ann-card { box-shadow: 0 1px 0 rgba(0,0,0,0.02); }
+</style>
+</head>
+<body class="min-h-screen py-12 px-6">
+  <div class="max-w-[1280px] mx-auto">
+    <header class="mb-10 text-center">
+      <h1 class="text-2xl font-black uppercase italic tracking-tight text-slate-900">Section Title Box — Widths</h1>
+      <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mt-2">Navy box anchored to the left edge, extending part-way across</p>
+    </header>
+
+    <div class="flex flex-wrap gap-10 justify-center items-start">
+
+      <!-- ============ OPTION 1 — Full-width rounded band ============ -->
+      <div class="flex flex-col items-center gap-4">
+        <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Option 1 · Full-width band</span>
+        <div class="screen pt-10 pb-8">
+          <div class="mb-4">
+            <div class="flex items-center justify-between h-11 pl-5 pr-4 bg-primary text-white" style="width:90%;border-top-right-radius:9999px;border-bottom-right-radius:9999px;">
+              <div class="flex items-center gap-2.5">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span class="text-[12px] font-black uppercase italic tracking-[0.18em] whitespace-nowrap">Announcements</span>
+              </div>
+              <span class="min-w-[24px] h-[22px] px-1.5 rounded-full flex items-center justify-center text-primary text-[11px] font-black bg-white shrink-0">3</span>
+            </div>
+          </div>
+          <div class="px-4">
+            <div class="ann-card border-l-4 border-primary bg-white rounded-2xl border border-slate-100 p-4">
+              <p class="text-[8px] font-black uppercase tracking-widest text-primary mb-1">Kingsford United</p>
+              <h4 class="text-[15px] font-black text-slate-900 leading-tight">Kit Collection This Thursday</h4>
+              <p class="text-[12px] text-slate-500 mt-1 leading-snug">New home kits have arrived. Please collect yours before training.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ OPTION 2 — Edge-to-edge band ============ -->
+      <div class="flex flex-col items-center gap-4">
+        <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Option 2 · Half-width band</span>
+        <div class="screen pt-10 pb-8">
+          <div class="mb-4">
+            <div class="inline-flex items-center gap-2.5 h-11 pl-5 pr-6 bg-primary text-white" style="width:55%;border-top-right-radius:9999px;border-bottom-right-radius:9999px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span class="text-[12px] font-black uppercase italic tracking-[0.18em] whitespace-nowrap">Announcements</span>
+            </div>
+          </div>
+          <div class="px-4">
+            <div class="ann-card border-l-4 border-primary bg-white rounded-2xl border border-slate-100 p-4">
+              <p class="text-[8px] font-black uppercase tracking-widest text-primary mb-1">Kingsford United</p>
+              <h4 class="text-[15px] font-black text-slate-900 leading-tight">Kit Collection This Thursday</h4>
+              <p class="text-[12px] text-slate-500 mt-1 leading-snug">New home kits have arrived. Please collect yours before training.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ OPTION 3 — Three-quarter band with speed-stripe accent ============ -->
+      <div class="flex flex-col items-center gap-4">
+        <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Option 3 · Speed-stripe accent</span>
+        <div class="screen pt-10 pb-8">
+          <div class="mb-4 flex items-center" style="height:44px;">
+            <!-- main band: left edge flush, angled right end -->
+            <div class="flex items-center justify-between h-11 pl-5 pr-5 bg-primary text-white" style="width:72%;clip-path:polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%);">
+              <div class="flex items-center gap-2.5">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span class="text-[12px] font-black uppercase italic tracking-[0.18em] whitespace-nowrap">Announcements</span>
+              </div>
+              <span class="min-w-[24px] h-[22px] px-1.5 rounded-full flex items-center justify-center text-primary text-[11px] font-black bg-white shrink-0">3</span>
+            </div>
+            <!-- detached slanted accent stripes, decreasing -->
+            <div class="-ml-0.5 shrink-0" style="width:6px;height:38px;background:#0a004f;transform:skewX(-20deg);"></div>
+            <div class="ml-1.5 shrink-0" style="width:5px;height:27px;background:rgba(10,0,79,0.4);transform:skewX(-20deg);"></div>
+          </div>
+          <div class="px-4">
+            <div class="ann-card border-l-4 border-primary bg-white rounded-2xl border border-slate-100 p-4">
+              <p class="text-[8px] font-black uppercase tracking-widest text-primary mb-1">Kingsford United</p>
+              <h4 class="text-[15px] font-black text-slate-900 leading-tight">Kit Collection This Thursday</h4>
+              <p class="text-[12px] text-slate-500 mt-1 leading-snug">New home kits have arrived. Please collect yours before training.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="text-center text-[11px] font-bold text-slate-400 mt-10 max-w-md mx-auto leading-relaxed">All tabs are anchored to the screen's left edge and use the navy brand color. Tell me which to apply — and whether it should appear on every section title (Schedule, Squad, etc.) or just Announcements.</p>
+  </div>
+</body>
+</html>

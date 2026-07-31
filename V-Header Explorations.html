@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="design_doc_mode" content="canvas">
+<title>Vaulte — V-Header Explorations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --primary: #0a004f; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .frame {
+    position: absolute;
+    width: 390px;
+    height: 720px;
+    background: #fff;
+    border-radius: 36px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px -20px rgba(10,0,79,0.35), 0 0 0 1px rgba(10,0,79,0.05);
+  }
+  .label {
+    position: absolute;
+    font-family: 'Geist', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 13px;
+    color: #0a004f;
+  }
+  .label .sub { display:block; font-weight:600; font-size:10px; letter-spacing:0.14em; color:#94a3b8; margin-top:4px; }
+
+  /* ---- shared header internals ---- */
+  .vheader { position: relative; width: 100%; }
+  .vheader svg { display:block; width:100%; height:auto; }
+  .hcontent {
+    position: absolute; top: 0; left: 0; right: 0;
+    padding: 16px 26px 0;
+  }
+  .statusbar {
+    display:flex; justify-content:space-between; align-items:center;
+    color:#fff; font-weight:700; font-size:13px; padding-top:6px;
+  }
+  .statusbar .dots { display:flex; gap:5px; align-items:center; }
+  .statusbar .dots i { width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.85); display:block; }
+  .statusbar .bat { width:22px; height:11px; border:1.5px solid rgba(255,255,255,0.85); border-radius:3px; position:relative; }
+  .statusbar .bat::after { content:''; position:absolute; right:-3px; top:3px; width:2px; height:5px; background:rgba(255,255,255,0.85); border-radius:0 1px 1px 0; }
+  .statusbar .bat::before { content:''; position:absolute; inset:1.5px; right:6px; background:#fff; border-radius:1px; }
+
+  .htitle { margin-top: 22px; display:flex; justify-content:space-between; align-items:flex-start; }
+  .htitle h1 {
+    color:#fff; font-weight:900; font-style:italic; text-transform:uppercase;
+    font-size:30px; line-height:1; letter-spacing:-0.02em;
+  }
+  .htitle .sub {
+    color:rgba(255,255,255,0.62); font-weight:700; text-transform:uppercase;
+    letter-spacing:0.22em; font-size:10px; margin-top:7px;
+  }
+  .profilepill {
+    display:flex; align-items:center; gap:7px;
+    background:rgba(255,255,255,0.16); backdrop-filter:blur(4px);
+    border:1px solid rgba(255,255,255,0.22);
+    padding:7px 14px; border-radius:999px;
+    color:#fff; font-weight:800; text-transform:uppercase; letter-spacing:0.12em; font-size:10px;
+  }
+  .profilepill svg { width:13px; height:13px; }
+
+  /* ---- body content placeholder ---- */
+  .body { padding: 20px 22px; display:flex; flex-direction:column; gap:14px; }
+  .card-dark {
+    background:#0a004f; border-radius:26px; padding:22px; color:#fff; position:relative; overflow:hidden;
+  }
+  .card-dark .tag { font-size:9px; font-weight:800; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.5); }
+  .card-dark h3 { font-size:20px; font-weight:900; font-style:italic; text-transform:uppercase; margin-top:6px; line-height:1.05; }
+  .card-dark p { font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.6); margin-top:8px; }
+  .card-dark .glow { position:absolute; top:-40px; right:-40px; width:130px; height:130px; border-radius:50%; background:rgba(80,80,255,0.25); filter:blur(30px); }
+  .statrow { display:flex; gap:12px; }
+  .stat { flex:1; background:#f1f5f9; border-radius:20px; padding:16px; }
+  .stat .n { font-size:24px; font-weight:900; color:#0a004f; font-style:italic; }
+  .stat .l { font-size:9px; font-weight:800; letter-spacing:0.16em; text-transform:uppercase; color:#94a3b8; margin-top:4px; }
+
+  .pagetitle {
+    position:absolute; font-family:'Geist',sans-serif; font-weight:900; font-style:italic;
+    text-transform:uppercase; letter-spacing:-0.01em; color:#0a004f; font-size:30px;
+  }
+  .pagesub { position:absolute; font-weight:600; font-size:13px; color:#64748b; letter-spacing:0.01em; }
+</style>
+</head>
+<body>
+
+  <!-- Title -->
+  <div class="pagetitle" style="left:40px; top:44px;">Blue V-Header</div>
+  <div class="pagesub" style="left:42px; top:88px;">Three directions for the descending-V masthead · brand navy #0a004f</div>
+
+  <!-- ============ OPTION 1 — SHARP V ============ -->
+  <div class="label" style="left:80px; top:150px;">Option 1 — Sharp V<span class="sub">Straight diagonals, crisp center point</span></div>
+  <div class="frame" style="left:80px; top:190px;">
+    <div class="vheader">
+      <svg viewBox="0 0 390 200" preserveAspectRatio="none">
+        <path d="M0,0 H390 V96 L195,176 L0,96 Z" fill="#0a004f"/>
+      </svg>
+      <div class="hcontent">
+        <div class="statusbar">
+          <span>9:41</span>
+          <div class="dots"><i></i><i></i><i></i><span class="bat"></span></div>
+        </div>
+        <div class="htitle">
+          <div>
+            <h1>Home</h1>
+            <div class="sub">Dashboard</div>
+          </div>
+          <div class="profilepill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            My Profile
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="body">
+      <div class="card-dark">
+        <div class="glow"></div>
+        <div class="tag">Next up · Today</div>
+        <h3>Squad Training</h3>
+        <p>5:30 PM · Kingsford Park</p>
+      </div>
+      <div class="statrow">
+        <div class="stat"><div class="n">2</div><div class="l">Going</div></div>
+        <div class="stat"><div class="n">86%</div><div class="l">Attendance</div></div>
+        <div class="stat"><div class="n">4</div><div class="l">TBD</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ OPTION 2 — CURVED SWOOP ============ -->
+  <div class="label" style="left:510px; top:150px;">Option 2 — Curved Swoop<span class="sub">Concave arms curl inward to a soft point</span></div>
+  <div class="frame" style="left:510px; top:190px;">
+    <div class="vheader">
+      <svg viewBox="0 0 390 200" preserveAspectRatio="none">
+        <path d="M0,0 H390 V72 C 322,150 250,178 195,178 C 140,178 68,150 0,72 Z" fill="#0a004f"/>
+      </svg>
+      <div class="hcontent">
+        <div class="statusbar">
+          <span>9:41</span>
+          <div class="dots"><i></i><i></i><i></i><span class="bat"></span></div>
+        </div>
+        <div class="htitle">
+          <div>
+            <h1>Home</h1>
+            <div class="sub">Dashboard</div>
+          </div>
+          <div class="profilepill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            My Profile
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="body">
+      <div class="card-dark">
+        <div class="glow"></div>
+        <div class="tag">Next up · Today</div>
+        <h3>Squad Training</h3>
+        <p>5:30 PM · Kingsford Park</p>
+      </div>
+      <div class="statrow">
+        <div class="stat"><div class="n">2</div><div class="l">Going</div></div>
+        <div class="stat"><div class="n">86%</div><div class="l">Attendance</div></div>
+        <div class="stat"><div class="n">4</div><div class="l">TBD</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ OPTION 3 — GRADIENT V + WATERMARK ============ -->
+  <div class="label" style="left:940px; top:150px;">Option 3 — Shallow Wave<span class="sub">Solid navy, gentle wave under the heading</span></div>
+  <div class="frame" style="left:940px; top:190px;">
+    <div class="vheader">
+      <svg viewBox="0 0 390 210" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="g3" x1="0" y1="0" x2="0.85" y2="1">
+            <stop offset="0" stop-color="#0a004f"/>
+            <stop offset="1" stop-color="#2a23c9"/>
+          </linearGradient>
+          <clipPath id="clip3">
+            <path d="M0,0 H390 V56 C 386,130 379,141 360,141 C 250,143 140,143 30,141 C 14,140 7,128 0,56 Z"/>
+          </clipPath>
+        </defs>
+        <g clip-path="url(#clip3)">
+          <rect x="0" y="0" width="390" height="210" fill="#0a004f"/>
+          <text x="250" y="200" font-family="Georgia, serif" font-style="italic" font-weight="900" font-size="240" fill="rgba(255,255,255,0.06)" text-anchor="middle">V</text>
+        </g>
+      </svg>
+      <div class="hcontent">
+        <div class="statusbar">
+          <span>9:41</span>
+          <div class="dots"><i></i><i></i><i></i><span class="bat"></span></div>
+        </div>
+        <div class="htitle">
+          <div>
+            <h1>Home</h1>
+            <div class="sub">Dashboard</div>
+          </div>
+          <div class="profilepill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            My Profile
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="body">
+      <div class="card-dark">
+        <div class="glow"></div>
+        <div class="tag">Next up · Today</div>
+        <h3>Squad Training</h3>
+        <p>5:30 PM · Kingsford Park</p>
+      </div>
+      <div class="statrow">
+        <div class="stat"><div class="n">2</div><div class="l">Going</div></div>
+        <div class="stat"><div class="n">86%</div><div class="l">Attendance</div></div>
+        <div class="stat"><div class="n">4</div><div class="l">TBD</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Profile example (Option 2 applied) to show the heading swap -->
+  <div class="label" style="left:1370px; top:150px;">Applied — My Profile<span class="sub">Same masthead, white heading text</span></div>
+  <div class="frame" style="left:1370px; top:190px;">
+    <div class="vheader">
+      <svg viewBox="0 0 390 200" preserveAspectRatio="none">
+        <path d="M0,0 H390 V72 C 322,150 250,178 195,178 C 140,178 68,150 0,72 Z" fill="#0a004f"/>
+      </svg>
+      <div class="hcontent">
+        <div class="statusbar">
+          <span>9:41</span>
+          <div class="dots"><i></i><i></i><i></i><span class="bat"></span></div>
+        </div>
+        <div class="htitle">
+          <div>
+            <h1>Profile</h1>
+            <div class="sub">Member Dashboard</div>
+          </div>
+          <div class="profilepill" style="background:rgba(255,255,255,0.16);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+            Back
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="body" style="align-items:center; padding-top:8px;">
+      <div style="width:88px;height:88px;border-radius:24px;background:#3730a3;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:30px;font-style:italic;box-shadow:0 10px 24px -8px rgba(55,48,163,0.6);">DR</div>
+      <div style="text-align:center;">
+        <div style="font-weight:900;font-style:italic;text-transform:uppercase;font-size:22px;color:#0a004f;">Daniel Reeve</div>
+        <div style="font-weight:800;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#94a3b8;margin-top:6px;">Head Coach · U17</div>
+      </div>
+      <div class="statrow" style="width:100%;margin-top:6px;">
+        <div class="stat"><div class="n">3</div><div class="l">Teams</div></div>
+        <div class="stat"><div class="n">47</div><div class="l">Players</div></div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

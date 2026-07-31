@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="design_doc_mode" content="canvas">
+<title>Player Profile — Direction 2 Variants</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#0a004f;--electric:#2f6bff;--ink:#0f172a;--muted:#64748b;--faint:#94a3b8;--line:#e8edf4;--red:#ef4444}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Geist',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink)}
+a{color:var(--navy)}a:hover{color:var(--electric)}
+.frame{position:absolute;width:430px}
+.flabel{font-size:13px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.14em;color:#475569;margin:0 0 5px 4px}
+.flabel b{color:var(--electric);margin-right:8px}
+.fnote{font-size:11.5px;font-weight:600;color:#64748b;margin:0 0 14px 4px;line-height:1.5;max-width:392px}
+.sheet{width:390px;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 20px 50px rgba(15,23,42,.2)}
+.hd{position:relative;background:var(--navy);padding:16px 16px 18px;overflow:hidden}
+.hd .dots{position:absolute;inset:0;background-image:radial-gradient(var(--electric) 1.7px,transparent 1.8px);background-size:11px 11px;-webkit-mask-image:radial-gradient(140% 130% at 92% 4%,#000 0%,transparent 52%);mask-image:radial-gradient(140% 130% at 92% 4%,#000 0%,transparent 52%);opacity:.5}
+.hd .glow{position:absolute;top:-70px;right:-40px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(47,107,255,.55),transparent 68%)}
+.hd .rule{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--electric);clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}
+.hd .in{position:relative;z-index:2}
+.x{width:32px;height:32px;border-radius:99px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex:none}
+.k{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:#9db4ff}
+.numhero{display:flex;align-items:flex-end;gap:12px;margin-top:12px}
+.numhero b{font-size:58px;font-weight:900;font-style:italic;color:#fff;line-height:.85;letter-spacing:-.03em}
+.numhero h3{font-size:19px;font-weight:900;font-style:italic;text-transform:uppercase;color:#fff;line-height:1.05;letter-spacing:-.01em}
+.body{padding:16px}
+.sec{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.sect{font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;white-space:nowrap}
+.sect.blue{color:var(--electric)}
+.sect.red{color:var(--red)}
+.secl{flex:1;height:1.5px;background:var(--line)}
+.rail{border-left:4px solid var(--electric);padding-left:12px}
+.rail.red{border-left-color:var(--red)}
+.fk{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:var(--faint)}
+.fv{font-size:13.5px;font-weight:800;color:var(--ink);margin-top:3px}
+.hairline{height:1px;background:var(--line);margin:11px 0}
+.block+.block{margin-top:18px}
+svg{display:block}
+/* variant A: stacked field rows inside rail */
+.fieldrow{padding:2px 0}
+.fieldrow+.fieldrow{border-top:1px solid var(--line);margin-top:9px;padding-top:9px}
+/* variant B: two-column grid inside rail */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g2 .full{grid-column:1 / -1}
+/* variant C: label-left rows */
+.lrow{display:flex;align-items:baseline;gap:12px;padding:9px 0}
+.lrow+.lrow{border-top:1px solid var(--line)}
+.lrow .fk{width:72px;flex:none}
+.lrow .fv{margin-top:0;flex:1;min-width:0}
+</style>
+</head>
+<body>
+
+<!-- A -->
+<div class="frame" style="left:60px;top:60px">
+  <p class="flabel"><b>2A</b>Matched rails, stacked fields</p>
+  <p class="fnote">Player and emergency contact now read identically: electric-blue heading on an electric rail, red heading on a red rail, each field stacked label-over-value with hairlines between. No card outlines, no action buttons — the sheet is one clean column.</p>
+  <div class="sheet">
+    <div class="hd">
+      <div class="dots"></div><div class="glow"></div><div class="rule"></div>
+      <div class="in">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+          <p class="k">Player Profile · Kingsford United</p>
+          <div class="x"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+        </div>
+        <div class="numhero"><b>1</b><div style="padding-bottom:4px"><h3>Jordan Pierce</h3><p class="k" style="margin-top:6px">Goalkeeper · Captain · Age 16</p></div></div>
+      </div>
+    </div>
+    <div class="body">
+      <div class="block">
+        <div class="sec"><span class="sect blue">Player Contact</span><span class="secl"></span></div>
+        <div class="rail">
+          <div class="fieldrow"><p class="fk">Email</p><p class="fv">jordan.pierce@vaulte.app</p></div>
+          <div class="fieldrow"><p class="fk">Phone</p><p class="fv">+64 21 575 6025</p></div>
+        </div>
+      </div>
+      <div class="block">
+        <div class="sec"><span class="sect red">Emergency Contact</span><span class="secl"></span></div>
+        <div class="rail red">
+          <div class="fieldrow"><p class="fk">Name</p><p class="fv">David Pierce</p></div>
+          <div class="fieldrow"><p class="fk">Email</p><p class="fv">pierce.family@email.com</p></div>
+          <div class="fieldrow"><p class="fk">Phone</p><p class="fv">+64 21 402 8871</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- B -->
+<div class="frame" style="left:560px;top:60px">
+  <p class="flabel"><b>2B</b>Matched rails, two-column fields</p>
+  <p class="fnote">Same rail language, but fields pair up two per row where they fit — phone beside email, name across the top of the emergency block. Shortest of the three; good if the sheet should never scroll.</p>
+  <div class="sheet">
+    <div class="hd">
+      <div class="dots"></div><div class="glow"></div><div class="rule"></div>
+      <div class="in">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+          <p class="k">Player Profile · Kingsford United</p>
+          <div class="x"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+        </div>
+        <div class="numhero"><b>1</b><div style="padding-bottom:4px"><h3>Jordan Pierce</h3><p class="k" style="margin-top:6px">Goalkeeper · Captain · Age 16</p></div></div>
+      </div>
+    </div>
+    <div class="body">
+      <div class="block">
+        <div class="sec"><span class="sect blue">Player Contact</span><span class="secl"></span></div>
+        <div class="rail">
+          <div class="g2">
+            <div class="full"><p class="fk">Email</p><p class="fv">jordan.pierce@vaulte.app</p></div>
+            <div><p class="fk">Phone</p><p class="fv">+64 21 575 6025</p></div>
+            <div><p class="fk">Joined</p><p class="fv">Mar 2024</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="block">
+        <div class="sec"><span class="sect red">Emergency Contact</span><span class="secl"></span></div>
+        <div class="rail red">
+          <div class="g2">
+            <div class="full"><p class="fk">Name</p><p class="fv">David Pierce</p></div>
+            <div class="full"><p class="fk">Email</p><p class="fv">pierce.family@email.com</p></div>
+            <div><p class="fk">Phone</p><p class="fv">+64 21 402 8871</p></div>
+            <div><p class="fk">Relation</p><p class="fv">Father</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C -->
+<div class="frame" style="left:1060px;top:60px">
+  <p class="flabel"><b>2C</b>Matched rails, label-left rows</p>
+  <p class="fnote">Labels sit to the left of their values on one line, so both blocks read as a tidy two-column table inside the rails. Densest option and the easiest to scan when a coach is looking for one specific number.</p>
+  <div class="sheet">
+    <div class="hd">
+      <div class="dots"></div><div class="glow"></div><div class="rule"></div>
+      <div class="in">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+          <p class="k">Player Profile · Kingsford United</p>
+          <div class="x"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+        </div>
+        <div class="numhero"><b>1</b><div style="padding-bottom:4px"><h3>Jordan Pierce</h3><p class="k" style="margin-top:6px">Goalkeeper · Captain · Age 16</p></div></div>
+      </div>
+    </div>
+    <div class="body">
+      <div class="block">
+        <div class="sec"><span class="sect blue">Player Contact</span><span class="secl"></span></div>
+        <div class="rail">
+          <div class="lrow"><span class="fk">Email</span><span class="fv">jordan.pierce@vaulte.app</span></div>
+          <div class="lrow"><span class="fk">Phone</span><span class="fv">+64 21 575 6025</span></div>
+        </div>
+      </div>
+      <div class="block">
+        <div class="sec"><span class="sect red">Emergency Contact</span><span class="secl"></span></div>
+        <div class="rail red">
+          <div class="lrow"><span class="fk">Name</span><span class="fv">David Pierce</span></div>
+          <div class="lrow"><span class="fk">Relation</span><span class="fv">Father</span></div>
+          <div class="lrow"><span class="fk">Email</span><span class="fv">pierce.family@email.com</span></div>
+          <div class="lrow"><span class="fk">Phone</span><span class="fv">+64 21 402 8871</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

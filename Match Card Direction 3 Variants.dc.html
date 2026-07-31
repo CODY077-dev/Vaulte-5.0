@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="design_doc_mode" content="canvas">
+<title>Match Cards — Direction 3 Variants</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#0a004f;--electric:#2f6bff;--ink:#0f172a;--muted:#64748b;--faint:#94a3b8;--line:#e8edf4}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Geist',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink)}
+a{color:var(--navy)}a:hover{color:var(--electric)}
+.frame{position:absolute;width:430px}
+.flabel{font-size:13px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.14em;color:#475569;margin:0 0 5px 4px}
+.flabel b{color:var(--electric);margin-right:8px}
+.fnote{font-size:11.5px;font-weight:600;color:#64748b;margin:0 0 14px 4px;line-height:1.5;max-width:392px}
+.pane{width:390px;background:#fff;border-radius:26px;padding:16px;box-shadow:0 14px 40px rgba(15,23,42,.14);display:flex;flex-direction:column;gap:12px}
+.crest{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#fff;flex:none}
+.tn{font-size:13px;font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.meta{display:flex;align-items:center;gap:6px;font-size:8.5px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.sc{font-size:16px;font-weight:900;font-style:italic;color:var(--navy);flex:none}
+.sc.dim{color:#c3ccdd}
+svg{display:block}
+.a{display:flex;border:1.5px solid var(--navy);border-radius:20px;overflow:hidden}
+.a .when{flex:none;width:74px;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 6px}
+.a .when u{text-decoration:none;font-size:7.5px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;color:#9db4ff}
+.a .when b{font-size:24px;font-weight:900;font-style:italic;color:#fff;line-height:1}
+.a .when i{font-style:normal;font-size:7.5px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:#9db4ff}
+.a .body{flex:1;min-width:0;padding:11px 13px}
+.a .row{display:flex;align-items:center;gap:10px;padding:5px 0}
+.a .row .tn{flex:1;min-width:0}
+.a .foot{border-top:1px solid var(--line);margin-top:7px;padding-top:8px}
+.b{border:1.5px solid var(--navy);border-radius:20px;overflow:hidden}
+.b .strip{background:var(--navy);padding:8px 13px;display:flex;align-items:center;justify-content:space-between}
+.b .strip span{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:#9db4ff}
+.b .strip b{font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;color:#fff}
+.b .list{padding:11px 13px 12px}
+.b .row{display:flex;align-items:center;gap:10px;padding:6px 0}
+.b .row+.row{border-top:1px solid var(--line)}
+.b .row .tn{flex:1;min-width:0;font-size:14px}
+.b .foot{border-top:1px solid var(--line);padding:8px 13px}
+.home{font-size:7px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;color:var(--electric);flex:none}
+.c{display:flex;border:1.5px solid var(--navy);border-radius:20px;overflow:hidden}
+.c .rail{width:6px;flex:none;background:var(--electric)}
+.c .rail.past{background:#cbd5e1}
+.c .body{flex:1;min-width:0;padding:12px 13px}
+.c .eyebrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.c .eyebrow span{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:var(--navy)}
+.c .eyebrow b{font-size:7.5px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:#fff;background:var(--navy);padding:0 7px;height:17px;border-radius:99px;display:flex;align-items:center;flex:none}
+.c .eyebrow b.ghost{background:#eef1f6;color:var(--muted)}
+.c .row{display:flex;align-items:center;gap:10px;padding:5px 0}
+.c .row .tn{flex:1;min-width:0}
+.c .foot{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+</style>
+</head>
+<body>
+
+<div class="frame" style="left:60px;top:60px">
+  <p class="flabel"><b>3A</b>Kickoff column, wider name area</p>
+  <p class="fnote">Direction 3 tightened: the navy block narrows to 74px and centres, giving team names the full remaining width on their own lines. Venue moves to a hairline footer inside the card so long names never compete with it.</p>
+  <div class="pane">
+    <div class="a">
+      <div class="when"><u>Sat 6 Jun</u><b>2:00</b><i>PM</i></div>
+      <div class="body">
+        <div class="row"><span class="crest" style="background:#1f2a63">KU</span><span class="tn">Kingsford United</span></div>
+        <div class="row"><span class="crest" style="background:#8a3c1c">NA</span><span class="tn">Northshore Albion</span></div>
+        <div class="foot"><span class="meta"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0a004f" stroke-width="2.4"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Memorial Stadium</span></div>
+      </div>
+    </div>
+    <div class="a">
+      <div class="when"><u>Sun 14 Jun</u><b>11:00</b><i>AM</i></div>
+      <div class="body">
+        <div class="row"><span class="crest" style="background:#28565e">HC</span><span class="tn">Harbour City Football Club</span></div>
+        <div class="row"><span class="crest" style="background:#5b3a86">WW</span><span class="tn">Westgate Wanderers United</span></div>
+        <div class="foot"><span class="meta"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0a004f" stroke-width="2.4"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Westgate Domain</span></div>
+      </div>
+    </div>
+    <div class="a">
+      <div class="when"><u>Sat 30 May</u><b>3–1</b><i>Won</i></div>
+      <div class="body">
+        <div class="row"><span class="crest" style="background:#1f2a63">KU</span><span class="tn">Kingsford United</span><span class="sc">3</span></div>
+        <div class="row"><span class="crest" style="background:#7a3a1e">ER</span><span class="tn">Eastside Rovers</span><span class="sc dim">1</span></div>
+        <div class="foot"><span class="meta"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0a004f" stroke-width="2.4"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Kingsford Park</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="frame" style="left:560px;top:60px">
+  <p class="flabel"><b>3B</b>Kickoff strip on top</p>
+  <p class="fnote">The kickoff block becomes a full-width navy strip, so each team name gets the entire card width — the most room of any option, and long club names read at a larger size. Home side marked with a small electric label.</p>
+  <div class="pane">
+    <div class="b">
+      <div class="strip"><span>Sat 6 Jun · 2:00 PM</span><b>Today</b></div>
+      <div class="list">
+        <div class="row"><span class="crest" style="background:#1f2a63">KU</span><span class="tn">Kingsford United</span><span class="home">Home</span></div>
+        <div class="row"><span class="crest" style="background:#8a3c1c">NA</span><span class="tn">Northshore Albion</span></div>
+      </div>
+      <div class="foot"><span class="meta"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0a004f" stroke-width="2.4"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Memorial Stadium</span></div>
+    </div>
+    <div class="b">
+      <div class="strip"><span>Sun 14 Jun · 11:00 AM</span><b>Upcoming</b></div>
+      <div class="list">
+        <div class="row"><span class="crest" style="background:#28565e">HC</span><span class="tn">Harbour City Football Club</span><span class="home">Home</span></div>
+        <div class="row"><span class="crest" style="background:#5b3a86">WW</span><span class="tn">Westgate Wanderers United</span></div>
+      </div>
+      <div class="foot"><span class="meta"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0a004f" stroke-width="2.4"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Westgate Domain</span></div>
+    </div>
+    <div class="b">
+      <div class="strip"><span>Sat 30 May · Full Time</span><b>Won 3–1</b></div>
+      <div class="list">
+        <div class="row"><span class="crest" style="background:#1f2a63">KU</span><span class="tn">Kingsford United</span><span class="sc">3</span></div>
+        <div class="row"><span class="crest" style="background:#7a3a1e">ER</span><span class="tn">Eastside Rovers</span><span class="sc dim">1</span></div>
+      </div>
+      <div class="foot"><span class="meta"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0a004f" stroke-width="2.4"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Kingsford Park</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="frame" style="left:1060px;top:60px">
+  <p class="flabel"><b>3C</b>Electric rail, kickoff eyebrow</p>
+  <p class="fnote">No navy block at all — status lives in a coloured rail (electric upcoming, grey finished) and the kickoff sits as an eyebrow above the two names. Lightest of the three, and names run nearly edge to edge.</p>
+  <div class="pane">
+    <div class="c">
+      <div class="rail"></div>
+      <div class="body">
+        <div class="eyebrow"><span>Sat 6 Jun · 2:00 PM</span><b>Today</b></div>
+        <div class="row"><span class="crest" style="background:#1f2a63">KU</span><span class="tn">Kingsford United</span></div>
+        <div class="row"><span class="crest" style="background:#8a3c1c">NA</span><span class="tn">Northshore Albion</span></div>
+        <div class="foot"><span class="meta"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0a004f" stroke-width="2.4"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Memorial Stadium</span></div>
+      </div>
+    </div>
+    <div class="c">
+      <div class="rail"></div>
+      <div class="body">
+        <div class="eyebrow"><span>Sun 14 Jun · 11:00 AM</span><b class="ghost">Upcoming</b></div>
+        <div class="row"><span class="crest" style="background:#28565e">HC</span><span class="tn">Harbour City Football Club</span></div>
+        <div class="row"><span class="crest" style="background:#5b3a86">WW</span><span class="tn">Westgate Wanderers United</span></div>
+        <div class="foot"><span class="meta"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0a004f" stroke-width="2.4"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Westgate Domain</span></div>
+      </div>
+    </div>
+    <div class="c">
+      <div class="rail past"></div>
+      <div class="body">
+        <div class="eyebrow"><span>Sat 30 May · Full Time</span><b>Won 3–1</b></div>
+        <div class="row"><span class="crest" style="background:#1f2a63">KU</span><span class="tn">Kingsford United</span><span class="sc">3</span></div>
+        <div class="row"><span class="crest" style="background:#7a3a1e">ER</span><span class="tn">Eastside Rovers</span><span class="sc dim">1</span></div>
+        <div class="foot"><span class="meta"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0a004f" stroke-width="2.4"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Kingsford Park</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

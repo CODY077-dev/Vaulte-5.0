@@ -1,0 +1,68 @@
+// Lucide-style line icons rendered as inline SVG React components.
+const Ico = ({ size = 20, stroke = 2, className = '', children, fill = 'none' }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke="currentColor"
+    strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" className={className}>
+    {children}
+  </svg>
+);
+
+const Icons = {
+  Home: (p) => <Ico {...p}><path d="M3 9.5 12 3l9 6.5" /><path d="M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9" /><path d="M9 21v-7h6v7" /></Ico>,
+  Users: (p) => <Ico {...p}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></Ico>,
+  Calendar: (p) => <Ico {...p}><path d="M8 2v4" /><path d="M16 2v4" /><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M3 10h18" /></Ico>,
+  Message: (p) => <Ico {...p}><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></Ico>,
+  Trophy: (p) => <Ico {...p}><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /><path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></Ico>,
+  Plus: (p) => <Ico {...p}><path d="M12 5v14M5 12h14" /></Ico>,
+  ChevronLeft: (p) => <Ico {...p}><path d="M15 6l-6 6 6 6" /></Ico>,
+  ChevronRight: (p) => <Ico {...p}><path d="M9 6l6 6-6 6" /></Ico>,
+  ChevronDown: (p) => <Ico {...p}><path d="M6 9l6 6 6-6" /></Ico>,
+  Pin: (p) => <Ico {...p}><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11Z" /><circle cx="12" cy="10" r="2.5" /></Ico>,
+  Clock: (p) => <Ico {...p}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 1.8" /></Ico>,
+  Send: (p) => <Ico {...p}><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /><path d="m21.854 2.147-10.94 10.939" /></Ico>,
+  Mic: (p) => <Ico {...p}><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></Ico>,
+  Edit: (p) => <Ico {...p}><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3Z" /><path d="m15 5 4 4" /></Ico>,
+  Clipboard: (p) => <Ico {...p}><rect x="8" y="3" width="8" height="4" rx="1" /><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" /><path d="m9 14 2 2 4-4" /></Ico>,
+  Trash: (p) => <Ico {...p}><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" /></Ico>,
+  Check: (p) => <Ico {...p}><path d="M5 12.5 10 17l9-10" /></Ico>,
+  X: (p) => <Ico {...p}><path d="M6 6l12 12M18 6 6 18" /></Ico>,
+  Bell: (p) => <Ico {...p}><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" /><path d="M10 20a2 2 0 0 0 4 0" /></Ico>,
+  Shield: (p) => <Ico {...p}><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z" /></Ico>,
+  Lock: (p) => <Ico {...p}><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></Ico>,
+  Mail: (p) => <Ico {...p}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 6.5 8.5 6 8.5-6" /></Ico>,
+  Star: (p) => <Ico {...p}><path d="m12 3 2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 17.8 6.6 19.4l1.2-6L3.3 9.3l6.1-.7L12 3Z" /></Ico>,
+  User: (p) => <Ico {...p}><circle cx="12" cy="8" r="3.6" /><path d="M5 20a7 7 0 0 1 14 0" /></Ico>,
+  Locate: (p) => <Ico {...p}><circle cx="12" cy="12" r="3.2" /><path d="M12 2.5v3.2M12 18.3v3.2M2.5 12h3.2M18.3 12h3.2" /></Ico>,
+  Search: (p) => <Ico {...p}><circle cx="11" cy="11" r="6" /><path d="m20 20-3.5-3.5" /></Ico>,
+  Copy: (p) => <Ico {...p}><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></Ico>,
+  Settings: (p) => <Ico {...p}><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" /></Ico>,
+  LogOut: (p) => <Ico {...p}><path d="M14 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4" /><path d="M10 12H3m0 0 3.5-3.5M3 12l3.5 3.5" /></Ico>,
+  Phone: (p) => <Ico {...p}><path d="M5 4h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z" /></Ico>,
+  Camera: (p) => <Ico {...p}><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" /><circle cx="12" cy="13" r="3.2" /></Ico>,
+  Image: (p) => <Ico {...p}><rect x="3" y="3" width="18" height="18" rx="2.5" /><circle cx="9" cy="9" r="1.6" /><path d="m21 15-4.5-4.5L6 21" /></Ico>,
+  More: (p) => <Ico {...p}><circle cx="12" cy="5" r="1.4" fill="currentColor" stroke="none" /><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" /><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none" /></Ico>,
+  Eye: (p) => <Ico {...p}><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="3" /></Ico>,
+  EyeOff: (p) => <Ico {...p}><path d="M4 4l16 16" /><path d="M9.5 5.7A9.5 9.5 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.6M6.3 7.8A16 16 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 3-.5" /><path d="M9.5 10.5a3 3 0 0 0 4 4" /></Ico>,
+  ArrowRight: (p) => <Ico {...p}><path d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5" /></Ico>,
+  Whistle: (p) => <Ico {...p}><path d="M3 11a5 5 0 0 1 5-5h13l-3 4h-3a4 4 0 1 1-7.5 2" /><circle cx="8" cy="13" r="3" /></Ico>,
+  MapTrifold: (p) => <Ico {...p}><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2V6Z" /><path d="M9 4v14M15 6v14" /></Ico>,
+  Repeat: (p) => <Ico {...p}><path d="M4 9V8a3 3 0 0 1 3-3h10l-2.5-2.5M20 15v1a3 3 0 0 1-3 3H7l2.5 2.5" /></Ico>,
+  Megaphone: (p) => <Ico {...p}><g transform="scale(-1,1) translate(-24,0)"><path d="m3 11 18-5v12L3 14v-3z" /><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></g></Ico>,
+  Sparkles: (p) => <Ico {...p}><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /><path d="M20 3v4" /><path d="M22 5h-4" /><path d="M4 17v2" /><path d="M5 18H3" /></Ico>,
+  AlertCircle: (p) => <Ico {...p}><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5" /><path d="M12 16h.01" /></Ico>,
+  Activity: (p) => <Ico {...p}><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></Ico>,
+  PartyPopper: (p) => <Ico {...p}><path d="M5.8 11.3 2 22l10.7-3.79" /><path d="M4 3h.01" /><path d="M22 8h.01" /><path d="M15 2h.01" /><path d="M22 20h.01" /><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10" /><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17" /><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7" /><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z" /></Ico>,
+  FolderOpen: (p) => <Ico {...p}><path d="M4 7a1 1 0 0 1 1-1h4l2 2h6a1 1 0 0 1 1 1v1H4V7Z" /><path d="M4 10h16l-1.6 8a1 1 0 0 1-1 .8H5.6a1 1 0 0 1-1-.8L3 10" /></Ico>,
+  CalendarPlus: (p) => <Ico {...p}><rect x="3.5" y="5" width="17" height="16" rx="2.5" /><path d="M3.5 9.5h17M8 3v4M16 3v4" /><path d="M12 13v4M10 15h4" /></Ico>,
+  CreditCard: (p) => <Ico {...p}><rect x="2" y="5" width="20" height="14" rx="2.5" /><path d="M2 10h20" /></Ico>,
+  ExternalLink: (p) => <Ico {...p}><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" /></Ico>,
+  Archive: (p) => <Ico {...p}><rect x="3" y="4" width="18" height="4" rx="1" /><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8" /><path d="M10 12h4" /></Ico>,
+  ShieldCheck: (p) => <Ico {...p}><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z" /><path d="m9 12 2 2 4-4" /></Ico>,
+  Minus: (p) => <Ico {...p}><path d="M5 12h14" /></Ico>,
+  LogIn: (p) => <Ico {...p}><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><path d="M10 17l5-5-5-5" /><path d="M15 12H3" /></Ico>,
+  GripVertical: (p) => <Ico {...p} fill="currentColor"><circle cx="9" cy="6" r="1.2" stroke="none" /><circle cx="9" cy="12" r="1.2" stroke="none" /><circle cx="9" cy="18" r="1.2" stroke="none" /><circle cx="15" cy="6" r="1.2" stroke="none" /><circle cx="15" cy="12" r="1.2" stroke="none" /><circle cx="15" cy="18" r="1.2" stroke="none" /></Ico>,
+  UserCog: (p) => <Ico {...p}><circle cx="10" cy="8" r="3.5" /><path d="M4 20a6 6 0 0 1 9.5-4.8" /><circle cx="18" cy="17.5" r="2.5" /><path d="M18 13.7v1.3M18 20v1.3M21.3 17.5H20M16 17.5h-1.3" /></Ico>,
+  Filter: (p) => <Ico {...p}><path d="M3 5h18l-7 8v6l-4-2v-4L3 5Z" /></Ico>,
+  Calendar2: (p) => <Ico {...p}><rect x="3.5" y="5" width="17" height="16" rx="2.5" /><path d="M3.5 9.5h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17.5h2" /></Ico>,
+};
+
+window.Icons = Icons;

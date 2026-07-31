@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="design_doc_mode" content="canvas">
+<title>Event Form — 3 Layouts</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#0a004f;--electric:#2f6bff;--ink:#0f172a;--muted:#64748b;--faint:#94a3b8;--line:#eef1f6}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Geist',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink)}
+a{color:var(--navy)}a:hover{color:var(--electric)}
+.frame{position:absolute;width:430px}
+.flabel{font-size:13px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.14em;color:#475569;margin:0 0 5px 4px}
+.flabel b{color:var(--electric);margin-right:8px}
+.fnote{font-size:11.5px;font-weight:600;color:#64748b;margin:0 0 14px 4px;line-height:1.55;max-width:400px}
+.screen{width:390px;background:#fff;border-radius:26px;padding:18px 18px 22px;box-shadow:0 14px 38px rgba(15,23,42,.13)}
+svg{display:block}
+.lab{font-size:9.5px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.15em;color:var(--navy);margin-bottom:7px}
+.val{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.ph,.val.ph,.v.ph{color:#9aa4b8}
+
+/* ---- Option 1 : single hard-outlined card, hairline rows ---- */
+.card1{border:1.5px solid var(--navy);border-radius:22px;overflow:hidden}
+.r1{display:flex;align-items:center;gap:12px;padding:13px 15px;border-top:1px solid var(--line)}
+.r1:first-child{border-top:0}
+.r1 .k{font-size:9px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.15em;color:var(--faint);flex:none;width:66px}
+.r1 .v{flex:1;min-width:0;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.split{display:flex;border-top:1px solid var(--line)}
+.split>div{flex:1;padding:13px 15px}
+.split>div+div{border-left:1px solid var(--line)}
+.split .k{font-size:9px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.15em;color:var(--faint);margin-bottom:4px}
+.mini{font-size:8.5px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:var(--electric);flex:none}
+.tg{width:40px;height:23px;border-radius:99px;background:#e2e8f0;position:relative;flex:none}
+.tg s{position:absolute;top:2.5px;left:2.5px;width:18px;height:18px;border-radius:99px;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.2)}
+.tg.on{background:var(--electric)}.tg.on s{left:19.5px}
+.notes1{margin-top:12px;border:1.5px solid var(--navy);border-radius:18px;padding:12px 14px;min-height:74px}
+
+/* ---- Option 2 : underline fields, paired when-row ---- */
+.u{border-bottom:1.5px solid var(--navy);padding:0 2px 9px}
+.u.big{border-bottom-width:2px}
+.f2{margin-bottom:19px}
+.row2{display:flex;gap:16px}
+.row2>div{flex:1}
+.chips{display:flex;gap:8px}
+.chip{flex:1;height:38px;border-radius:12px;border:1.5px solid #dbe3f5;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.link{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.15em;color:var(--electric)}
+.hint{font-size:10px;font-weight:700;color:var(--faint);margin-top:8px}
+
+/* ---- Option 3 : filled fields + navy when-band ---- */
+.f3{background:#f3f6fc;border-radius:16px;padding:10px 14px 11px;position:relative}
+.f3 .k{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:#8b95ac;margin-bottom:4px}
+.band{background:var(--navy);border-radius:18px;display:flex;overflow:hidden;position:relative}
+.band>div{flex:1;padding:13px 15px}
+.band>div+div{border-left:1px solid rgba(255,255,255,.14)}
+.band .k{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:#7ea2ff;margin-bottom:5px}
+.band .v{font-size:15px;font-weight:800;color:#fff;letter-spacing:-.01em;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rule{height:3px;background:var(--electric);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.iconbtn{width:32px;height:32px;border-radius:11px;background:#fff;border:1px solid #dbe3f5;display:flex;align-items:center;justify-content:center;flex:none}
+.r3{display:flex;align-items:center;gap:10px;padding:12px 2px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.r3 .tg{flex:none}
+.r3>span:not(.tg){flex:1;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.15em;color:#475569}
+</style>
+</head>
+<body>
+
+<!-- ============ OPTION 1 ============ -->
+<div class="frame" style="left:40px;top:60px">
+  <p class="flabel"><b>1</b>One Outlined Card</p>
+  <p class="fnote">Every "when &amp; where" field collapses into a single hard-outlined card divided by hairlines — one box instead of six. Date and time share a split row, location keeps a compact "Use mine" link rather than two dashed tiles, and Repeat is just another row. Notes stays separate because it's the only field you write into.</p>
+  <div class="screen">
+    <div class="card1">
+      <div class="r1"><span class="k">Title</span><span class="v ph">e.g. Tactical Drill</span></div>
+      <div class="split">
+        <div><div class="k">Date</div><div class="val" style="display:flex;align-items:center;justify-content:space-between;gap:6px">Tue, 2 Jun<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div></div>
+        <div><div class="k">Time</div><div class="val" style="display:flex;align-items:center;justify-content:space-between;gap:6px">6:00 PM<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div></div>
+      </div>
+      <div class="r1">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a004f" stroke-width="2.2" style="flex:none"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>
+        <span class="v ph">Add a location</span>
+        <span class="mini">Use mine</span>
+      </div>
+      <div class="r1">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" style="flex:none"><path d="M17 2l4 4-4 4"></path><path d="M3 11V9a4 4 0 014-4h14"></path><path d="M7 22l-4-4 4-4"></path><path d="M21 13v2a4 4 0 01-4 4H3"></path></svg>
+        <span class="v" style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.15em;color:#475569">Repeat</span>
+        <span class="tg"><s></s></span>
+      </div>
+    </div>
+    <div class="lab" style="margin:16px 0 7px 2px">Notes (Optional)</div>
+    <div class="notes1"><span class="val ph" style="font-weight:700">e.g. Wear home colours</span></div>
+  </div>
+</div>
+
+<!-- ============ OPTION 2 ============ -->
+<div class="frame" style="left:520px;top:60px">
+  <p class="flabel"><b>2</b>Underline Fields</p>
+  <p class="fnote">Boxes drop away entirely — a navy rule under each value carries the structure, so the screen reads as typed content rather than a stack of containers. Title gets the biggest type, date and time pair on one line, and Repeat becomes a two-state Once / Repeats chip so its meaning is visible without a toggle.</p>
+  <div class="screen">
+    <div class="f2">
+      <div class="lab">Event Title</div>
+      <div class="u big"><span class="ph" style="font-size:21px;font-weight:900;letter-spacing:-.02em">e.g. Tactical Drill</span></div>
+    </div>
+    <div class="row2 f2">
+      <div>
+        <div class="lab">Date</div>
+        <div class="u" style="display:flex;align-items:center;justify-content:space-between;gap:6px"><span class="val">Tue, 2 Jun</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+      </div>
+      <div>
+        <div class="lab">Time</div>
+        <div class="u" style="display:flex;align-items:center;justify-content:space-between;gap:6px"><span class="val">6:00 PM</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+      </div>
+    </div>
+    <div class="f2">
+      <div class="lab">Location <span style="color:#b6bfd0">— optional</span></div>
+      <div class="u" style="display:flex;align-items:center;gap:10px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a004f" stroke-width="2.2" style="flex:none"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>
+        <span class="val ph" style="flex:1">e.g. Memorial Stadium</span>
+      </div>
+      <span class="link"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2f6bff" stroke-width="2.8"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg>Use my current location</span>
+    </div>
+    <div class="f2">
+      <div class="lab">Schedule</div>
+      <div class="chips"><span class="chip on">One-off</span><span class="chip">Repeats weekly</span></div>
+    </div>
+    <div>
+      <div class="lab">Notes <span style="color:#b6bfd0">— optional</span></div>
+      <div class="u" style="min-height:54px"><span class="val ph" style="font-weight:700">e.g. Wear home colours</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ OPTION 3 ============ -->
+<div class="frame" style="left:1000px;top:60px">
+  <p class="flabel"><b>3</b>Navy When-Band</p>
+  <p class="fnote">The two fields that matter most — date and time — get pulled out of the form into a navy band with the angled electric rule, matching the sheet header and the day carousel. Everything else calms down to soft filled fields with the label tucked inside, and location's two dashed tiles shrink to a pair of icon buttons.</p>
+  <div class="screen">
+    <div style="margin-bottom:14px">
+      <div class="f3"><div class="k">Event Title</div><div class="val ph">e.g. Tactical Drill</div></div>
+    </div>
+    <div style="margin-bottom:14px">
+      <div class="band">
+        <div><div class="k">Date</div><div class="v">Tue, 2 Jun<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7ea2ff" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div></div>
+        <div><div class="k">Time</div><div class="v">6:00 PM<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7ea2ff" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div></div>
+      </div>
+      <div class="rule" style="margin:0 10px"></div>
+    </div>
+    <div style="margin-bottom:14px;display:flex;gap:9px;align-items:stretch">
+      <div class="f3" style="flex:1"><div class="k">Location — optional</div><div class="val ph">e.g. Memorial Stadium</div></div>
+      <div style="display:flex;flex-direction:column;gap:7px;justify-content:center">
+        <span class="iconbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0a004f" stroke-width="2.2"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.6"></circle></svg></span>
+        <span class="iconbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0a004f" stroke-width="2.4"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></span>
+      </div>
+    </div>
+    <div class="r3" style="margin-bottom:14px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" style="flex:none"><path d="M17 2l4 4-4 4"></path><path d="M3 11V9a4 4 0 014-4h14"></path><path d="M7 22l-4-4 4-4"></path><path d="M21 13v2a4 4 0 01-4 4H3"></path></svg>
+      <span>Repeat</span>
+      <span class="tg"><s></s></span>
+    </div>
+    <div class="f3" style="min-height:82px"><div class="k">Notes — optional</div><div class="val ph" style="font-weight:700">e.g. Wear home colours</div></div>
+  </div>
+</div>
+
+</body>
+</html>

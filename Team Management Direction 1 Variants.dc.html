@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="design_doc_mode" content="canvas">
+<title>Team Management — Direction 1 Variants</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#0a004f;--electric:#2f6bff;--ink:#0f172a;--muted:#64748b;--faint:#94a3b8;--line:#e8edf4}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Geist',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink)}
+a{color:var(--navy)}a:hover{color:var(--electric)}
+.frame{position:absolute;width:430px}
+.flabel{font-size:13px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.14em;color:#475569;margin:0 0 5px 4px}
+.flabel b{color:var(--electric);margin-right:8px}
+.fnote{font-size:11.5px;font-weight:600;color:#64748b;margin:0 0 14px 4px;line-height:1.5;max-width:392px}
+.screen{width:390px;height:780px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 14px 40px rgba(15,23,42,.16);display:flex;flex-direction:column}
+.hd{position:relative;background:var(--navy);padding:0 16px 18px;overflow:hidden;flex:none}
+.hd .dots{position:absolute;inset:0;background-image:radial-gradient(var(--electric) 1.7px,transparent 1.8px);background-size:11px 11px;-webkit-mask-image:radial-gradient(140% 130% at 92% 4%,#000 0%,transparent 52%);mask-image:radial-gradient(140% 130% at 92% 4%,#000 0%,transparent 52%);opacity:.5}
+.hd .glow{position:absolute;top:-60px;right:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(47,107,255,.55),transparent 68%)}
+.hd .rule{position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--electric);clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%)}
+.hd .in{position:relative;z-index:2}
+.sb{display:flex;align-items:center;justify-content:space-between;padding:12px 2px 10px;color:#fff;font-size:12px;font-weight:800}
+.bars{display:flex;gap:3px;align-items:flex-end}
+.bars i{display:block;width:3px;background:#fff;border-radius:1px}
+.hrow{display:flex;align-items:center;gap:12px}
+.back{width:38px;height:38px;border-radius:99px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex:none}
+.htitle{flex:1;font-size:21px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.01em;color:#fff;line-height:1}
+.chip{height:34px;padding:0 13px;border-radius:20px;display:flex;align-items:center;gap:6px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:#fff;background:rgba(255,255,255,.14);flex:none}
+.hsub{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.16em;color:#9db4ff;margin-top:10px}
+.body{flex:1;padding:16px;display:flex;flex-direction:column;gap:13px;overflow:hidden}
+.body>*{flex:none}
+.secbar{display:flex;align-items:center;gap:9px}
+.secttl{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);white-space:nowrap}
+.secn{font-size:9px;font-weight:900;color:var(--faint);letter-spacing:.12em}
+.secline{flex:1;height:1.5px;background:var(--line)}
+.txtbtn{font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;color:var(--electric);white-space:nowrap}
+.search{display:flex;align-items:center;gap:8px;height:40px;padding:0 13px;border-radius:13px;border:1.5px solid var(--navy)}
+.search span{font-size:11.5px;font-weight:700;color:#a3adc2}
+.ini{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#fff;flex:none}
+.nm{font-size:12.5px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+.pos{font-size:8.5px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:#8b96ab;margin-top:3px}
+.tagC{padding:0 6px;height:16px;border-radius:99px;background:var(--navy);color:#fff;font-size:7.5px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;display:flex;align-items:center;flex:none}
+.tagV{padding:0 6px;height:16px;border-radius:99px;border:1.5px solid var(--navy);color:var(--navy);font-size:7.5px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;display:flex;align-items:center;flex:none}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0}
+.row+.row{border-top:1px solid var(--line)}
+svg{display:block}
+/* A — one navy leadership strip */
+.strip{display:flex;background:var(--navy);border-radius:18px;overflow:hidden}
+.strip div{flex:1;padding:12px 11px;display:flex;flex-direction:column}
+.strip div+div{border-left:1px solid rgba(255,255,255,.14)}
+.strip .k{font-size:7.5px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:#7d92e8}
+.strip .n{font-size:11.5px;font-weight:900;color:#fff;margin-top:6px;line-height:1.2;min-height:28px}
+.strip .r{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;color:#9db4ff;margin-top:auto;padding-top:4px}
+/* B — grouped by unit, numbers not avatars */
+.unit{font-size:8.5px;font-weight:900;text-transform:uppercase;letter-spacing:.2em;color:var(--electric);padding:8px 0 2px}
+.num{width:24px;text-align:center;font-size:13px;font-weight:900;font-style:italic;color:var(--electric);flex:none}
+.lead3{display:flex;gap:9px}
+.lcard{flex:1;border:1.5px solid var(--navy);border-radius:16px;padding:11px}
+.lcard.dark{background:var(--navy);border-color:var(--navy)}
+.lcard .k{font-size:7.5px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:var(--faint)}
+.lcard.dark .k{color:#7d92e8}
+.lcard .n{font-size:12px;font-weight:900;color:var(--ink);margin-top:7px;line-height:1.2}
+.lcard.dark .n{color:#fff}
+.lcard .r{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);margin-top:3px}
+.lcard.dark .r{color:#9db4ff}
+/* C — coach banner + roster with availability column */
+.coach{display:flex;align-items:center;gap:13px;border:1.5px solid var(--navy);border-radius:18px;padding:12px 14px}
+.avbig{width:44px;height:44px;border-radius:14px;background:#4353e0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex:none}
+.st{width:8px;height:8px;border-radius:99px;flex:none}
+.st.go{background:#22c55e}.st.out{background:#ef4444}.st.tbd{background:#f59e0b}
+.mini{display:flex;gap:12px;font-size:8.5px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.mini span{display:flex;align-items:center;gap:5px}
+</style>
+</head>
+<body>
+
+<!-- A -->
+<div class="frame" style="left:60px;top:60px">
+  <p class="flabel"><b>1A</b>One navy leadership strip</p>
+  <p class="fnote">The three leadership cards fuse into a single navy strip divided by hairlines — one solid block of colour instead of three, so the roster below reads as the page's main body. Same hairline list, initials kept for quick face-matching.</p>
+  <div class="screen">
+    <div class="hd">
+      <div class="dots"></div><div class="glow"></div><div class="rule"></div>
+      <div class="in">
+        <div class="sb"><span>9:41</span><span class="bars"><i style="height:5px"></i><i style="height:8px"></i><i style="height:11px"></i><i style="height:13px;opacity:.4"></i></span></div>
+        <div class="hrow"><div class="back"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M15 18l-6-6 6-6"/></svg></div><div class="htitle">Team Management</div><div class="chip">Edit</div></div>
+        <p class="hsub">Kingsford United · 16 Members</p>
+      </div>
+    </div>
+    <div class="body">
+      <div class="strip">
+        <div><div class="k">Head Coach</div><div class="n">Daniel Reeve</div><div class="r">Coach</div></div>
+        <div><div class="k">Captain</div><div class="n">Jordan Pierce</div><div class="r">GK</div></div>
+        <div><div class="k">Vice</div><div class="n">Leo Faata</div><div class="r">DM</div></div>
+      </div>
+      <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a3adc2" stroke-width="2.4"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5"/></svg><span>Search members…</span></div>
+      <div class="secbar"><span class="secttl">Players</span><span class="secn">16</span><span class="secline"></span><span class="txtbtn">A–Z</span></div>
+      <div>
+        <div class="row"><span class="ini" style="background:#8d2b4a">JP</span><div style="flex:1"><div class="nm">Jordan Pierce</div><div class="pos">GK</div></div><span class="tagC">C</span></div>
+        <div class="row"><span class="ini" style="background:#7a3a1e">MW</span><div style="flex:1"><div class="nm">Marcus Webb</div><div class="pos">RB</div></div></div>
+        <div class="row"><span class="ini" style="background:#2f6b5e">TW</span><div style="flex:1"><div class="nm">Tane Wiremu</div><div class="pos">CB</div></div></div>
+        <div class="row"><span class="ini" style="background:#8a3c1c">EB</span><div style="flex:1"><div class="nm">Eli Brooks</div><div class="pos">CB</div></div></div>
+        <div class="row"><span class="ini" style="background:#1f2a63">SO</span><div style="flex:1"><div class="nm">Sam O'Connor</div><div class="pos">LB</div></div></div>
+        <div class="row"><span class="ini" style="background:#28565e">LF</span><div style="flex:1"><div class="nm">Leo Faata</div><div class="pos">DM</div></div><span class="tagV">VC</span></div>
+        <div class="row"><span class="ini" style="background:#5b3a86">RS</span><div style="flex:1"><div class="nm">Ravi Singh</div><div class="pos">CM</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- B -->
+<div class="frame" style="left:560px;top:60px">
+  <p class="flabel"><b>1B</b>Grouped by unit, shirt numbers</p>
+  <p class="fnote">Leadership cards stay, but the roster drops avatars for shirt numbers and groups players by unit — Goalkeepers, Defence, Midfield, Attack. Reads like a squad list a coach would write out, and makes gaps in a unit obvious.</p>
+  <div class="screen">
+    <div class="hd">
+      <div class="dots"></div><div class="glow"></div><div class="rule"></div>
+      <div class="in">
+        <div class="sb"><span>9:41</span><span class="bars"><i style="height:5px"></i><i style="height:8px"></i><i style="height:11px"></i><i style="height:13px;opacity:.4"></i></span></div>
+        <div class="hrow"><div class="back"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M15 18l-6-6 6-6"/></svg></div><div class="htitle">Team Management</div><div class="chip">Edit</div></div>
+        <p class="hsub">Kingsford United · 16 Members</p>
+      </div>
+    </div>
+    <div class="body">
+      <div class="lead3">
+        <div class="lcard dark"><div class="k">Head Coach</div><div class="n">Daniel Reeve</div><div class="r">Coach</div></div>
+        <div class="lcard"><div class="k">Captain</div><div class="n">Jordan Pierce</div><div class="r">GK</div></div>
+        <div class="lcard"><div class="k">Vice</div><div class="n">Leo Faata</div><div class="r">DM</div></div>
+      </div>
+      <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a3adc2" stroke-width="2.4"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5"/></svg><span>Search members…</span></div>
+      <div>
+        <p class="unit">Goalkeepers</p>
+        <div class="row"><span class="num">1</span><div style="flex:1"><div class="nm">Jordan Pierce</div></div><span class="tagC">C</span></div>
+        <div class="row"><span class="num">13</span><div style="flex:1"><div class="nm">Finn Doyle</div></div></div>
+        <p class="unit">Defence</p>
+        <div class="row"><span class="num">2</span><div style="flex:1"><div class="nm">Marcus Webb</div><div class="pos">RB</div></div></div>
+        <div class="row"><span class="num">3</span><div style="flex:1"><div class="nm">Tane Wiremu</div><div class="pos">CB</div></div></div>
+        <div class="row"><span class="num">4</span><div style="flex:1"><div class="nm">Eli Brooks</div><div class="pos">CB</div></div></div>
+        <div class="row"><span class="num">5</span><div style="flex:1"><div class="nm">Sam O'Connor</div><div class="pos">LB</div></div></div>
+        <p class="unit">Midfield</p>
+        <div class="row"><span class="num">6</span><div style="flex:1"><div class="nm">Leo Faata</div><div class="pos">DM</div></div><span class="tagV">VC</span></div>
+        <div class="row"><span class="num">7</span><div style="flex:1"><div class="nm">Ravi Singh</div><div class="pos">CM</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C -->
+<div class="frame" style="left:1060px;top:60px">
+  <p class="flabel"><b>1C</b>Coach banner + availability column</p>
+  <p class="fnote">One wide coach banner replaces the three cards, captain and vice move into the roster as tags, and each row gains this week's availability dot with a summary line above — so the page answers "who's around" as well as "who's in the team".</p>
+  <div class="screen">
+    <div class="hd">
+      <div class="dots"></div><div class="glow"></div><div class="rule"></div>
+      <div class="in">
+        <div class="sb"><span>9:41</span><span class="bars"><i style="height:5px"></i><i style="height:8px"></i><i style="height:11px"></i><i style="height:13px;opacity:.4"></i></span></div>
+        <div class="hrow"><div class="back"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M15 18l-6-6 6-6"/></svg></div><div class="htitle">Team Management</div><div class="chip">Edit</div></div>
+        <p class="hsub">Kingsford United · 16 Members</p>
+      </div>
+    </div>
+    <div class="body">
+      <div class="coach">
+        <span class="avbig">DR</span>
+        <div style="flex:1"><div class="nm" style="font-size:14px">Daniel Reeve</div><div class="pos">Head Coach · Manages this team</div></div>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c3ccdd" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>
+      </div>
+      <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a3adc2" stroke-width="2.4"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5"/></svg><span>Search members…</span></div>
+      <div class="secbar"><span class="secttl">Players</span><span class="secn">16</span><span class="secline"></span><span class="txtbtn">A–Z</span></div>
+      <div class="mini"><span><i class="st go" style="display:block"></i>12 Going</span><span><i class="st out" style="display:block"></i>2 Out</span><span><i class="st tbd" style="display:block"></i>2 TBD</span></div>
+      <div>
+        <div class="row"><span class="ini" style="background:#8d2b4a">JP</span><div style="flex:1"><div class="nm">Jordan Pierce</div><div class="pos">GK</div></div><span class="tagC">C</span><span class="st go"></span></div>
+        <div class="row"><span class="ini" style="background:#7a3a1e">MW</span><div style="flex:1"><div class="nm">Marcus Webb</div><div class="pos">RB</div></div><span class="st go"></span></div>
+        <div class="row"><span class="ini" style="background:#2f6b5e">TW</span><div style="flex:1"><div class="nm">Tane Wiremu</div><div class="pos">CB</div></div><span class="st go"></span></div>
+        <div class="row"><span class="ini" style="background:#8a3c1c">EB</span><div style="flex:1"><div class="nm">Eli Brooks</div><div class="pos">CB</div></div><span class="st out"></span></div>
+        <div class="row"><span class="ini" style="background:#1f2a63">SO</span><div style="flex:1"><div class="nm">Sam O'Connor</div><div class="pos">LB</div></div><span class="st go"></span></div>
+        <div class="row"><span class="ini" style="background:#28565e">LF</span><div style="flex:1"><div class="nm">Leo Faata</div><div class="pos">DM</div></div><span class="tagV">VC</span><span class="st go"></span></div>
+        <div class="row"><span class="ini" style="background:#5b3a86">RS</span><div style="flex:1"><div class="nm">Ravi Singh</div><div class="pos">CM</div></div><span class="st tbd"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

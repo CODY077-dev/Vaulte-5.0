@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Announcement — Popup Options</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+<script>
+  tailwind.config = { theme: { extend: { colors: { primary:'#0a004f', accent:'#2f6bff' }, fontFamily: { sans:['Geist','ui-sans-serif','system-ui','sans-serif'] } } } };
+</script>
+<style>
+  body { background:#eef0f4; font-family:'Geist',ui-sans-serif,system-ui,sans-serif; }
+  .stage { width:430px; background:#c9ccd6; border-radius:30px; padding:26px 22px; box-shadow:0 24px 60px -24px rgba(10,0,79,0.4); }
+  .modal { width:386px; background:#fff; border-radius:30px; overflow:hidden; box-shadow:0 30px 70px -20px rgba(10,0,79,0.55); }
+  .lbl { font-size:10px; font-weight:900; letter-spacing:0.18em; text-transform:uppercase; color:#94a3b8; }
+  .field { background:#f4f5f9; border-radius:18px; }
+  .ph { color:#9aa3b2; font-weight:700; }
+  .ico { stroke-width:2.4; }
+  svg { display:inline-block; }
+</style>
+</head>
+<body class="min-h-screen py-12 px-6">
+  <div class="max-w-[1480px] mx-auto">
+    <header class="mb-10 text-center">
+      <h1 class="text-2xl font-black uppercase italic tracking-tight text-slate-900">New Announcement — 3 Popups</h1>
+      <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mt-2">Sportier takes with the brand blues</p>
+    </header>
+    <div id="grid" class="flex flex-wrap gap-14 justify-center items-start"></div>
+    <p class="text-center text-[11px] font-bold text-slate-400 mt-12 max-w-lg mx-auto leading-relaxed">Tell me which to build into the live popup.</p>
+  </div>
+
+<script>
+const meg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="ico" width="20" height="20"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>`;
+const users = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="ico" width="16" height="16"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>`;
+const chat = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="ico" width="16" height="16"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`;
+const chev = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="ico" width="18" height="18"><path d="m6 9 6 6 6-6"/></svg>`;
+const send = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="ico" width="20" height="20"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>`;
+const bell = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="ico" width="17" height="17"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`;
+const xmark = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="ico" width="18" height="18"><path d="M18 6 6 18M6 6l12 12"/></svg>`;
+
+// ---------- Option 1 · Navy energy header ----------
+function opt1(){ return `
+  <div class="modal">
+    <div class="relative px-6 pt-6 pb-7 text-white overflow-hidden" style="background:#0a004f;">
+      <svg class="absolute inset-0 w-full h-full" viewBox="0 0 386 132" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="g1" cx="0.9" cy="0.0" r="0.9"><stop offset="0" stop-color="#2f6bff" stop-opacity="0.85"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="386" height="132" fill="#0a004f"/>
+        <rect width="386" height="132" fill="url(#g1)" opacity="0.5"/>
+      </svg>
+      <div class="relative flex items-start justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.2);">${meg}</div>
+          <div><h3 class="text-[20px] font-black uppercase italic leading-none tracking-tight">New<br/>Announcement</h3></div>
+        </div>
+        <button class="w-9 h-9 rounded-full flex items-center justify-center text-white/80" style="background:rgba(255,255,255,0.12);">${xmark}</button>
+      </div>
+      <div class="absolute left-0 right-0 bottom-0 h-[3px]" style="background:#2f6bff;"></div>
+    </div>
+    <div class="px-6 pt-5 pb-6 space-y-4">
+      <div class="grid grid-cols-2 gap-2.5">
+        <button class="h-11 rounded-2xl flex items-center justify-center gap-2 text-white text-[12px] font-black uppercase tracking-widest" style="background:#0a004f;">${users}Teams</button>
+        <button class="h-11 rounded-2xl flex items-center justify-center gap-2 text-slate-500 text-[12px] font-black uppercase tracking-widest field">${chat}Direct</button>
+      </div>
+      <div><p class="lbl mb-2">Send To</p>
+        <div class="field h-12 px-4 flex items-center justify-between"><span class="text-[13px] font-black text-slate-800 uppercase tracking-wide">All Teams</span><span class="text-slate-400">${chev}</span></div></div>
+      <div class="field h-12 px-4 flex items-center"><span class="ph text-[14px]">Title</span></div>
+      <div class="field h-28 px-4 pt-3 relative"><span class="ph text-[14px]">Message</span>
+        <button class="absolute right-3 bottom-3 w-11 h-11 rounded-2xl flex items-center justify-center text-white" style="background:#2f6bff;box-shadow:0 8px 18px -6px rgba(47,107,255,0.7);">${send}</button></div>
+      <div class="flex items-center justify-between pt-1">
+        <span class="flex items-center gap-2 text-[12px] font-black uppercase tracking-widest text-slate-700">${bell}Mark as Urgent</span>
+        <div class="w-12 h-7 rounded-full bg-slate-200 relative"><div class="absolute top-0.5 left-0.5 w-6 h-6 rounded-full bg-white shadow"></div></div>
+      </div>
+    </div>
+  </div>`; }
+
+// ---------- Option 2 · Electric accents on white ----------
+function opt2(){ return `
+  <div class="modal">
+    <div class="px-6 pt-6 pb-3 flex items-start justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white" style="background:linear-gradient(135deg,#2f6bff,#0a004f);box-shadow:0 10px 22px -8px rgba(47,107,255,0.7);">${meg}</div>
+        <div><p class="text-[9px] font-black uppercase tracking-[0.2em]" style="color:#2f6bff;">Broadcast</p><h3 class="text-[19px] font-black uppercase italic leading-none tracking-tight text-slate-900 mt-1">New Announcement</h3></div>
+      </div>
+      <button class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">${xmark}</button>
+    </div>
+    <div class="px-6 pt-3 pb-6 space-y-4">
+      <div class="grid grid-cols-2 gap-2.5">
+        <button class="h-11 rounded-2xl flex items-center justify-center gap-2 text-white text-[12px] font-black uppercase tracking-widest" style="background:#2f6bff;box-shadow:0 8px 18px -8px rgba(47,107,255,0.7);">${users}Teams</button>
+        <button class="h-11 rounded-2xl flex items-center justify-center gap-2 text-slate-500 text-[12px] font-black uppercase tracking-widest field">${chat}Direct</button>
+      </div>
+      <div><p class="lbl mb-2">Send To</p>
+        <div class="h-12 px-4 flex items-center justify-between rounded-2xl bg-white" style="border:2px solid #2f6bff;"><span class="text-[13px] font-black uppercase tracking-wide" style="color:#0a004f;">All Teams</span><span style="color:#2f6bff;">${chev}</span></div></div>
+      <div class="field h-12 px-4 flex items-center" style="border-left:3px solid #2f6bff;"><span class="ph text-[14px]">Title</span></div>
+      <div class="field h-28 px-4 pt-3 relative" style="border-left:3px solid #2f6bff;"><span class="ph text-[14px]">Message</span></div>
+      <div class="flex items-center justify-between pt-1">
+        <span class="flex items-center gap-2 text-[12px] font-black uppercase tracking-widest text-slate-700">${bell}Mark as Urgent</span>
+        <div class="w-12 h-7 rounded-full relative" style="background:#2f6bff;"><div class="absolute top-0.5 right-0.5 w-6 h-6 rounded-full bg-white shadow"></div></div>
+      </div>
+      <button class="w-full h-13 rounded-2xl flex items-center justify-center gap-2 text-white text-[13px] font-black uppercase tracking-widest italic mt-1" style="height:52px;background:#0a004f;">${send}Send Announcement</button>
+    </div>
+  </div>`; }
+
+// ---------- Option 3 · Stadium / speed-stripe header ----------
+function opt3(){ return `
+  <div class="modal">
+    <div class="relative text-white" style="background:#0a004f;height:96px;">
+      <svg class="absolute inset-0 w-full h-full" viewBox="0 0 386 96" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a004f"/><stop offset="1" stop-color="#1b1486"/></linearGradient></defs>
+        <polygon points="0,0 386,0 386,72 0,96" fill="url(#g3)"/>
+        <g transform="translate(300,14) skewX(-20)"><rect x="0" y="0" width="10" height="64" fill="#2f6bff"/><rect x="18" y="0" width="7" height="64" fill="rgba(47,107,255,0.5)"/></g>
+      </svg>
+      <div class="relative flex items-center justify-between px-6 h-full" style="padding-bottom:14px;">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl flex items-center justify-center" style="background:rgba(255,255,255,0.14);">${meg}</div>
+          <h3 class="text-[19px] font-black uppercase italic leading-none tracking-tight">New Announcement</h3>
+        </div>
+        <button class="w-9 h-9 rounded-full flex items-center justify-center text-white/80" style="background:rgba(255,255,255,0.12);">${xmark}</button>
+      </div>
+    </div>
+    <div class="px-6 pt-5 pb-6 space-y-4">
+      <div class="flex gap-1 p-1 rounded-full bg-slate-100">
+        <button class="flex-1 h-10 rounded-full flex items-center justify-center gap-2 text-white text-[11px] font-black uppercase tracking-widest" style="background:#0a004f;">${users}Teams</button>
+        <button class="flex-1 h-10 rounded-full flex items-center justify-center gap-2 text-slate-400 text-[11px] font-black uppercase tracking-widest">${chat}Direct</button>
+      </div>
+      <div><p class="lbl mb-2">Send To</p>
+        <div class="field h-12 px-4 flex items-center justify-between"><span class="text-[13px] font-black text-slate-800 uppercase tracking-wide">All Teams</span><span class="text-slate-400">${chev}</span></div></div>
+      <div class="field h-12 px-4 flex items-center"><span class="ph text-[14px]">Title</span></div>
+      <div class="field h-28 px-4 pt-3"><span class="ph text-[14px]">Message</span></div>
+      <div class="flex items-center justify-between pt-1">
+        <span class="flex items-center gap-2 text-[12px] font-black uppercase tracking-widest text-slate-700">${bell}Mark as Urgent</span>
+        <div class="w-12 h-7 rounded-full bg-slate-200 relative"><div class="absolute top-0.5 left-0.5 w-6 h-6 rounded-full bg-white shadow"></div></div>
+      </div>
+      <button class="relative w-full text-white text-[13px] font-black uppercase tracking-widest italic flex items-center justify-center gap-2 overflow-hidden" style="height:52px;background:#2f6bff;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);">${send}Send</button>
+    </div>
+  </div>`; }
+
+const opts=[['1 · Navy Energy Header',opt1],['2 · Electric Accents',opt2],['3 · Stadium Stripes',opt3]];
+document.getElementById('grid').innerHTML = opts.map(([name,fn])=>`
+  <div class="flex flex-col items-center gap-4">
+    <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">${name}</span>
+    <div class="stage flex justify-center">${fn()}</div>
+  </div>`).join('');
+</script>
+</body>
+</html>

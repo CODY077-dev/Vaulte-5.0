@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vaulte — The App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="explore.css" />
+<style>
+.approw{display:flex;gap:40px;align-items:flex-start}
+.approw .col{flex:1;min-width:0}
+@media(max-width:900px){.approw{flex-direction:column}}
+</style></head>
+<body>
+<div class="topnav"><div class="in">
+  <span class="bm">V<em>A</em>ULTE</span>
+  <nav>
+    <a href="Design Explorations.html">Overview</a>
+    <a href="The App.html" class="on">The App</a>
+    <a href="Home Layouts.html">Home Layouts</a>
+    <a href="Team Layouts.html">Team Page</a>
+    <a href="Components.html">Components</a>
+  </nav>
+  <a class="cta" href="Vaulte Coach Dashboard.html">Open prototype</a>
+</div></div><div class="phead"><div class="dots"></div><div class="base"></div><div class="in">
+  <div class="kick">Working prototype</div><h1>The app</h1><p>Sign in with any details, then switch between coach and player to see how each role changes home, teams, schedule and announcements. Everything signed off lives here.</p>
+</div></div>
+<main class="wrap">
+  <div class="approw">
+    <div class="bezel"><iframe src="Vaulte Coach Dashboard.html" title="Vaulte prototype"></iframe></div>
+    <div class="col">
+      <div class="sb"><span class="l">What's shipped</span></div>
+      <div class="notes" style="margin-top:14px">
+        <div><em></em><p><b>Navy halftone masthead</b> across home, teams and profile, with the angled electric baseline.</p></div>
+        <div><em></em><p><b>Team page redesign</b> — hero with crest and member count, Next Up card, electric Schedule and Lineup tiles, Team Hub row, navy access-code cards.</p></div>
+        <div><em></em><p><b>Day carousel</b> with expandable event cards, response dots and inline RSVP.</p></div>
+        <div><em></em><p><b>This Week stat pane</b> now leads with one number and a split micro bar in the coach view.</p></div>
+        <div><em></em><p><b>Section bars</b> with the angled electric underline and count chip, used on every screen.</p></div>
+        <div><em></em><p><b>Announcement cards</b> with accent rail, sender line and read-more, shared by home and team pages.</p></div>
+      </div>
+      <div class="sb" style="margin-top:34px"><span class="l">Role differences</span></div>
+      <div class="notes" style="margin-top:14px">
+        <div><em></em><p><b>Coach.</b> Three-up quick actions (Announcement · This Week · Add Event), team attendance cards, edit and assign controls, dashboard access code.</p></div>
+        <div><em></em><p><b>Player.</b> Two-up panes (This Week · Attendance), RSVP-first event cards, Options menu instead of edit controls.</p></div>
+      </div>
+      <div class="sb" style="margin-top:34px"><span class="l">Open it standalone</span></div>
+      <p class="lede" style="margin-top:14px">The embedded frame is fully interactive, but the standalone file is easier for a demo.</p>
+      <a class="cta" style="display:inline-flex;background:var(--navy);color:#fff" href="Vaulte Coach Dashboard.html">Open prototype →</a>
+    </div>
+  </div>
+</main><footer class="wrap"><p>Vaulte · Manage. Connect. Elevate.</p></footer>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a004f"/><rect x="26" y="30" width="20" height="20" rx="4" fill="#fff"/><rect x="54" y="30" width="20" height="20" rx="4" fill="#2f6bff"/><rect x="26" y="56" width="20" height="20" rx="4" fill="#2f6bff"/><rect x="54" y="56" width="20" height="20" rx="4" fill="#d6f24f"/></svg></template>
+<script src="explore.js"></script>
+</body>
+</html>

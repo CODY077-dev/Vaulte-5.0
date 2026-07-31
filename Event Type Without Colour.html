@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vaulte — Event Type Without Colour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="explore.css" />
+<style>
+.optgrid{display:flex;flex-wrap:wrap;gap:44px 40px;justify-content:center;align-items:flex-start;margin-top:28px}
+.opt{width:390px}
+.opth{font-size:13px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.14em;color:#475569;margin:0 0 4px 2px}
+.opth b{color:#2f6bff;margin-right:8px}
+.optn{font-size:11.5px;font-weight:600;color:#64748b;margin:0 0 16px 2px;line-height:1.5}
+.stage{background:#f1f5f9;border-radius:28px;padding:16px;box-shadow:0 12px 34px rgba(15,23,42,.12)}
+/* exact live DayCard shell */
+.daycard{background:#fff;border:2px solid rgba(10,0,79,.4);border-radius:28px;overflow:hidden;box-shadow:0 8px 30px -16px rgba(10,0,79,.25)}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:14px 12px}
+.dnav{width:36px;height:36px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#cbd5e1;flex-shrink:0}
+.dwd{font-size:20px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;color:#0a004f;line-height:1}
+.ddt{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.24em;color:#94a3b8;margin-top:6px}
+.hair{height:1px;background:rgba(37,99,235,.15);margin:0 16px}
+.rows{padding:12px;display:flex;flex-direction:column;gap:8px}
+.erow{border-radius:16px;background:#fff;border:1px solid rgba(10,0,79,.18);padding:10px;display:flex;align-items:center;gap:12px}
+.ring{position:relative;width:56px;height:56px;border-radius:999px;border:2px solid #0a004f;color:#0a004f;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.ring span{font-size:7px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;margin-top:2px;line-height:1}
+.ring i{position:absolute;top:0;right:0;width:12px;height:12px;border-radius:999px;border:2px solid #fff}
+.team{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:#0a004f}
+.title{font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;color:#0f172a;margin-top:2px;line-height:1.15}
+.meta{display:flex;align-items:center;gap:12px;margin-top:4px;color:#94a3b8;white-space:nowrap}
+.meta span{display:flex;align-items:center;gap:4px;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+.chev{width:28px;height:28px;border-radius:999px;border:1px solid rgba(10,0,79,.33);color:#0a004f;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+svg{display:block}
+/* B */
+.sq{width:48px;height:48px;border-radius:16px;border:1.5px solid rgba(10,0,79,.45);color:#0a004f;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chip{font-size:7.5px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;padding:3px 8px;border-radius:999px;border:1px solid rgba(10,0,79,.3);color:#0a004f}
+.chip.solid{background:#0a004f;color:#fff;border-color:#0a004f}
+/* C */
+.fill{width:52px;height:52px;border-radius:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.f1{background:#0a004f;color:#fff}
+.f2{background:rgba(10,0,79,.1);color:#0a004f}
+.f3{background:#fff;border:1.5px dashed rgba(10,0,79,.35);color:#0a004f}
+/* D */
+.trow{display:flex;align-items:center;gap:12px;padding:12px 10px}
+.trow+.trow{border-top:1px solid #eef2f7}
+.time{width:52px;flex-shrink:0;text-align:right}
+.time b{display:block;font-size:15px;font-weight:900;font-style:italic;letter-spacing:-.02em;color:#0a004f}
+.time s{text-decoration:none;display:block;font-size:7.5px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:#94a3b8;margin-top:2px}
+.rail{width:4px;align-self:stretch;border-radius:999px;background:#0a004f;flex-shrink:0}
+.rail.mid{background:rgba(10,0,79,.45)}
+.rail.low{background:rgba(10,0,79,.18)}
+</style></head>
+<body>
+<div class="topnav"><div class="in">
+  <span class="bm">V<em>A</em>ULTE</span>
+  <nav>
+    <a href="Design Explorations.html">Overview</a>
+    <a href="The App.html">The App</a>
+    <a href="Home Layouts.html">Home Layouts</a>
+    <a href="Event Type Without Colour.html" class="on">Event Types</a>
+    <a href="Team Layouts.html">Team Page</a>
+    <a href="Components.html">Components</a>
+  </nav>
+  <a class="cta" href="Vaulte Coach Dashboard.html">Open prototype</a>
+</div></div><div class="phead"><div class="dots"></div><div class="base"></div><div class="in">
+  <div class="kick">Exploration</div><h1>Event types<br />without colour</h1><p>The live day card, unchanged — same white shell, navy outline, chevron header and expandable rows. The only variable is how training, matches and meetings are told apart once the per-type colours come out.</p>
+</div></div>
+<main class="wrap">
+  <div class="sb"><span class="l">Four directions</span></div>
+  <div class="optgrid">
+
+  <!-- A -->
+  <div class="opt">
+    <p class="opth"><b>A</b>Icon + word, one colour</p>
+    <p class="optn">Everything navy. The ring keeps its icon and type word, so shape and label carry what colour was carrying. The status dot stays coloured — that's response state, not event type.</p>
+    <div class="stage"><div class="daycard">
+      <div class="dhead">
+        <div class="dnav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"></path></svg></div>
+        <div style="text-align:center"><p class="dwd">Tuesday</p><p class="ddt">2 June 2026</p></div>
+        <div class="dnav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"></path></svg></div>
+      </div>
+      <div class="hair"></div>
+      <div class="rows">
+        <div class="erow">
+          <div class="ring"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h4l2-5 3 10 2-5h7"></path></svg><span>Training</span><i style="background:#10b981"></i></div>
+          <div style="flex:1;min-width:0"><p class="team">Kingsford United</p><p class="title">Squad Training</p><div class="meta"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>5:30 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Kingsford Park</span></div></div>
+          <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+        </div>
+        <div class="erow">
+          <div class="ring"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 01-10 0V4z"></path></svg><span>Match</span><i style="background:#f59e0b"></i></div>
+          <div style="flex:1;min-width:0"><p class="team">Kingsford United</p><p class="title">vs Harbour City</p><div class="meta"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>2:00 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Memorial Stadium</span></div></div>
+          <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+        </div>
+        <div class="erow">
+          <div class="ring"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="9" r="3"></circle><path d="M3 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5"></path><circle cx="17" cy="10" r="2.4"></circle></svg><span>Meeting</span><i style="background:#94a3b8"></i></div>
+          <div style="flex:1;min-width:0"><p class="team">Kingsford United</p><p class="title">Parents Catch-Up</p><div class="meta"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>7:00 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Clubrooms</span></div></div>
+          <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- B -->
+  <div class="opt">
+    <p class="opth"><b>B</b>Type chip in the copy</p>
+    <p class="optn">Ring becomes a square icon tile and the type moves into the text as a chip. Matches get the filled chip, everything else outlined — one level of emphasis rather than a colour key.</p>
+    <div class="stage"><div class="daycard">
+      <div class="dhead">
+        <div class="dnav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"></path></svg></div>
+        <div style="text-align:center"><p class="dwd">Tuesday</p><p class="ddt">2 June 2026</p></div>
+        <div class="dnav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"></path></svg></div>
+      </div>
+      <div class="hair"></div>
+      <div class="rows">
+        <div class="erow">
+          <div class="sq"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h4l2-5 3 10 2-5h7"></path></svg></div>
+          <div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px"><span class="chip">Training</span><span class="team">Kingsford United</span></div><p class="title" style="margin-top:5px">Squad Training</p><div class="meta"><span>5:30 PM</span><span>Kingsford Park</span></div></div>
+          <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+        </div>
+        <div class="erow">
+          <div class="sq"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 01-10 0V4z"></path></svg></div>
+          <div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px"><span class="chip solid">Match</span><span class="team">Kingsford United</span></div><p class="title" style="margin-top:5px">vs Harbour City</p><div class="meta"><span>2:00 PM</span><span>Memorial Stadium</span></div></div>
+          <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+        </div>
+        <div class="erow">
+          <div class="sq"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="9" r="3"></circle><path d="M3 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5"></path><circle cx="17" cy="10" r="2.4"></circle></svg></div>
+          <div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px"><span class="chip">Meeting</span><span class="team">Kingsford United</span></div><p class="title" style="margin-top:5px">Parents Catch-Up</p><div class="meta"><span>7:00 PM</span><span>Clubrooms</span></div></div>
+          <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- C -->
+  <div class="opt">
+    <p class="opth"><b>C</b>Fill weight as hierarchy</p>
+    <p class="optn">One navy, three weights: solid tile for matches, tinted for training, dashed for admin. Reads as importance — the biggest thing on the day is the darkest — instead of a legend to memorise.</p>
+    <div class="stage"><div class="daycard">
+      <div class="dhead">
+        <div class="dnav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"></path></svg></div>
+        <div style="text-align:center"><p class="dwd">Tuesday</p><p class="ddt">2 June 2026</p></div>
+        <div class="dnav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"></path></svg></div>
+      </div>
+      <div class="hair"></div>
+      <div class="rows">
+        <div class="erow">
+          <div class="fill f1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 01-10 0V4z"></path></svg></div>
+          <div style="flex:1;min-width:0"><p class="team">Match · Kingsford United</p><p class="title">vs Harbour City</p><div class="meta"><span>2:00 PM</span><span>Memorial Stadium</span></div></div>
+          <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+        </div>
+        <div class="erow">
+          <div class="fill f2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h4l2-5 3 10 2-5h7"></path></svg></div>
+          <div style="flex:1;min-width:0"><p class="team">Training · Kingsford United</p><p class="title">Squad Training</p><div class="meta"><span>5:30 PM</span><span>Kingsford Park</span></div></div>
+          <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+        </div>
+        <div class="erow">
+          <div class="fill f3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="9" r="3"></circle><path d="M3 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5"></path><circle cx="17" cy="10" r="2.4"></circle></svg></div>
+          <div style="flex:1;min-width:0"><p class="team">Meeting · Kingsford United</p><p class="title">Parents Catch-Up</p><div class="meta"><span>7:00 PM</span><span>Clubrooms</span></div></div>
+          <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- D -->
+  <div class="opt">
+    <p class="opth"><b>D</b>Time-led agenda</p>
+    <p class="optn">No icon tiles at all. Time leads on the left, a navy rail marks each row, and the type sits as a caption above the title. Densest and calmest — the day reads as a schedule.</p>
+    <div class="stage"><div class="daycard">
+      <div class="dhead">
+        <div class="dnav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"></path></svg></div>
+        <div style="text-align:center"><p class="dwd">Tuesday</p><p class="ddt">2 June 2026</p></div>
+        <div class="dnav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"></path></svg></div>
+      </div>
+      <div class="hair"></div>
+      <div style="padding:6px 10px 12px">
+        <div class="trow">
+          <div class="time"><b>2:00</b><s>PM</s></div><div class="rail"></div>
+          <div style="flex:1;min-width:0"><p class="team">Match · Kingsford United</p><p class="title">vs Harbour City</p><div class="meta"><span>Memorial Stadium</span></div></div>
+          <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+        </div>
+        <div class="trow">
+          <div class="time"><b>5:30</b><s>PM</s></div><div class="rail mid"></div>
+          <div style="flex:1;min-width:0"><p class="team">Training · Kingsford United</p><p class="title">Squad Training</p><div class="meta"><span>Kingsford Park</span></div></div>
+          <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+        </div>
+        <div class="trow">
+          <div class="time"><b>7:00</b><s>PM</s></div><div class="rail low"></div>
+          <div style="flex:1;min-width:0"><p class="team">Meeting · Kingsford United</p><p class="title">Parents Catch-Up</p><div class="meta"><span>Clubrooms</span></div></div>
+          <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  </div>
+</main>
+<footer class="wrap"><p>Vaulte · Manage. Connect. Elevate.</p></footer>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a004f"/><rect x="26" y="30" width="48" height="12" rx="4" fill="#2f6bff"/><rect x="26" y="50" width="48" height="8" rx="4" fill="#ffffff" opacity=".8"/><rect x="26" y="64" width="30" height="8" rx="4" fill="#ffffff" opacity=".5"/></svg></template>
+<script src="explore.js"></script>
+</body>
+</html>

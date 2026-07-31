@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="design_doc_mode" content="canvas" />
+<title>Vaulte — Home Colour Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#0a004f;--navy2:#241a63;--electric:#2f6bff;--lime:#d6f24f;--lilac:#eceafd;--ink:#0f172a;--muted:#64748b;--faint:#94a3b8;--line:#e8edf4}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Geist',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink)}
+a{color:var(--navy)}a:hover{color:var(--electric)}
+.frame{position:absolute;width:430px}
+.flabel{font-size:13px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.14em;color:#475569;margin:0 0 12px 6px}
+.flabel b{color:var(--electric);margin-right:8px}
+.phone{width:390px;height:844px;border-radius:44px;background:#f1f5f9;overflow:hidden;position:relative;box-shadow:0 20px 60px rgba(15,23,42,.25),0 0 0 10px #0f172a;display:flex;flex-direction:column}
+.scroll{flex:1;overflow:hidden;display:flex;flex-direction:column}
+/* header */
+.hd{position:relative;color:#fff;padding:14px 20px 0;overflow:hidden}
+.hd .sb{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;padding:2px 4px 10px}
+.hd .batt{width:24px;height:12px;border:1.5px solid rgba(255,255,255,.6);border-radius:3.5px;position:relative}
+.hd .batt i{position:absolute;inset:1.5px;border-radius:1.5px;background:var(--lime)}
+.hrow{display:flex;justify-content:space-between;align-items:center;padding:6px 4px 20px}
+.hti h1{font-size:30px;font-weight:900;font-style:italic;letter-spacing:-.01em;line-height:1}
+.hti p{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.32em;margin-top:6px;opacity:.75}
+.prof{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);border-radius:999px;padding:9px 15px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.12em}
+.prof svg{width:14px;height:14px}
+/* angled lime slice at header base */
+.slice{position:relative;height:26px}
+.slice i{position:absolute;left:0;right:0;height:200%;top:0}
+/* cards */
+.pad{padding:14px 16px 0;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:18px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,23,42,.05);padding:14px}
+.k{font-size:9px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.14em}
+.sub{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:var(--faint)}
+/* event hero */
+.ev{border-radius:20px;padding:16px;position:relative;overflow:hidden}
+.ev .tag{display:inline-flex;align-items:center;gap:5px;font-size:8.5px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;border-radius:999px;padding:5px 10px}
+.ev h2{font-size:19px;font-weight:900;font-style:italic;margin-top:10px;letter-spacing:-.01em}
+.ev .meta{display:flex;gap:14px;margin-top:8px;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.ev .rsvp{display:flex;gap:8px;margin-top:14px}
+.ev .rsvp b{flex:1;text-align:center;border-radius:12px;padding:10px 0;font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-style:italic}
+/* stats row */
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.stat .nums{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:10px;text-align:center}
+.stat .nums div+div{border-left:1px solid var(--line)}
+.stat .nums p{font-size:21px;font-weight:900;font-style:italic;letter-spacing:-.04em;line-height:.85}
+.stat .nums span{display:block;font-size:7px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--faint);margin-top:6px}
+.act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.act .ic{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.act span{font-size:7.5px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.1em}
+/* section band */
+.band{display:flex;align-items:center;gap:8px;margin-top:4px}
+.band .bl{position:relative;color:#fff;font-size:9.5px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.16em;padding:8px 18px 8px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.band .ct{min-width:20px;height:20px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900}
+/* announcement */
+.ann{display:flex;gap:12px}
+.ann .rail{width:4px;border-radius:99px;flex-shrink:0}
+.ann h4{font-size:12.5px;font-weight:900;font-style:italic}
+.ann p{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.ann .who{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--faint);margin-top:8px}
+/* attendance */
+.att{display:flex;align-items:center;gap:12px}
+.att .crest{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;font-style:italic;color:#fff}
+.att h4{font-size:12px;font-weight:900;font-style:italic}
+.att .bar{height:6px;border-radius:99px;background:#eef2f7;margin-top:7px;overflow:hidden;display:flex}
+.att .bar i{height:100%}
+.att .pct{margin-left:auto;font-size:15px;font-weight:900;font-style:italic}
+/* nav */
+.nav{margin:auto 14px 18px;border-radius:26px;padding:8px;display:flex;gap:4px;box-shadow:0 14px 30px rgba(2,6,23,.35)}
+.nav b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 0;border-radius:13px;font-size:7.5px;font-weight:900;text-transform:uppercase;letter-spacing:.1em}
+.nav svg{width:19px;height:19px}
+svg{display:block}
+</style>
+</head>
+<body>
+
+<!-- ============ A · LIME SIGNAL ============ -->
+<div class="frame" style="left:60px;top:60px">
+<p class="flabel"><b>A</b>Lime Signal — navy header + lime slice, lime as the only action colour</p>
+<div class="phone">
+<div class="scroll">
+  <div class="hd" style="background:linear-gradient(150deg,#2a2170,#0a004f 70%)">
+    <div class="sb"><span>9:41</span><span class="batt"><i></i></span></div>
+    <div class="hrow">
+      <div class="hti"><h1>HOME</h1><p>Dashboard</p></div>
+      <div class="prof"><svg viewBox="0 0 24 24" fill="none" stroke="#d6f24f" stroke-width="2.2"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"></path></svg>MY PROFILE</div>
+    </div>
+    <div class="slice"><i style="background:#d6f24f;transform:skewY(-3deg);transform-origin:left;border-radius:0 0 0 0"></i><i style="background:#f1f5f9;transform:skewY(-3deg) translateY(10px);transform-origin:left"></i></div>
+  </div>
+  <div class="pad">
+    <div class="ev" style="background:#fff;border:1px solid var(--line)">
+      <span class="tag" style="background:#0a004f;color:#d6f24f"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="9"></circle></svg>Training · Today</span>
+      <h2 style="color:#0a004f">TUESDAY TRAINING</h2>
+      <div class="meta" style="color:#64748b"><span>5:30 PM</span><span>Kingsford Park</span></div>
+      <div class="rsvp">
+        <b style="background:#d6f24f;color:#0a004f">Going</b>
+        <b style="background:#f1f5f9;color:#94a3b8">Can't make it</b>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="card stat" style="padding:12px 10px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="k">This Week</span><span class="sub">of 6</span></div>
+        <div class="nums">
+          <div><p style="color:#4d7c0f">2</p><span>Going</span></div>
+          <div><p style="color:#e11d48">0</p><span>Out</span></div>
+          <div><p style="color:#94a3b8">4</p><span>TBD</span></div>
+        </div>
+      </div>
+      <div class="card act"><div class="ic" style="background:#0a004f"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d6f24f" stroke-width="2.2"><path d="M3 11l14-6v14L3 13v-2z"></path><path d="M8 13v5a2 2 0 004 0v-3"></path></svg></div><span>Announce</span></div>
+      <div class="card act"><div class="ic" style="background:#d6f24f"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a004f" stroke-width="2.4"><path d="M12 5v14M5 12h14"></path></svg></div><span>Event</span></div>
+    </div>
+    <div class="band"><span class="bl" style="background:#0a004f">Announcements</span><span class="ct" style="background:#d6f24f;color:#0a004f">2</span></div>
+    <div class="card ann">
+      <span class="rail" style="background:#d6f24f"></span>
+      <div><h4>Subs due by the 30th</h4><p>Please make sure all winter subs are paid before the end of the month.</p><p class="who">Sent by Sarah · Kingsford United</p></div>
+    </div>
+    <div class="band"><span class="bl" style="background:#0a004f">Team Attendance</span><span class="ct" style="background:#d6f24f;color:#0a004f">2</span></div>
+    <div class="card att">
+      <div class="crest" style="background:#0a004f">KU</div>
+      <div style="flex:1"><h4>Kingsford United</h4><div class="bar"><i style="width:78%;background:#a3c722"></i></div></div>
+      <span class="pct" style="color:#4d7c0f">78%</span>
+    </div>
+  </div>
+  <div class="nav" style="background:linear-gradient(150deg,#2a2170,#1b1250)">
+    <b style="background:#d6f24f;color:#0a004f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6h-6v6H5a1 1 0 01-1-1v-9z"></path></svg>Home</b>
+    <b style="color:#bcb4e6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="8" r="3"></circle><path d="M3 19c1-3 3.5-4 6-4s5 1 6 4"></path><circle cx="17" cy="9" r="2.4"></circle></svg>Teams</b>
+    <b style="color:#bcb4e6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="5" width="16" height="16" rx="2"></rect><path d="M4 10h16M8 3v4M16 3v4"></path></svg>Schedule</b>
+    <b style="color:#bcb4e6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a8 8 0 01-8 8H4l2-3a8 8 0 1115-5z"></path></svg>Chat</b>
+    <b style="color:#bcb4e6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 01-10 0V4z"></path><path d="M7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4"></path></svg>Matches</b>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ============ B · LILAC FIELD ============ -->
+<div class="frame" style="left:560px;top:60px">
+<p class="flabel"><b>B</b>Lilac Field — lilac canvas, electric-blue data, navy anchors</p>
+<div class="phone" style="background:#eceafd">
+<div class="scroll">
+  <div class="hd" style="background:linear-gradient(150deg,#2f6bff,#0a004f 75%)">
+    <div class="sb"><span>9:41</span><span class="batt"><i style="background:#fff"></i></span></div>
+    <div class="hrow">
+      <div class="hti"><h1>HOME</h1><p>Dashboard</p></div>
+      <div class="prof"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"></path></svg>MY PROFILE</div>
+    </div>
+    <div class="slice"><i style="background:#eceafd;transform:skewY(-3deg);transform-origin:left;top:12px"></i></div>
+  </div>
+  <div class="pad">
+    <div class="ev" style="background:#0a004f;color:#fff">
+      <span class="tag" style="background:#2f6bff;color:#fff"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="9"></circle></svg>Training · Today</span>
+      <h2>TUESDAY TRAINING</h2>
+      <div class="meta" style="color:#bcb4e6"><span>5:30 PM</span><span>Kingsford Park</span></div>
+      <div class="rsvp">
+        <b style="background:#2f6bff;color:#fff">Going</b>
+        <b style="background:rgba(255,255,255,.12);color:#bcb4e6">Can't make it</b>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="card stat" style="padding:12px 10px;border:none">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="k">This Week</span><span class="sub">of 6</span></div>
+        <div class="nums">
+          <div><p style="color:#2f6bff">2</p><span>Going</span></div>
+          <div><p style="color:#e11d48">0</p><span>Out</span></div>
+          <div><p style="color:#94a3b8">4</p><span>TBD</span></div>
+        </div>
+      </div>
+      <div class="card act" style="border:none"><div class="ic" style="background:#2f6bff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M3 11l14-6v14L3 13v-2z"></path><path d="M8 13v5a2 2 0 004 0v-3"></path></svg></div><span>Announce</span></div>
+      <div class="card act" style="border:none"><div class="ic" style="background:#e3ebff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2f6bff" stroke-width="2.4"><path d="M12 5v14M5 12h14"></path></svg></div><span>Event</span></div>
+    </div>
+    <div class="band"><span class="bl" style="background:#2f6bff">Announcements</span><span class="ct" style="background:#0a004f;color:#fff">2</span></div>
+    <div class="card ann" style="border:none">
+      <span class="rail" style="background:#2f6bff"></span>
+      <div><h4>Subs due by the 30th</h4><p>Please make sure all winter subs are paid before the end of the month.</p><p class="who">Sent by Sarah · Kingsford United</p></div>
+    </div>
+    <div class="band"><span class="bl" style="background:#2f6bff">Team Attendance</span><span class="ct" style="background:#0a004f;color:#fff">2</span></div>
+    <div class="card att" style="border:none">
+      <div class="crest" style="background:#2f6bff">KU</div>
+      <div style="flex:1"><h4>Kingsford United</h4><div class="bar"><i style="width:78%;background:#2f6bff"></i></div></div>
+      <span class="pct" style="color:#2f6bff">78%</span>
+    </div>
+  </div>
+  <div class="nav" style="background:#0a004f">
+    <b style="background:#fff;color:#0a004f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6h-6v6H5a1 1 0 01-1-1v-9z"></path></svg>Home</b>
+    <b style="color:#8f9dff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="8" r="3"></circle><path d="M3 19c1-3 3.5-4 6-4s5 1 6 4"></path><circle cx="17" cy="9" r="2.4"></circle></svg>Teams</b>
+    <b style="color:#8f9dff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="5" width="16" height="16" rx="2"></rect><path d="M4 10h16M8 3v4M16 3v4"></path></svg>Schedule</b>
+    <b style="color:#8f9dff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a8 8 0 01-8 8H4l2-3a8 8 0 1115-5z"></path></svg>Chat</b>
+    <b style="color:#8f9dff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 01-10 0V4z"></path><path d="M7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4"></path></svg>Matches</b>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ============ C · FULL KIT ============ -->
+<div class="frame" style="left:1060px;top:60px">
+<p class="flabel"><b>C</b>Full Kit — all three colours working: lime actions, electric data, navy surfaces</p>
+<div class="phone">
+<div class="scroll">
+  <div class="hd" style="background:linear-gradient(150deg,#2a2170,#0a004f 70%)">
+    <div class="sb"><span>9:41</span><span class="batt"><i></i></span></div>
+    <div class="hrow">
+      <div class="hti"><h1>HOME</h1><p style="color:#d6f24f;opacity:1">Dashboard</p></div>
+      <div class="prof" style="background:#d6f24f;color:#0a004f"><svg viewBox="0 0 24 24" fill="none" stroke="#0a004f" stroke-width="2.2"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"></path></svg>MY PROFILE</div>
+    </div>
+    <div class="slice"><i style="background:#2f6bff;transform:skewY(-3deg) translateY(-6px);transform-origin:left"></i><i style="background:#f1f5f9;transform:skewY(-3deg) translateY(8px);transform-origin:left"></i></div>
+  </div>
+  <div class="pad">
+    <div class="ev" style="background:linear-gradient(140deg,#2f6bff,#1b3fd6);color:#fff">
+      <span class="tag" style="background:rgba(255,255,255,.16);color:#fff"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="9"></circle></svg>Training · Today</span>
+      <h2>TUESDAY TRAINING</h2>
+      <div class="meta" style="color:#c9d8ff"><span>5:30 PM</span><span>Kingsford Park</span></div>
+      <div class="rsvp">
+        <b style="background:#d6f24f;color:#0a004f">Going</b>
+        <b style="background:rgba(255,255,255,.14);color:#e3ebff">Can't make it</b>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="card stat" style="padding:12px 10px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="k">This Week</span><span class="sub">of 6</span></div>
+        <div class="nums">
+          <div><p style="color:#2f6bff">2</p><span>Going</span></div>
+          <div><p style="color:#e11d48">0</p><span>Out</span></div>
+          <div><p style="color:#94a3b8">4</p><span>TBD</span></div>
+        </div>
+      </div>
+      <div class="card act"><div class="ic" style="background:#0a004f"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d6f24f" stroke-width="2.2"><path d="M3 11l14-6v14L3 13v-2z"></path><path d="M8 13v5a2 2 0 004 0v-3"></path></svg></div><span>Announce</span></div>
+      <div class="card act"><div class="ic" style="background:#2f6bff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 5v14M5 12h14"></path></svg></div><span>Event</span></div>
+    </div>
+    <div class="band"><span class="bl" style="background:#0a004f">Announcements</span><span class="ct" style="background:#2f6bff;color:#fff">2</span></div>
+    <div class="card ann">
+      <span class="rail" style="background:#2f6bff"></span>
+      <div><h4>Subs due by the 30th</h4><p>Please make sure all winter subs are paid before the end of the month.</p><p class="who">Sent by Sarah · Kingsford United</p></div>
+    </div>
+    <div class="band"><span class="bl" style="background:#0a004f">Team Attendance</span><span class="ct" style="background:#2f6bff;color:#fff">2</span></div>
+    <div class="card att">
+      <div class="crest" style="background:linear-gradient(140deg,#2f6bff,#0a004f)">KU</div>
+      <div style="flex:1"><h4>Kingsford United</h4><div class="bar"><i style="width:78%;background:linear-gradient(90deg,#2f6bff,#a3c722)"></i></div></div>
+      <span class="pct" style="color:#0a004f">78%</span>
+    </div>
+  </div>
+  <div class="nav" style="background:linear-gradient(150deg,#2a2170,#1b1250)">
+    <b style="background:#fff;color:#0a004f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6h-6v6H5a1 1 0 01-1-1v-9z"></path></svg><span style="color:#0a004f">Home</span></b>
+    <b style="color:#bcb4e6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="8" r="3"></circle><path d="M3 19c1-3 3.5-4 6-4s5 1 6 4"></path><circle cx="17" cy="9" r="2.4"></circle></svg>Teams</b>
+    <b style="color:#bcb4e6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="5" width="16" height="16" rx="2"></rect><path d="M4 10h16M8 3v4M16 3v4"></path></svg>Schedule</b>
+    <b style="color:#bcb4e6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a8 8 0 01-8 8H4l2-3a8 8 0 1115-5z"></path></svg>Chat</b>
+    <b style="color:#bcb4e6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 01-10 0V4z"></path><path d="M7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4"></path></svg>Matches</b>
+  </div>
+</div>
+</div>
+</div>
+
+</body>
+</html>

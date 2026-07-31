@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="design_doc_mode" content="canvas" />
+<title>Vaulte — Section Header Redesigns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0a004f;
+    --electric:#2f6bff;
+    --slate-bg:#f1f5f9;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; font-family:'Geist',system-ui,sans-serif; }
+
+  .frame{
+    position:absolute;
+    width:390px;
+    background:var(--slate-bg);
+    border-radius:28px;
+    box-shadow:0 12px 40px -12px rgba(10,0,79,0.22);
+    overflow:hidden;
+  }
+  .frame__inner{ padding:22px 18px 26px; }
+
+  .cap{
+    position:absolute;
+    font-family:'Geist Mono',monospace;
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:0.02em;
+    color:#64748b;
+  }
+  .cap b{ color:var(--navy); font-weight:600; }
+  .cap .desc{ display:block; color:#94a3b8; font-weight:400; margin-top:3px; max-width:360px; line-height:1.5; }
+
+  /* ---- announcement cards (design-system) ---- */
+  .cards{ display:flex; flex-direction:column; gap:10px; margin-top:16px; }
+  .acard{
+    background:#fff; border-radius:16px; padding:14px 15px;
+    border-left:3px solid var(--navy);
+    box-shadow:0 1px 3px rgba(15,23,42,0.06);
+  }
+  .acard h4{ margin:0; font-size:13px; font-weight:700; color:#0f172a; letter-spacing:-0.01em; }
+  .acard p{ margin:5px 0 0; font-size:12px; font-weight:500; color:#64748b; line-height:1.45; }
+  .acard .meta{ margin:9px 0 0; font-size:10px; font-weight:600; color:#94a3b8; text-transform:uppercase; letter-spacing:0.12em; }
+
+  .ico{ display:block; }
+
+  /* ============ OPTION 1 — Underline slash ============ */
+  .o1{ display:flex; align-items:flex-end; justify-content:space-between; gap:12px; }
+  .o1__label{
+    font-size:16px; font-weight:900; font-style:italic; text-transform:uppercase;
+    letter-spacing:0.06em; color:var(--navy); line-height:1;
+    padding-bottom:8px;
+    position:relative;
+  }
+  .o1__rule{
+    position:absolute; left:0; bottom:0; height:3px; width:100%;
+    background:var(--electric);
+    clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%);
+  }
+  .o1__count{
+    flex:none; min-width:22px; height:22px; padding:0 7px; margin-bottom:6px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--navy); color:#fff; border-radius:999px;
+    font-size:11px; font-weight:800;
+  }
+
+  /* ============ OPTION 2 — Skewed tab ============ */
+  .o2{ display:flex; align-items:center; }
+  .o2__tab{
+    display:inline-flex; align-items:center; gap:9px;
+    height:30px; padding:0 15px 0 13px;
+    background:var(--navy); color:#fff;
+    transform:skewX(-11deg);
+    border-radius:4px;
+  }
+  .o2__tab > *{ transform:skewX(11deg); }
+  .o2__label{
+    font-size:12px; font-weight:900; font-style:italic; text-transform:uppercase;
+    letter-spacing:0.14em; white-space:nowrap;
+  }
+  .o2__count{
+    display:flex; align-items:center; justify-content:center;
+    min-width:18px; height:18px; padding:0 5px; border-radius:999px;
+    background:var(--electric); color:#fff; font-size:10px; font-weight:800;
+  }
+
+  /* ============ OPTION 3 — Left accent bar ============ */
+  .o3{ display:flex; align-items:center; gap:11px; }
+  .o3__bar{ flex:none; width:4px; height:26px; border-radius:2px; background:var(--electric); transform:skewX(-12deg); }
+  .o3__eyebrow{ font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:0.22em; color:var(--electric); line-height:1; }
+  .o3__label{ font-size:15px; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:0.03em; color:var(--navy); line-height:1; margin-top:3px; }
+  .o3__count{
+    margin-left:auto; min-width:22px; height:22px; padding:0 7px;
+    display:flex; align-items:center; justify-content:center;
+    border:1.5px solid var(--navy); color:var(--navy); border-radius:999px;
+    font-size:11px; font-weight:800;
+  }
+
+  /* ============ OPTION 4 — Speed end-cap ============ */
+  .o4{ display:flex; align-items:center; gap:11px; }
+  .o4__label{ font-size:14px; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:0.05em; color:var(--navy); white-space:nowrap; line-height:1; }
+  .o4__count{
+    flex:none; min-width:20px; height:20px; padding:0 6px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--navy); color:#fff; border-radius:999px; font-size:10px; font-weight:800;
+  }
+  .o4__rule{ flex:1; height:2px; background:linear-gradient(90deg,rgba(47,107,255,0.25),var(--electric)); }
+  .o4__stripes{ display:flex; align-items:center; gap:4px; }
+  .o4__stripes span{ display:block; transform:skewX(-20deg); background:var(--electric); }
+  .o4__s1{ width:5px; height:18px; }
+  .o4__s2{ width:4px; height:13px; opacity:0.45; }
+
+  /* ============ OPTION 5 — Ghost pill row ============ */
+  .o5{ display:flex; align-items:center; gap:10px; }
+  .o5__pill{
+    display:inline-flex; align-items:center; gap:8px;
+    height:28px; padding:0 12px; border-radius:999px;
+    background:rgba(47,107,255,0.10); color:var(--navy);
+  }
+  .o5__label{ font-size:12px; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:0.12em; }
+  .o5__dot{ width:6px; height:6px; border-radius:999px; background:var(--electric); }
+  .o5__count{
+    margin-left:auto; font-size:11px; font-weight:800; color:var(--electric);
+    display:flex; align-items:center; gap:5px;
+  }
+  .o5__count::before{ content:''; width:22px; height:1.5px; background:rgba(47,107,255,0.35); display:block; }
+
+  /* ============ OPTION 6 — Underline + stripes (04 variant) ============ */
+  .o6{ display:flex; align-items:center; gap:11px; }
+  .o6__label{
+    position:relative; font-size:14px; font-weight:900; font-style:italic; text-transform:uppercase;
+    letter-spacing:0.05em; color:var(--navy); white-space:nowrap; line-height:1; padding-bottom:8px;
+  }
+  .o6__rule{
+    position:absolute; left:0; bottom:0; height:3px; width:100%;
+    background:linear-gradient(90deg,var(--electric),rgba(47,107,255,0.35));
+    clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%);
+  }
+  .o6__count{
+    flex:none; min-width:20px; height:20px; padding:0 6px; margin-bottom:6px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--navy); color:#fff; border-radius:999px; font-size:10px; font-weight:800;
+  }
+  .o6__spacer{ flex:1; }
+  .o6__stripes{ display:flex; align-items:center; gap:4px; margin-bottom:2px; }
+  .o6__stripes span{ display:block; transform:skewX(-20deg); background:var(--electric); }
+  .o6__s1{ width:5px; height:18px; }
+  .o6__s2{ width:4px; height:13px; opacity:0.45; }
+</style>
+</head>
+<body>
+
+<!-- reference: current -->
+<div class="cap" style="left:40px; top:40px;">
+  <b>CURRENT</b> — full navy band, heavy on the page
+  <span class="desc">The starting point you flagged as too bulky.</span>
+</div>
+<div class="frame" style="left:40px; top:110px;">
+  <div class="frame__inner">
+    <div style="display:flex; align-items:center; margin-left:-18px; height:38px;">
+      <div style="position:relative; display:flex; align-items:center; justify-content:space-between; height:36px; padding:0 20px; min-width:68%; max-width:80%; color:#fff; background:var(--navy); overflow:hidden; clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);">
+        <span style="display:flex; align-items:center; gap:10px; font-size:12px; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:0.18em;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          Announcements
+        </span>
+        <span style="min-width:22px; height:20px; padding:0 6px; display:flex; align-items:center; justify-content:center; border-radius:999px; background:#fff; color:var(--navy); font-size:11px; font-weight:900;">3</span>
+        <span style="position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--electric);"></span>
+      </div>
+      <span style="margin-left:-2px; width:6px; height:32px; background:var(--electric); transform:skewX(-20deg);"></span>
+      <span style="margin-left:6px; width:5px; height:23px; background:rgba(47,107,255,0.45); transform:skewX(-20deg);"></span>
+    </div>
+    <div class="cards">
+      <div class="acard"><h4>Kickoff moved to 10:00</h4><p>Sunday's fixture now starts an hour earlier — arrive by 9:15 for warm-up.</p><div class="meta">Coach Devlin · 2h ago</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- OPTION 1 -->
+<div class="cap" style="left:500px; top:40px;">
+  <b>01 · Underline slash</b> — label over an electric speed-angled rule
+  <span class="desc">Keeps the angled-cut motion mark, drops the navy block. Airy, still sporty.</span>
+</div>
+<div class="frame" style="left:500px; top:110px;">
+  <div class="frame__inner">
+    <div class="o1">
+      <span class="o1__label">Announcements<span class="o1__rule"></span></span>
+      <span class="o1__count">3</span>
+    </div>
+    <div class="cards">
+      <div class="acard"><h4>Kickoff moved to 10:00</h4><p>Sunday's fixture now starts an hour earlier — arrive by 9:15 for warm-up.</p><div class="meta">Coach Devlin · 2h ago</div></div>
+      <div class="acard"><h4>New kit has arrived</h4><p>Collect your away shirt from the clubhouse before Thursday.</p><div class="meta">Club Admin · 1d ago</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- OPTION 2 -->
+<div class="cap" style="left:960px; top:40px;">
+  <b>02 · Skewed tab</b> — compact chip, count on electric
+  <span class="desc">Shrinks the band into a small skewed lozenge. Reads as a sporty tag, not a bar.</span>
+</div>
+<div class="frame" style="left:960px; top:110px;">
+  <div class="frame__inner">
+    <div class="o2">
+      <span class="o2__tab">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="13" height="13"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8A3 3 0 0 1 6 15.5"/></svg>
+        <span class="o2__label">Announcements</span>
+        <span class="o2__count">3</span>
+      </span>
+    </div>
+    <div class="cards">
+      <div class="acard"><h4>Kickoff moved to 10:00</h4><p>Sunday's fixture now starts an hour earlier — arrive by 9:15 for warm-up.</p><div class="meta">Coach Devlin · 2h ago</div></div>
+      <div class="acard"><h4>New kit has arrived</h4><p>Collect your away shirt from the clubhouse before Thursday.</p><div class="meta">Club Admin · 1d ago</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- OPTION 3 -->
+<div class="cap" style="left:1420px; top:40px;">
+  <b>03 · Accent bar + eyebrow</b> — vertical mark, stacked labels
+  <span class="desc">Thinnest option. A single skewed electric tick anchors a two-line title.</span>
+</div>
+<div class="frame" style="left:1420px; top:110px;">
+  <div class="frame__inner">
+    <div class="o3">
+      <span class="o3__bar"></span>
+      <span>
+        <span class="o3__eyebrow">Team feed</span>
+        <span class="o3__label">Announcements</span>
+      </span>
+      <span class="o3__count">3</span>
+    </div>
+    <div class="cards">
+      <div class="acard"><h4>Kickoff moved to 10:00</h4><p>Sunday's fixture now starts an hour earlier — arrive by 9:15 for warm-up.</p><div class="meta">Coach Devlin · 2h ago</div></div>
+      <div class="acard"><h4>New kit has arrived</h4><p>Collect your away shirt from the clubhouse before Thursday.</p><div class="meta">Club Admin · 1d ago</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- OPTION 4 -->
+<div class="cap" style="left:500px; top:560px;">
+  <b>04 · Speed end-cap</b> — hairline rule trailing the stripes
+  <span class="desc">Keeps the twin speed-stripes, but as a light end-cap on a thin rule.</span>
+</div>
+<div class="frame" style="left:500px; top:630px;">
+  <div class="frame__inner">
+    <div class="o4">
+      <span class="o4__label">Announcements</span>
+      <span class="o4__count">3</span>
+      <span class="o4__rule"></span>
+      <span class="o4__stripes"><span class="o4__s1"></span><span class="o4__s2"></span></span>
+    </div>
+    <div class="cards">
+      <div class="acard"><h4>Kickoff moved to 10:00</h4><p>Sunday's fixture now starts an hour earlier — arrive by 9:15 for warm-up.</p><div class="meta">Coach Devlin · 2h ago</div></div>
+      <div class="acard"><h4>New kit has arrived</h4><p>Collect your away shirt from the clubhouse before Thursday.</p><div class="meta">Club Admin · 1d ago</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- OPTION 5 -->
+<div class="cap" style="left:960px; top:560px;">
+  <b>05 · Ghost pill</b> — soft electric wash, tick divider
+  <span class="desc">Lightest-touch. A tinted pill + count on a hairline. Calm, modern.</span>
+</div>
+<div class="frame" style="left:960px; top:630px;">
+  <div class="frame__inner">
+    <div class="o5">
+      <span class="o5__pill">
+        <span class="o5__dot"></span>
+        <span class="o5__label">Announcements</span>
+      </span>
+      <span class="o5__count">3</span>
+    </div>
+    <div class="cards">
+      <div class="acard"><h4>Kickoff moved to 10:00</h4><p>Sunday's fixture now starts an hour earlier — arrive by 9:15 for warm-up.</p><div class="meta">Coach Devlin · 2h ago</div></div>
+      <div class="acard"><h4>New kit has arrived</h4><p>Collect your away shirt from the clubhouse before Thursday.</p><div class="meta">Club Admin · 1d ago</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- OPTION 6 -->
+<div class="cap" style="left:1420px; top:560px;">
+  <b>06 · Underline + stripes</b> — 04 with the rule tucked under the label
+  <span class="desc">Electric line underlines the word instead of crossing the row; stripes stay pinned right.</span>
+</div>
+<div class="frame" style="left:1420px; top:630px;">
+  <div class="frame__inner">
+    <div class="o6">
+      <span class="o6__label">Announcements<span class="o6__rule"></span></span>
+      <span class="o6__count">3</span>
+      <span class="o6__spacer"></span>
+      <span class="o6__stripes"><span class="o6__s1"></span><span class="o6__s2"></span></span>
+    </div>
+    <div class="cards">
+      <div class="acard"><h4>Kickoff moved to 10:00</h4><p>Sunday's fixture now starts an hour earlier — arrive by 9:15 for warm-up.</p><div class="meta">Coach Devlin · 2h ago</div></div>
+      <div class="acard"><h4>New kit has arrived</h4><p>Collect your away shirt from the clubhouse before Thursday.</p><div class="meta">Club Admin · 1d ago</div></div>
+    </div>
+  </div>
+</div>
+
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a004f"/><rect x="18" y="44" width="50" height="7" rx="2" fill="#2f6bff"/><rect x="18" y="55" width="34" height="4" rx="2" fill="#ffffff" opacity="0.5"/></svg>
+</template>
+
+</body>
+</html>

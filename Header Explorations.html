@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Header Explorations</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+<script>
+  tailwind.config = { theme: { extend: { colors: { primary: '#0a004f', accent: '#2f6bff' }, fontFamily: { sans: ['Geist','ui-sans-serif','system-ui','sans-serif'] } } } };
+</script>
+<style>
+  body { background:#eef0f4; font-family:'Geist',ui-sans-serif,system-ui,sans-serif; }
+  .phone { width:390px; border-radius:34px 34px 18px 18px; overflow:hidden; box-shadow:0 24px 60px -22px rgba(10,0,79,0.35); background:#fff; }
+  .notch { position:absolute; top:9px; left:50%; transform:translateX(-50%); width:118px; height:30px; background:#0d0d12; border-radius:16px; z-index:30; }
+  .hdr { position:relative; }
+  .sbar { display:flex; align-items:flex-end; justify-content:space-between; height:46px; padding:0 26px 4px; }
+  .sbar .t { font-weight:900; font-size:15px; }
+  .sbar .ic { display:flex; gap:5px; align-items:center; }
+</style>
+</head>
+<body class="min-h-screen py-12 px-6">
+  <div class="max-w-[1320px] mx-auto">
+    <header class="mb-10 text-center">
+      <h1 class="text-2xl font-black uppercase italic tracking-tight text-slate-900">Home Header — Energy Directions</h1>
+      <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mt-2">Sport / motion themed mastheads · navy + electric accent</p>
+    </header>
+
+    <div class="flex flex-wrap gap-12 justify-center items-start">
+
+      <!-- ============ A · Speed Stripes ============ -->
+      <div class="flex flex-col items-center gap-4">
+        <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">A · Speed Stripes</span>
+        <div class="phone relative">
+          <div class="notch"></div>
+          <div class="hdr" style="height:172px;">
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 390 172" preserveAspectRatio="none">
+              <defs><clipPath id="cA"><path d="M0,0 H390 V128 L0,150 Z"/></clipPath></defs>
+              <g clip-path="url(#cA)">
+                <rect width="390" height="172" fill="#0a004f"/>
+                <text x="250" y="190" font-family="Georgia,serif" font-style="italic" font-weight="900" font-size="220" fill="rgba(255,255,255,0.05)" text-anchor="middle">V</text>
+                <g transform="skewX(-20)">
+                  <rect x="300" y="40" width="10" height="120" fill="#2f6bff"/>
+                  <rect x="322" y="40" width="7" height="120" fill="rgba(47,107,255,0.55)"/>
+                  <rect x="340" y="40" width="5" height="120" fill="rgba(255,255,255,0.25)"/>
+                </g>
+              </g>
+            </svg>
+            <div class="relative" style="z-index:20;">
+              <div class="sbar"><span class="t" style="color:#ff3b5c;">9:41</span><span class="ic"><span style="color:#fff;font-size:12px;">▦ ᯤ ▮</span></span></div>
+              <div class="px-6 pt-2 flex justify-between items-start">
+                <div>
+                  <h1 class="text-[26px] font-black text-white tracking-tight uppercase italic leading-none">Home</h1>
+                  <p class="text-[10px] font-bold text-white/55 uppercase tracking-[0.2em] mt-1.5">Dashboard</p>
+                </div>
+                <button class="px-4 py-2 rounded-full bg-white/12 border border-white/20 flex items-center gap-2"><span class="text-white">⛹</span><span class="text-[10px] font-black text-white uppercase tracking-widest">My Profile</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="h-28 bg-white"></div>
+        </div>
+      </div>
+
+      <!-- ============ B · Diagonal Slash ============ -->
+      <div class="flex flex-col items-center gap-4">
+        <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">B · Diagonal Slash</span>
+        <div class="phone relative">
+          <div class="notch"></div>
+          <div class="hdr" style="height:172px;">
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 390 172" preserveAspectRatio="none">
+              <defs><clipPath id="cB"><path d="M0,0 H390 V150 H0 Z"/></clipPath></defs>
+              <g clip-path="url(#cB)">
+                <rect width="390" height="172" fill="#0a004f"/>
+                <polygon points="250,0 390,0 390,150 170,150" fill="#1a1170"/>
+                <polygon points="300,0 330,0 150,150 120,150" fill="#2f6bff"/>
+                <polygon points="338,0 350,0 170,150 158,150" fill="rgba(255,255,255,0.18)"/>
+              </g>
+            </svg>
+            <div class="relative" style="z-index:20;">
+              <div class="sbar"><span class="t" style="color:#ff3b5c;">9:41</span><span class="ic"><span style="color:#fff;font-size:12px;">▦ ᯤ ▮</span></span></div>
+              <div class="px-6 pt-2 flex justify-between items-start">
+                <div>
+                  <h1 class="text-[26px] font-black text-white tracking-tight uppercase italic leading-none">Home</h1>
+                  <p class="text-[10px] font-bold text-white/55 uppercase tracking-[0.2em] mt-1.5">Dashboard</p>
+                </div>
+                <button class="px-4 py-2 rounded-full bg-white/12 border border-white/20 flex items-center gap-2"><span class="text-white">⛹</span><span class="text-[10px] font-black text-white uppercase tracking-widest">My Profile</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="h-28 bg-white"></div>
+        </div>
+      </div>
+
+      <!-- ============ C · Chevron Drive ============ -->
+      <div class="flex flex-col items-center gap-4">
+        <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">C · Chevron Drive</span>
+        <div class="phone relative">
+          <div class="notch"></div>
+          <div class="hdr" style="height:172px;">
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 390 172" preserveAspectRatio="none">
+              <defs>
+                <clipPath id="cC"><path d="M0,0 H390 V120 L195,150 L0,120 Z"/></clipPath>
+                <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a004f"/><stop offset="1" stop-color="#1b1486"/></linearGradient>
+              </defs>
+              <g clip-path="url(#cC)">
+                <rect width="390" height="172" fill="url(#gC)"/>
+                <g opacity="0.5">
+                  <polygon points="330,30 350,30 300,140 280,140" fill="#2f6bff"/>
+                  <polygon points="356,30 368,30 318,140 306,140" fill="rgba(255,255,255,0.2)"/>
+                </g>
+              </g>
+            </svg>
+            <div class="relative" style="z-index:20;">
+              <div class="sbar"><span class="t" style="color:#ff3b5c;">9:41</span><span class="ic"><span style="color:#fff;font-size:12px;">▦ ᯤ ▮</span></span></div>
+              <div class="px-6 pt-2 flex justify-between items-start">
+                <div>
+                  <h1 class="text-[26px] font-black text-white tracking-tight uppercase italic leading-none">Home</h1>
+                  <p class="text-[10px] font-bold text-white/55 uppercase tracking-[0.2em] mt-1.5">Dashboard</p>
+                </div>
+                <button class="px-4 py-2 rounded-full bg-white/12 border border-white/20 flex items-center gap-2"><span class="text-white">⛹</span><span class="text-[10px] font-black text-white uppercase tracking-widest">My Profile</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="h-28 bg-white"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="flex flex-wrap gap-12 justify-center items-start mt-14">
+
+      <!-- ============ D · Halftone Surge ============ -->
+      <div class="flex flex-col items-center gap-4">
+        <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">D · Halftone Surge</span>
+        <div class="phone relative">
+          <div class="notch"></div>
+          <div class="hdr" style="height:172px;">
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 390 172" preserveAspectRatio="none">
+              <defs>
+                <clipPath id="cD"><path d="M0,0 H390 V146 L0,146 Z"/></clipPath>
+                <radialGradient id="dotsD" cx="0.85" cy="0.2" r="0.9">
+                  <stop offset="0" stop-color="#2f6bff" stop-opacity="0.9"/>
+                  <stop offset="1" stop-color="#2f6bff" stop-opacity="0"/>
+                </radialGradient>
+                <pattern id="halftoneD" width="11" height="11" patternUnits="userSpaceOnUse">
+                  <circle cx="3" cy="3" r="2.1" fill="#2f6bff"/>
+                </pattern>
+                <linearGradient id="fadeD" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0.35" stop-color="#0a004f"/><stop offset="1" stop-color="#0a004f" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g clip-path="url(#cD)">
+                <rect width="390" height="172" fill="#0a004f"/>
+                <rect width="390" height="172" fill="url(#halftoneD)" opacity="0.4"/>
+                <rect width="390" height="172" fill="url(#fadeD)"/>
+                <rect width="390" height="172" fill="url(#dotsD)" opacity="0.5"/>
+                <rect x="0" y="143" width="390" height="3" fill="#2f6bff"/>
+              </g>
+            </svg>
+            <div class="relative" style="z-index:20;">
+              <div class="sbar"><span class="t" style="color:#ff3b5c;">9:41</span><span class="ic"><span style="color:#fff;font-size:12px;">▦ ᯤ ▮</span></span></div>
+              <div class="px-6 pt-2 flex justify-between items-start">
+                <div>
+                  <h1 class="text-[26px] font-black text-white tracking-tight uppercase italic leading-none">Home</h1>
+                  <p class="text-[10px] font-bold text-white/55 uppercase tracking-[0.2em] mt-1.5">Dashboard</p>
+                </div>
+                <button class="px-4 py-2 rounded-full bg-white/12 border border-white/20 flex items-center gap-2"><span class="text-white">⛹</span><span class="text-[10px] font-black text-white uppercase tracking-widest">My Profile</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="h-28 bg-white"></div>
+        </div>
+      </div>
+
+      <!-- ============ E · Jersey Type ============ -->
+      <div class="flex flex-col items-center gap-4">
+        <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">E · Jersey Type</span>
+        <div class="phone relative">
+          <div class="notch"></div>
+          <div class="hdr" style="height:172px;">
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 390 172" preserveAspectRatio="none">
+              <defs><clipPath id="cE"><path d="M0,0 H390 V134 Q195,162 0,134 Z"/></clipPath></defs>
+              <g clip-path="url(#cE)">
+                <rect width="390" height="172" fill="#0a004f"/>
+                <text x="320" y="158" font-family="Geist,sans-serif" font-style="italic" font-weight="900" font-size="150" fill="rgba(255,255,255,0.07)" text-anchor="middle">10</text>
+                <rect x="0" y="0" width="6" height="172" fill="#2f6bff"/>
+              </g>
+            </svg>
+            <div class="relative" style="z-index:20;">
+              <div class="sbar"><span class="t" style="color:#ff3b5c;">9:41</span><span class="ic"><span style="color:#fff;font-size:12px;">▦ ᯤ ▮</span></span></div>
+              <div class="px-6 pt-2 flex justify-between items-start">
+                <div>
+                  <h1 class="text-[26px] font-black text-white tracking-tight uppercase italic leading-none">Home</h1>
+                  <p class="text-[10px] font-bold text-white/55 uppercase tracking-[0.2em] mt-1.5">Dashboard</p>
+                </div>
+                <button class="px-4 py-2 rounded-full bg-white/12 border border-white/20 flex items-center gap-2"><span class="text-white">⛹</span><span class="text-[10px] font-black text-white uppercase tracking-widest">My Profile</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="h-28 bg-white"></div>
+        </div>
+      </div>
+
+      <!-- ============ F · Pennant Cut ============ -->
+      <div class="flex flex-col items-center gap-4">
+        <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">F · Pennant Cut</span>
+        <div class="phone relative">
+          <div class="notch"></div>
+          <div class="hdr" style="height:172px;">
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 390 172" preserveAspectRatio="none">
+              <defs><clipPath id="cF"><path d="M0,0 H390 V120 L260,150 L130,124 L0,150 Z"/></clipPath></defs>
+              <g clip-path="url(#cF)">
+                <rect width="390" height="172" fill="#0a004f"/>
+                <polygon points="0,0 130,0 0,140" fill="#11086b"/>
+                <g transform="translate(312,34) skewX(-18)">
+                  <rect x="0" y="0" width="9" height="92" rx="1" fill="#2f6bff"/>
+                  <rect x="16" y="0" width="6" height="92" rx="1" fill="rgba(255,255,255,0.3)"/>
+                </g>
+              </g>
+            </svg>
+            <div class="relative" style="z-index:20;">
+              <div class="sbar"><span class="t" style="color:#ff3b5c;">9:41</span><span class="ic"><span style="color:#fff;font-size:12px;">▦ ᯤ ▮</span></span></div>
+              <div class="px-6 pt-2 flex justify-between items-start">
+                <div>
+                  <h1 class="text-[26px] font-black text-white tracking-tight uppercase italic leading-none">Home</h1>
+                  <p class="text-[10px] font-bold text-white/55 uppercase tracking-[0.2em] mt-1.5">Dashboard</p>
+                </div>
+                <button class="px-4 py-2 rounded-full bg-white/12 border border-white/20 flex items-center gap-2"><span class="text-white">⛹</span><span class="text-[10px] font-black text-white uppercase tracking-widest">My Profile</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="h-28 bg-white"></div>
+        </div>
+      </div>
+
+    </div>
+    <p class="text-center text-[11px] font-bold text-slate-400 mt-10 max-w-lg mx-auto leading-relaxed">D uses a halftone dot fade (sport-print texture) with an accent baseline. E sets a faint jersey number behind the title. F cuts a pennant/flag bottom edge with the stripe cluster. Tell me a letter (A–F) to develop.</p>
+  </div>
+</body>
+</html>

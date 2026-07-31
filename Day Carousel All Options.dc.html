@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="design_doc_mode" content="canvas" />
+<title>Vaulte — Day Carousel: All Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#0a004f;--electric:#2f6bff;--ink:#0f172a;--muted:#64748b;--faint:#94a3b8;--line:#e8edf4}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Geist',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink)}
+a{color:var(--navy)}a:hover{color:var(--electric)}
+.frame{position:absolute;width:430px}
+.flabel{font-size:13px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.14em;color:#475569;margin:0 0 4px 4px}
+.fnote{font-size:11.5px;font-weight:600;color:#64748b;margin:0 0 14px 4px;line-height:1.5;max-width:390px}
+.flabel b{color:var(--electric);margin-right:8px}
+.screen{width:390px;background:#f1f5f9;border-radius:28px;padding:16px 0 20px;box-shadow:0 12px 34px rgba(15,23,42,.14)}
+.pad{padding:0 16px}
+.card{background:#fff;border:1px solid rgba(10,0,79,.6);border-radius:22px}
+.k{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;color:var(--faint)}
+.ev{display:flex;align-items:center;gap:12px}
+.ring{width:56px;height:56px;border-radius:999px;border:2px solid var(--electric);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--electric);position:relative;flex-shrink:0}
+.ring span{font-size:6.5px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;margin-top:2px}
+.ring i{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:99px;background:#22c55e;border:2px solid #fff}
+.et{font-size:8.5px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:var(--electric)}
+.en{font-size:15px;font-weight:900;color:#0f172a;margin-top:2px;letter-spacing:-.01em}
+.em{display:flex;gap:12px;white-space:nowrap;margin-top:5px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.chev{width:30px;height:30px;border-radius:99px;border:1px solid #dbe3f5;display:flex;align-items:center;justify-content:center;color:var(--electric);flex-shrink:0}
+svg{display:block}
+/* opt 1 */
+.o1head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 12px}
+.o1days{display:flex;gap:6px;overflow:hidden}
+.o1days b{flex:1;text-align:center;border-radius:12px;padding:7px 0 8px;font-size:7px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);background:#f6f8fc}
+.o1days b i{display:block;font-size:13px;font-style:normal;font-weight:900;color:#0f172a;margin-top:3px}
+.o1days b.on{background:var(--navy);color:#9db4ff}
+.o1days b.on i{color:#fff}
+.o1days b.has:after{content:'';display:block;width:4px;height:4px;border-radius:99px;background:var(--electric);margin:4px auto 0}
+/* opt 2 */
+.o2top{background:var(--navy);border-radius:22px 22px 0 0;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;color:#fff}
+.o2top h3{font-size:16px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.02em}
+.o2top p{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:#9db4ff;margin-top:3px}
+.o2arrow{width:26px;height:26px;border-radius:99px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}
+/* opt 3 */
+.o3strip{display:flex;gap:6px;padding:0 16px 12px}
+.o3strip b{flex:1;min-width:0;width:auto;text-align:center;border-radius:14px;border:1px solid var(--line);background:#fff;padding:8px 0;font-size:7px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
+.o3strip b i{display:block;font-style:normal;font-size:15px;font-weight:900;color:#0f172a;margin-top:2px}
+.o3strip b.on{background:var(--navy);border-color:var(--navy);color:#9db4ff}
+.o3strip b.on i{color:#fff}
+.o3count{display:flex;align-items:center;gap:6px;font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.o3count s{width:5px;height:5px;border-radius:99px;background:var(--electric);text-decoration:none}
+.em svg{display:inline-block;vertical-align:-1px;margin-right:4px}
+.arw{width:26px;height:26px;border-radius:99px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hd{display:flex;align-items:center;justify-content:space-between;color:#fff}
+.hd h3{font-size:16px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.02em}
+.hd p{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:#9db4ff;margin-top:3px}
+/* 4 · header + week rail */
+.rail{display:flex;gap:4px;padding:10px 12px 0}
+.rail b{flex:1;text-align:center;border-radius:10px;padding:6px 0 7px;font-size:6.5px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:rgba(157,180,255,.85)}
+.rail b i{display:block;font-style:normal;font-size:12px;font-weight:900;color:#fff;margin-top:2px}
+.rail b.on{background:#fff;color:var(--navy)}
+.rail b.on i{color:var(--navy)}
+.rail b.has:after{content:'';display:block;width:4px;height:4px;border-radius:99px;background:var(--electric);margin:3px auto 0}
+.rail b.on.has:after{background:var(--navy)}
+/* 6 · counter chips */
+.cnt{display:flex;gap:6px;margin-top:8px}
+.cnt s{text-decoration:none;font-size:7.5px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;border-radius:999px;padding:4px 9px;background:rgba(255,255,255,.14);color:#cfd9ff}
+/* 7 · angled navy band */
+.wedge{position:relative;background:var(--navy);color:#fff;padding:13px 16px 20px;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 10px))}
+.wedge h3{font-size:17px;font-weight:900;font-style:italic;text-transform:uppercase}
+.wedge p{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:#9db4ff;margin-top:3px}
+.pager{display:flex;align-items:center;gap:8px}
+.pager s{text-decoration:none;width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.28)}
+.pager s.on{background:#fff;width:18px}
+/* 8 · tabs on navy */
+.tabs{display:flex;gap:0;background:var(--navy);padding:0 8px}
+.tabs b{flex:1;text-align:center;font-size:7px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:rgba(157,180,255,.9);padding:9px 0 8px;position:relative}
+.tabs b i{display:block;font-style:normal;font-size:13px;font-weight:900;color:#fff;margin-top:2px}
+.tabs b.on:after{content:'';position:absolute;left:6px;right:6px;bottom:0;height:3px;background:var(--electric);border-radius:3px 3px 0 0}
+.tabs b.on{color:#fff}
+/* 9 · today band */
+.today{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:flex-end;justify-content:space-between}
+.today .big{font-size:26px;font-weight:900;font-style:italic;text-transform:uppercase;line-height:.95;letter-spacing:-.01em}
+.today .dt{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:#9db4ff;margin-top:5px}
+.today .jump{display:flex;gap:6px}
+.today .jump s{text-decoration:none;font-size:7px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.14);color:#cfd9ff;text-align:center;line-height:1.3}
+.today .jump s u{display:block;text-decoration:none;font-size:11px;color:#fff;margin-top:1px}
+</style>
+</head>
+<body>
+<div class="frame" style="left:60px;top:60px">
+  <p class="flabel"><b>1</b>Week Strip</p>
+  <p class="fnote">Seven day chips replace the single-day arrows — the whole week is visible at a glance, with a dot marking days that have events. Tapping a chip swaps the card below.</p>
+  <div class="screen">
+    <div class="pad">
+      <div class="card">
+        <div class="o1head">
+          <div><div style="font-size:19px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.01em;color:#0a004f">Tuesday</div><div class="k" style="margin-top:4px">2 June 2026</div></div>
+          <div class="o3count"><s></s>3 Events</div>
+        </div>
+        <div class="pad" style="padding:0 12px 12px">
+          <div class="o1days">
+            <b>Mon<i>1</i></b>
+            <b class="on has">Tue<i>2</i></b>
+            <b>Wed<i>3</i></b>
+            <b class="has">Thu<i>4</i></b>
+            <b>Fri<i>5</i></b>
+            <b class="has">Sat<i>6</i></b>
+            <b>Sun<i>7</i></b>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--line);padding:12px">
+          <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="ev">
+            <div class="ring" style="border-color:#2f6bff;color:#2f6bff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h4l2-5 3 10 2-5h7"></path></svg><span>Training</span><i></i></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#2f6bff">Kingsford United</p>
+              <p class="en">SQUAD TRAINING</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>5:30 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Kingsford Park</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          <div style="height:1px;background:#e8edf4"></div>
+          <div class="ev">
+            <div class="ring" style="border-color:#e11d48;color:#e11d48"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 01-10 0V4z"></path></svg><span>Match</span></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#e11d48">Kingsford United</p>
+              <p class="en">VS HARBOUR CITY</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>2:00 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Memorial Stadium</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          <div style="height:1px;background:#e8edf4"></div>
+          <div class="ev">
+            <div class="ring" style="border-color:#f59e0b;color:#f59e0b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="9" r="3"></circle><path d="M3 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5"></path><circle cx="17" cy="10" r="2.4"></circle></svg><span>Meeting</span></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#f59e0b">Kingsford United</p>
+              <p class="en">PARENTS CATCH-UP</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>7:00 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Clubrooms</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OPTION 2 -->
+
+
+<div class="frame" style="left:560px;top:60px">
+  <p class="flabel"><b>2</b>Navy Date Header</p>
+  <p class="fnote">Keeps the single-day carousel but puts the date on a navy header band, so the block reads as one solid object and the event card sits clean underneath.</p>
+  <div class="screen">
+    <div class="pad">
+      <div class="card" style="overflow:hidden">
+        <div class="o2top">
+          <div class="o2arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M15 6l-6 6 6 6"></path></svg></div>
+          <div style="text-align:center"><h3>Tuesday</h3><p>2 June 2026</p></div>
+          <div class="o2arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M9 6l6 6-6 6"></path></svg></div>
+        </div>
+        <div style="height:3px;background:var(--electric)"></div>
+        <div style="padding:14px 12px">
+          <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="ev">
+            <div class="ring" style="border-color:#2f6bff;color:#2f6bff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h4l2-5 3 10 2-5h7"></path></svg><span>Training</span><i></i></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#2f6bff">Kingsford United</p>
+              <p class="en">SQUAD TRAINING</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>5:30 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Kingsford Park</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          <div style="height:1px;background:#e8edf4"></div>
+          <div class="ev">
+            <div class="ring" style="border-color:#e11d48;color:#e11d48"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 01-10 0V4z"></path></svg><span>Match</span></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#e11d48">Kingsford United</p>
+              <p class="en">VS HARBOUR CITY</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>2:00 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Memorial Stadium</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          <div style="height:1px;background:#e8edf4"></div>
+          <div class="ev">
+            <div class="ring" style="border-color:#f59e0b;color:#f59e0b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="9" r="3"></circle><path d="M3 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5"></path><circle cx="17" cy="10" r="2.4"></circle></svg><span>Meeting</span></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#f59e0b">Kingsford United</p>
+              <p class="en">PARENTS CATCH-UP</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>7:00 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Clubrooms</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OPTION 3 -->
+
+
+<div class="frame" style="left:1060px;top:60px">
+  <p class="flabel"><b>3</b>Loose Strip + Event Card</p>
+  <p class="fnote">Day chips float above as their own row (no outer card), and the event becomes a standalone outlined card. Lightest structure — fewer nested boxes, more room for the event itself.</p>
+  <div class="screen">
+    <div class="pad" style="display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:10px">
+      <div><div style="font-size:19px;font-weight:900;font-style:italic;text-transform:uppercase;color:#0a004f">Tuesday</div><div class="k" style="margin-top:4px">2 June 2026</div></div>
+      <div class="o3count"><s></s>3 Events</div>
+    </div>
+    <div class="o3strip">
+      <b>Mon<i>1</i></b><b class="on">Tue<i>2</i></b><b>Wed<i>3</i></b><b>Thu<i>4</i></b><b>Fri<i>5</i></b><b>Sat<i>6</i></b><b>Sun<i>7</i></b>
+    </div>
+    <div class="pad">
+      <div class="card" style="padding:14px 12px">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="ev">
+            <div class="ring" style="border-color:#2f6bff;color:#2f6bff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h4l2-5 3 10 2-5h7"></path></svg><span>Training</span><i></i></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#2f6bff">Kingsford United</p>
+              <p class="en">SQUAD TRAINING</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>5:30 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Kingsford Park</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          <div style="height:1px;background:#e8edf4"></div>
+          <div class="ev">
+            <div class="ring" style="border-color:#e11d48;color:#e11d48"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 01-10 0V4z"></path></svg><span>Match</span></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#e11d48">Kingsford United</p>
+              <p class="en">VS HARBOUR CITY</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>2:00 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Memorial Stadium</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          <div style="height:1px;background:#e8edf4"></div>
+          <div class="ev">
+            <div class="ring" style="border-color:#f59e0b;color:#f59e0b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="9" r="3"></circle><path d="M3 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5"></path><circle cx="17" cy="10" r="2.4"></circle></svg><span>Meeting</span></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#f59e0b">Kingsford United</p>
+              <p class="en">PARENTS CATCH-UP</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>7:00 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Clubrooms</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- OPTION 4 -->
+
+
+<div class="frame" style="left:60px;top:820px">
+  <p class="flabel"><b>4</b>Navy Header + Week Rail</p>
+  <p class="fnote">Option 2's navy band, but the seven days live inside it as a white-on-navy rail. One object, whole week visible, arrows gone.</p>
+  <div class="screen">
+    <div class="pad">
+      <div class="card" style="overflow:hidden">
+        <div style="background:var(--navy);padding:12px 16px 12px">
+          <div class="hd"><div><h3>Tuesday</h3><p>2 June 2026</p></div><div class="k" style="color:#9db4ff">3 Events</div></div>
+          <div class="rail" style="padding:12px 0 0">
+            <b>Mon<i>1</i></b><b class="on has">Tue<i>2</i></b><b>Wed<i>3</i></b><b class="has">Thu<i>4</i></b><b>Fri<i>5</i></b><b class="has">Sat<i>6</i></b><b>Sun<i>7</i></b>
+          </div>
+        </div>
+        <div style="height:3px;background:var(--electric)"></div>
+        <div style="padding:14px 12px">
+          <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="ev">
+            <div class="ring" style="border-color:#2f6bff;color:#2f6bff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h4l2-5 3 10 2-5h7"></path></svg><span>Training</span><i></i></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#2f6bff">Kingsford United</p>
+              <p class="en">SQUAD TRAINING</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>5:30 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Kingsford Park</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          <div style="height:1px;background:#e8edf4"></div>
+          <div class="ev">
+            <div class="ring" style="border-color:#e11d48;color:#e11d48"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 01-10 0V4z"></path></svg><span>Match</span></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#e11d48">Kingsford United</p>
+              <p class="en">VS HARBOUR CITY</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>2:00 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Memorial Stadium</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          <div style="height:1px;background:#e8edf4"></div>
+          <div class="ev">
+            <div class="ring" style="border-color:#f59e0b;color:#f59e0b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="9" r="3"></circle><path d="M3 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5"></path><circle cx="17" cy="10" r="2.4"></circle></svg><span>Meeting</span></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#f59e0b">Kingsford United</p>
+              <p class="en">PARENTS CATCH-UP</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>7:00 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Clubrooms</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OPTION 5 -->
+
+
+<div class="frame" style="left:560px;top:820px">
+  <p class="flabel"><b>5</b>Left Date Block</p>
+  <p class="fnote">The navy band becomes a vertical date block on the left — big numeral, weekday above, arrows stacked below. Event content gets the full remaining width.</p>
+  <div class="screen">
+    <div class="pad">
+      <div class="card" style="overflow:hidden;display:flex;align-items:stretch">
+        <div style="background:var(--navy);color:#fff;width:88px;flex-shrink:0;padding:14px 10px;display:flex;flex-direction:column;align-items:center;text-align:center">
+          <p style="font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.2em;color:#9db4ff">Tue</p>
+          <p style="font-size:34px;font-weight:900;font-style:italic;line-height:1;margin-top:4px;letter-spacing:-.03em">2</p>
+          <p style="font-size:7.5px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;color:#9db4ff;margin-top:4px">Jun 26</p>
+          <div style="display:flex;gap:6px;margin-top:auto;padding-top:12px">
+            <div class="arw" style="width:24px;height:24px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8"><path d="M15 6l-6 6 6 6"></path></svg></div>
+            <div class="arw" style="width:24px;height:24px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8"><path d="M9 6l6 6-6 6"></path></svg></div>
+          </div>
+        </div>
+        <div style="width:3px;background:var(--electric);flex-shrink:0"></div>
+        <div style="flex:1;min-width:0;padding:14px 14px">
+          <div class="k" style="margin-bottom:8px">3 Events Today</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="ev" style="gap:10px">
+            <div class="ring" style="border-color:#2f6bff;color:#2f6bff;width:48px;height:48px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h4l2-5 3 10 2-5h7"></path></svg><span>Training</span><i></i></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#2f6bff">Kingsford United</p>
+              <p class="en" style="font-size:14px">SQUAD TRAINING</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>5:30 PM</span></div>
+            </div>
+            <div class="chev" style="width:26px;height:26px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          <div style="height:1px;background:#e8edf4"></div>
+          <div class="ev" style="gap:10px">
+            <div class="ring" style="border-color:#e11d48;color:#e11d48;width:48px;height:48px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 01-10 0V4z"></path></svg><span>Match</span></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#e11d48">Kingsford United</p>
+              <p class="en" style="font-size:14px">VS HARBOUR CITY</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>2:00 PM</span></div>
+            </div>
+            <div class="chev" style="width:26px;height:26px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          <div style="height:1px;background:#e8edf4"></div>
+          <div class="ev" style="gap:10px">
+            <div class="ring" style="border-color:#f59e0b;color:#f59e0b;width:48px;height:48px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="9" r="3"></circle><path d="M3 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5"></path><circle cx="17" cy="10" r="2.4"></circle></svg><span>Meeting</span></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#f59e0b">Kingsford United</p>
+              <p class="en" style="font-size:14px">PARENTS CATCH-UP</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>7:00 PM</span></div>
+            </div>
+            <div class="chev" style="width:26px;height:26px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OPTION 6 -->
+
+
+<div class="frame" style="left:1060px;top:820px">
+  <p class="flabel"><b>6</b>Navy Header + Count Chips</p>
+  <p class="fnote">Option 2 with the day's shape summarised in the band — training / match chips under the date, so you know what the day holds before reading the card.</p>
+  <div class="screen">
+    <div class="pad">
+      <div class="card" style="overflow:hidden">
+        <div style="background:var(--navy);padding:12px 16px 13px">
+          <div class="hd">
+            <div class="arw"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M15 6l-6 6 6 6"></path></svg></div>
+            <div style="text-align:center"><h3>Tuesday</h3><p>2 June 2026</p></div>
+            <div class="arw"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M9 6l6 6-6 6"></path></svg></div>
+          </div>
+          <div class="cnt" style="justify-content:center"><s>1 Training</s><s>1 Match</s><s>2 Going</s></div>
+        </div>
+        <div style="height:3px;background:var(--electric)"></div>
+        <div style="padding:14px 12px">
+          <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="ev">
+            <div class="ring" style="border-color:#2f6bff;color:#2f6bff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h4l2-5 3 10 2-5h7"></path></svg><span>Training</span><i></i></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#2f6bff">Kingsford United</p>
+              <p class="en">SQUAD TRAINING</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>5:30 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Kingsford Park</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          <div style="height:1px;background:#e8edf4"></div>
+          <div class="ev">
+            <div class="ring" style="border-color:#e11d48;color:#e11d48"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 01-10 0V4z"></path></svg><span>Match</span></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#e11d48">Kingsford United</p>
+              <p class="en">VS HARBOUR CITY</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>2:00 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Memorial Stadium</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          <div style="height:1px;background:#e8edf4"></div>
+          <div class="ev">
+            <div class="ring" style="border-color:#f59e0b;color:#f59e0b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="9" r="3"></circle><path d="M3 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5"></path><circle cx="17" cy="10" r="2.4"></circle></svg><span>Meeting</span></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#f59e0b">Kingsford United</p>
+              <p class="en">PARENTS CATCH-UP</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>7:00 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Clubrooms</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- OPTION 7 -->
+
+
+<div class="frame" style="left:60px;top:1580px">
+  <p class="flabel"><b>7</b>Angled Navy Band + Pager</p>
+  <p class="fnote">The navy band gets the brand's angled cut and swipe dots instead of arrows — the week reads as a swipeable sequence, matching the header's diagonal language.</p>
+  <div class="screen">
+    <div class="pad">
+      <div class="card" style="overflow:hidden">
+        <div class="wedge">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between">
+            <div><h3>Tuesday</h3><p>2 June 2026</p></div>
+            <div class="pager"><s></s><s class="on"></s><s></s><s></s><s></s><s></s><s></s></div>
+          </div>
+        </div>
+        <div style="padding:8px 12px 14px">
+          <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="ev">
+            <div class="ring" style="border-color:#2f6bff;color:#2f6bff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h4l2-5 3 10 2-5h7"></path></svg><span>Training</span><i></i></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#2f6bff">Kingsford United</p>
+              <p class="en">SQUAD TRAINING</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>5:30 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Kingsford Park</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          <div style="height:1px;background:#e8edf4"></div>
+          <div class="ev">
+            <div class="ring" style="border-color:#e11d48;color:#e11d48"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 01-10 0V4z"></path></svg><span>Match</span></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#e11d48">Kingsford United</p>
+              <p class="en">VS HARBOUR CITY</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>2:00 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Memorial Stadium</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          <div style="height:1px;background:#e8edf4"></div>
+          <div class="ev">
+            <div class="ring" style="border-color:#f59e0b;color:#f59e0b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="9" r="3"></circle><path d="M3 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5"></path><circle cx="17" cy="10" r="2.4"></circle></svg><span>Meeting</span></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#f59e0b">Kingsford United</p>
+              <p class="en">PARENTS CATCH-UP</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>7:00 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Clubrooms</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OPTION 8 -->
+
+
+<div class="frame" style="left:560px;top:1580px">
+  <p class="flabel"><b>8</b>Navy Day Tabs</p>
+  <p class="fnote">Days become tabs across a navy strip with an electric underline on the active one — the same tab language as the bottom nav, so switching days feels like switching sections.</p>
+  <div class="screen">
+    <div class="pad">
+      <div class="card" style="overflow:hidden">
+        <div class="tabs">
+          <b>Mon<i>1</i></b><b class="on">Tue<i>2</i></b><b>Wed<i>3</i></b><b>Thu<i>4</i></b><b>Fri<i>5</i></b><b>Sat<i>6</i></b><b>Sun<i>7</i></b>
+        </div>
+        <div style="padding:12px 14px 6px;display:flex;align-items:baseline;justify-content:space-between">
+          <div style="font-size:16px;font-weight:900;font-style:italic;text-transform:uppercase;color:var(--navy)">Tuesday 2 June</div>
+          <div class="k">3 Events</div>
+        </div>
+        <div style="padding:6px 12px 14px">
+          <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="ev">
+            <div class="ring" style="border-color:#2f6bff;color:#2f6bff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h4l2-5 3 10 2-5h7"></path></svg><span>Training</span><i></i></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#2f6bff">Kingsford United</p>
+              <p class="en">SQUAD TRAINING</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>5:30 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Kingsford Park</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          <div style="height:1px;background:#e8edf4"></div>
+          <div class="ev">
+            <div class="ring" style="border-color:#e11d48;color:#e11d48"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 01-10 0V4z"></path></svg><span>Match</span></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#e11d48">Kingsford United</p>
+              <p class="en">VS HARBOUR CITY</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>2:00 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Memorial Stadium</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          <div style="height:1px;background:#e8edf4"></div>
+          <div class="ev">
+            <div class="ring" style="border-color:#f59e0b;color:#f59e0b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="9" r="3"></circle><path d="M3 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5"></path><circle cx="17" cy="10" r="2.4"></circle></svg><span>Meeting</span></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#f59e0b">Kingsford United</p>
+              <p class="en">PARENTS CATCH-UP</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>7:00 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Clubrooms</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OPTION 9 -->
+
+
+<div class="frame" style="left:1060px;top:1580px">
+  <p class="flabel"><b>9</b>Today Band + Jump Tiles</p>
+  <p class="fnote">Leads with TODAY as a statement, and the next two days sit beside it as small jump tiles. Fewer controls, forward-looking — you always see what's coming next.</p>
+  <div class="screen">
+    <div class="pad">
+      <div class="card" style="overflow:hidden">
+        <div class="today">
+          <div><div class="big">Today</div><div class="dt">Tue 2 June 2026</div></div>
+          <div class="jump"><s>Wed<u>3</u></s><s>Thu<u>4</u></s></div>
+        </div>
+        <div style="height:3px;background:var(--electric)"></div>
+        <div style="padding:14px 12px">
+          <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="ev">
+            <div class="ring" style="border-color:#2f6bff;color:#2f6bff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h4l2-5 3 10 2-5h7"></path></svg><span>Training</span><i></i></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#2f6bff">Kingsford United</p>
+              <p class="en">SQUAD TRAINING</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>5:30 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Kingsford Park</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          <div style="height:1px;background:#e8edf4"></div>
+          <div class="ev">
+            <div class="ring" style="border-color:#e11d48;color:#e11d48"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 01-10 0V4z"></path></svg><span>Match</span></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#e11d48">Kingsford United</p>
+              <p class="en">VS HARBOUR CITY</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>2:00 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Memorial Stadium</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          <div style="height:1px;background:#e8edf4"></div>
+          <div class="ev">
+            <div class="ring" style="border-color:#f59e0b;color:#f59e0b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="9" r="3"></circle><path d="M3 19c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5"></path><circle cx="17" cy="10" r="2.4"></circle></svg><span>Meeting</span></div>
+            <div style="flex:1;min-width:0">
+              <p class="et" style="color:#f59e0b">Kingsford United</p>
+              <p class="en">PARENTS CATCH-UP</p>
+              <div class="em"><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>7:00 PM</span><span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>Clubrooms</span></div>
+            </div>
+            <div class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

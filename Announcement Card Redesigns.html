@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="design_doc_mode" content="canvas" />
+<title>Vaulte — Announcement Card Redesigns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
+<style>
+  :root{ --navy:#0a004f; --electric:#2f6bff; --slate-bg:#f1f5f9; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; font-family:'Geist',system-ui,sans-serif; }
+
+  .frame{ position:absolute; width:390px; background:var(--slate-bg); border-radius:28px; box-shadow:0 12px 40px -12px rgba(10,0,79,0.22); overflow:hidden; }
+  .frame__inner{ padding:22px 18px 26px; }
+
+  .cap{ position:absolute; font-family:'Geist Mono',monospace; font-size:12px; font-weight:500; color:#64748b; }
+  .cap b{ color:var(--navy); font-weight:600; }
+  .cap .desc{ display:block; color:#94a3b8; font-weight:400; margin-top:3px; max-width:360px; line-height:1.5; }
+
+  /* ---- section header (chosen Option 1) ---- */
+  .hdr{ display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:16px; }
+  .hdr__label{ position:relative; font-size:15px; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:0.05em; color:var(--navy); line-height:1; padding-bottom:8px; }
+  .hdr__rule{ position:absolute; left:0; bottom:0; height:3px; width:100%; background:var(--electric); clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%); }
+  .hdr__count{ flex:none; min-width:22px; height:22px; padding:0 7px; margin-bottom:6px; display:flex; align-items:center; justify-content:center; background:var(--navy); color:#fff; border-radius:999px; font-size:11px; font-weight:800; }
+
+  .stack{ display:flex; flex-direction:column; gap:12px; }
+
+  .av{ display:flex; align-items:center; justify-content:center; background:var(--navy); color:#fff; font-weight:800; flex:none; }
+  .badge{ display:inline-flex; align-items:center; height:16px; padding:0 7px; border-radius:999px; background:rgba(47,107,255,0.10); color:var(--electric); font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; }
+  .date{ font-size:10px; font-weight:600; color:#94a3b8; }
+
+  /* ============ CURRENT ============ */
+  .cur{ background:#fff; border-radius:16px; box-shadow:0 1px 3px rgba(15,23,42,0.08); border-left:3px solid var(--navy); padding:16px; }
+  .cur h4{ margin:0; font-size:13px; font-weight:700; color:#0f172a; }
+  .cur p{ margin:6px 0 0; font-size:13px; font-weight:500; color:#475569; line-height:1.5; }
+  .cur__foot{ display:flex; align-items:center; gap:8px; margin-top:12px; }
+  .cur__foot .av{ width:22px; height:22px; border-radius:7px; font-size:9px; }
+  .cur__foot .name{ font-size:11px; font-weight:700; color:#334155; }
+  .cur__foot .date{ margin-left:auto; }
+
+  /* ============ OPTION A — Clean feed ============ */
+  .fa{ background:#fff; border-radius:18px; padding:16px; box-shadow:0 2px 10px -4px rgba(15,23,42,0.10); }
+  .fa__top{ display:flex; align-items:center; gap:9px; }
+  .fa__top .av{ width:30px; height:30px; border-radius:10px; font-size:11px; }
+  .fa__who{ min-width:0; }
+  .fa__name{ font-size:12px; font-weight:800; color:#0f172a; line-height:1.1; }
+  .fa__sub{ display:flex; align-items:center; gap:6px; margin-top:2px; }
+  .fa__date{ font-size:10px; font-weight:600; color:#94a3b8; margin-left:auto; }
+  .fa h4{ margin:13px 0 0; font-size:15px; font-weight:800; color:#0f172a; letter-spacing:-0.01em; }
+  .fa p{ margin:5px 0 0; font-size:13px; font-weight:500; color:#475569; line-height:1.5; }
+
+  /* ============ OPTION B — Kicker + speed rail ============ */
+  .fb{ position:relative; background:#fff; border-radius:16px; padding:15px 16px 15px 18px; box-shadow:0 1px 3px rgba(15,23,42,0.08); overflow:hidden; }
+  .fb::before{ content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--electric); transform:skewX(-9deg); transform-origin:top; }
+  .fb__kicker{ font-size:9px; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:0.16em; color:var(--electric); }
+  .fb h4{ margin:5px 0 0; font-size:14px; font-weight:800; color:#0f172a; letter-spacing:-0.01em; }
+  .fb p{ margin:6px 0 0; font-size:13px; font-weight:500; color:#475569; line-height:1.5; }
+  .fb__foot{ display:flex; align-items:center; gap:8px; margin-top:13px; padding-top:11px; border-top:1px solid #f1f5f9; }
+  .fb__foot .av{ width:22px; height:22px; border-radius:7px; font-size:9px; }
+  .fb__foot .name{ font-size:11px; font-weight:700; color:#334155; }
+  .fb__stripes{ margin-left:auto; display:flex; align-items:center; gap:3px; }
+  .fb__stripes span{ display:block; transform:skewX(-20deg); background:var(--electric); }
+  .fb__s1{ width:4px; height:12px; }
+  .fb__s2{ width:3px; height:9px; opacity:0.45; }
+  .fb__date{ font-size:10px; font-weight:600; color:#94a3b8; }
+
+  /* ============ OPTION C — Two-tone band ============ */
+  .fc{ background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 1px 3px rgba(15,23,42,0.08); }
+  .fc__band{ display:flex; align-items:center; gap:9px; padding:10px 14px; background:linear-gradient(90deg,rgba(10,0,79,0.045),rgba(47,107,255,0.05)); border-bottom:1px solid #eef2f7; }
+  .fc__band .av{ width:26px; height:26px; border-radius:8px; font-size:10px; }
+  .fc__name{ font-size:12px; font-weight:800; color:#0f172a; line-height:1.1; }
+  .fc__date{ font-size:10px; font-weight:600; color:#94a3b8; margin-left:auto; }
+  .fc__body{ padding:13px 15px 15px; }
+  .fc__body h4{ margin:0; font-size:14px; font-weight:800; color:#0f172a; letter-spacing:-0.01em; }
+  .fc__body p{ margin:5px 0 0; font-size:13px; font-weight:500; color:#475569; line-height:1.5; }
+</style>
+</head>
+<body>
+
+<!-- CURRENT -->
+<div class="cap" style="left:40px; top:40px;"><b>CURRENT</b> — left-border card<span class="desc">Today's announcement card.</span></div>
+<div class="frame" style="left:40px; top:110px;"><div class="frame__inner">
+  <div class="hdr"><span class="hdr__label">Announcements<span class="hdr__rule"></span></span><span class="hdr__count">2</span></div>
+  <div class="stack">
+    <div class="cur"><h4>Kickoff moved to 10:00</h4><p>Sunday's fixture now starts an hour earlier — arrive by 9:15 for warm-up.</p><div class="cur__foot"><span class="av">CD</span><span class="name">Coach Devlin</span><span class="badge">Coach</span><span class="date">2h ago</span></div></div>
+    <div class="cur"><h4>New kit has arrived</h4><p>Collect your away shirt from the clubhouse before Thursday's session.</p><div class="cur__foot"><span class="av">JA</span><span class="name">Jamie Ash</span><span class="badge">Admin</span><span class="date">1d ago</span></div></div>
+  </div>
+</div></div>
+
+<!-- OPTION A -->
+<div class="cap" style="left:500px; top:40px;"><b>A · Clean feed</b> — sender-led, no border<span class="desc">Softer card, avatar + name on top, title bigger. Reads like a modern feed.</span></div>
+<div class="frame" style="left:500px; top:110px;"><div class="frame__inner">
+  <div class="hdr"><span class="hdr__label">Announcements<span class="hdr__rule"></span></span><span class="hdr__count">2</span></div>
+  <div class="stack">
+    <div class="fa"><div class="fa__top"><span class="av">CD</span><div class="fa__who"><div class="fa__name">Coach Devlin</div><div class="fa__sub"><span class="badge">Coach</span></div></div><span class="fa__date">2h ago</span></div><h4>Kickoff moved to 10:00</h4><p>Sunday's fixture now starts an hour earlier — arrive by 9:15 for warm-up.</p></div>
+    <div class="fa"><div class="fa__top"><span class="av">JA</span><div class="fa__who"><div class="fa__name">Jamie Ash</div><div class="fa__sub"><span class="badge">Admin</span></div></div><span class="fa__date">1d ago</span></div><h4>New kit has arrived</h4><p>Collect your away shirt from the clubhouse before Thursday's session.</p></div>
+  </div>
+</div></div>
+
+<!-- OPTION B -->
+<div class="cap" style="left:960px; top:40px;"><b>B · Kicker + speed rail</b> — category tag, skewed edge<span class="desc">Micro category kicker, skewed electric rail, footer divider with mini stripes.</span></div>
+<div class="frame" style="left:960px; top:110px;"><div class="frame__inner">
+  <div class="hdr"><span class="hdr__label">Announcements<span class="hdr__rule"></span></span><span class="hdr__count">2</span></div>
+  <div class="stack">
+    <div class="fb"><div class="fb__kicker">Match update</div><h4>Kickoff moved to 10:00</h4><p>Sunday's fixture now starts an hour earlier — arrive by 9:15 for warm-up.</p><div class="fb__foot"><span class="av">CD</span><span class="name">Coach Devlin</span><span class="fb__stripes"><span class="fb__s1"></span><span class="fb__s2"></span></span><span class="fb__date">2h</span></div></div>
+    <div class="fb"><div class="fb__kicker">Club notice</div><h4>New kit has arrived</h4><p>Collect your away shirt from the clubhouse before Thursday's session.</p><div class="fb__foot"><span class="av">JA</span><span class="name">Jamie Ash</span><span class="fb__stripes"><span class="fb__s1"></span><span class="fb__s2"></span></span><span class="fb__date">1d</span></div></div>
+  </div>
+</div></div>
+
+<!-- OPTION C -->
+<div class="cap" style="left:1420px; top:40px;"><b>C · Two-tone band</b> — tinted sender header<span class="desc">Sender info sits in a soft tinted band; message in a clean white zone below.</span></div>
+<div class="frame" style="left:1420px; top:110px;"><div class="frame__inner">
+  <div class="hdr"><span class="hdr__label">Announcements<span class="hdr__rule"></span></span><span class="hdr__count">2</span></div>
+  <div class="stack">
+    <div class="fc"><div class="fc__band"><span class="av">CD</span><span class="fc__name">Coach Devlin</span><span class="badge">Coach</span><span class="fc__date">2h ago</span></div><div class="fc__body"><h4>Kickoff moved to 10:00</h4><p>Sunday's fixture now starts an hour earlier — arrive by 9:15 for warm-up.</p></div></div>
+    <div class="fc"><div class="fc__band"><span class="av">JA</span><span class="fc__name">Jamie Ash</span><span class="badge">Admin</span><span class="fc__date">1d ago</span></div><div class="fc__body"><h4>New kit has arrived</h4><p>Collect your away shirt from the clubhouse before Thursday's session.</p></div></div>
+  </div>
+</div></div>
+
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a004f"/><rect x="22" y="30" width="56" height="40" rx="8" fill="#fff"/><rect x="30" y="40" width="30" height="5" rx="2" fill="#0a004f"/><rect x="30" y="52" width="40" height="4" rx="2" fill="#2f6bff" opacity="0.5"/></svg>
+</template>
+
+</body>
+</html>

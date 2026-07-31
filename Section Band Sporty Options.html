@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section Band — Sporty Options</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+<script>
+  tailwind.config = { theme: { extend: { colors: { primary: '#0a004f', accent: '#2f6bff' }, fontFamily: { sans: ['Geist','ui-sans-serif','system-ui','sans-serif'] } } } };
+</script>
+<style>
+  body { background:#eef0f4; font-family:'Geist',ui-sans-serif,system-ui,sans-serif; }
+  .screen { width:390px; background:#fff; border-radius:26px; overflow:hidden; box-shadow:0 20px 50px -22px rgba(10,0,79,0.3); padding-top:30px; padding-bottom:26px; }
+  .lbl { display:flex; align-items:center; gap:10px; }
+  .lbl .ico { width:15px; height:15px; }
+  .lbl .tx { font-size:12px; font-weight:900; text-transform:uppercase; font-style:italic; letter-spacing:0.18em; white-space:nowrap; }
+  .chip { min-width:22px; height:20px; padding:0 6px; border-radius:9999px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:900; }
+  .stripe { transform:skewX(-20deg); flex:none; }
+  .row { display:flex; align-items:center; margin-left:-16px; height:38px; }
+  .ic-circle { width:15px; height:15px; }
+</style>
+</head>
+<body class="min-h-screen py-12 px-6">
+  <div class="max-w-[1280px] mx-auto">
+    <header class="mb-10 text-center">
+      <h1 class="text-2xl font-black uppercase italic tracking-tight text-slate-900">Section Band — 6 Sporty Takes</h1>
+      <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mt-2">Navy + electric accent · matches the header</p>
+    </header>
+    <div id="grid" class="flex flex-wrap gap-x-10 gap-y-12 justify-center items-start"></div>
+    <p class="text-center text-[11px] font-bold text-slate-400 mt-10 max-w-lg mx-auto leading-relaxed">Tell me a number to apply to both the Announcements and Team Attendance bands.</p>
+  </div>
+
+<script>
+const ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="ic-circle"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`;
+
+const opts = [
+  { id:'1', name:'Baseline (current)', render: () => `
+    <div class="row">
+      <div class="relative flex items-center justify-between h-9 pl-5 pr-5 text-white overflow-hidden" style="min-width:68%;max-width:80%;background:#0a004f;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);">
+        <div class="lbl">${ICON}<span class="tx">Announcements</span></div>
+        <span class="chip text-primary bg-white ml-3">3</span>
+        <div class="absolute left-0 right-0 bottom-0" style="height:3px;background:#2f6bff;"></div>
+      </div>
+      <div class="stripe" style="margin-left:-2px;width:6px;height:32px;background:#2f6bff;"></div>
+      <div class="stripe" style="margin-left:6px;width:5px;height:23px;background:rgba(47,107,255,0.45);"></div>
+    </div>` },
+
+  { id:'2', name:'Chevron Point', render: () => `
+    <div class="row">
+      <div class="relative flex items-center justify-between h-9 pl-5 pr-7 text-white" style="min-width:70%;max-width:82%;background:#0a004f;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 50%,100% 100%,0 100%);">
+        <div class="lbl">${ICON}<span class="tx">Announcements</span></div>
+        <span class="chip text-primary bg-white ml-3">3</span>
+      </div>
+      <div class="stripe" style="margin-left:6px;width:7px;height:30px;background:#2f6bff;clip-path:polygon(0 0,100% 0,calc(100% - 5px) 50%,100% 100%,0 100%);"></div>
+    </div>` },
+
+  { id:'3', name:'Jersey Stripes', render: () => `
+    <div class="row">
+      <div class="relative flex items-center justify-between h-9 pl-5 pr-3 text-white overflow-hidden" style="min-width:72%;max-width:84%;background:#0a004f;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);">
+        <div class="lbl">${ICON}<span class="tx">Announcements</span></div>
+        <div class="flex items-center gap-2">
+          <span class="chip text-primary bg-white">3</span>
+          <div class="flex items-center gap-[3px] pr-1">
+            <div style="width:3px;height:22px;background:#2f6bff;transform:skewX(-16deg);"></div>
+            <div style="width:3px;height:22px;background:#2f6bff;transform:skewX(-16deg);"></div>
+            <div style="width:3px;height:22px;background:rgba(47,107,255,0.45);transform:skewX(-16deg);"></div>
+          </div>
+        </div>
+      </div>
+    </div>` },
+
+  { id:'4', name:'Gradient Edge', render: () => `
+    <div class="row">
+      <div class="relative flex items-center justify-between h-9 pl-5 pr-6 text-white overflow-hidden" style="min-width:72%;max-width:84%;background:linear-gradient(90deg,#0a004f 55%,#2f6bff 130%);clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);">
+        <div class="lbl">${ICON}<span class="tx">Announcements</span></div>
+        <span class="chip bg-white" style="color:#1b1486;">3</span>
+      </div>
+      <div class="stripe" style="margin-left:5px;width:6px;height:30px;background:#2f6bff;"></div>
+      <div class="stripe" style="margin-left:5px;width:4px;height:22px;background:rgba(47,107,255,0.5);"></div>
+    </div>` },
+
+  { id:'5', name:'Outlined Notch', render: () => `
+    <div class="row">
+      <div class="relative flex items-center justify-between h-9 pl-5 pr-5 text-white" style="min-width:70%;max-width:82%;background:#0a004f;border-right:3px solid #2f6bff;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);">
+        <div class="lbl">${ICON}<span class="tx">Announcements</span></div>
+        <span class="chip text-white ml-3" style="background:#2f6bff;">3</span>
+      </div>
+      <div class="stripe" style="margin-left:7px;width:5px;height:30px;background:#2f6bff;"></div>
+      <div class="stripe" style="margin-left:6px;width:5px;height:30px;background:rgba(47,107,255,0.4);"></div>
+    </div>` },
+
+  { id:'6', name:'Layered Depth', render: () => `
+    <div style="margin-left:-16px;">
+      <div style="height:7px;width:46%;background:#2f6bff;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%);margin-bottom:3px;"></div>
+      <div class="flex items-center" style="height:36px;">
+        <div class="relative flex items-center justify-between h-9 pl-5 pr-5 text-white overflow-hidden" style="min-width:70%;max-width:82%;background:#0a004f;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);">
+          <div class="lbl">${ICON}<span class="tx">Announcements</span></div>
+          <span class="chip text-primary bg-white ml-3">3</span>
+        </div>
+        <div class="stripe" style="margin-left:-2px;width:6px;height:30px;background:#2f6bff;"></div>
+        <div class="stripe" style="margin-left:6px;width:5px;height:22px;background:rgba(47,107,255,0.45);"></div>
+      </div>
+    </div>` },
+];
+
+document.getElementById('grid').innerHTML = opts.map(o => `
+  <div class="flex flex-col items-center gap-4" style="width:390px;">
+    <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">${o.id} · ${o.name}</span>
+    <div class="screen">
+      ${o.render()}
+      <div class="px-4 mt-4">
+        <div class="bg-white rounded-2xl border border-primary/20 shadow-sm relative p-4" style="border-left:3px solid #0a004f;">
+          <p class="text-[8px] font-black uppercase tracking-widest text-primary mb-1">Kingsford United</p>
+          <h4 class="text-[14px] font-black text-slate-900 tracking-tight">Kit collection this Thursday</h4>
+          <p class="text-[12px] text-slate-500 mt-1 leading-snug">New home kits have arrived. Please collect yours before training.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+`).join('');
+</script>
+</body>
+</html>

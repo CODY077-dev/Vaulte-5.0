@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="design_doc_mode" content="canvas">
+<title>Team Management — 3 Designs</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#0a004f;--electric:#2f6bff;--ink:#0f172a;--muted:#64748b;--faint:#94a3b8;--line:#e8edf4;--lilac:#eef1ff}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Geist',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink)}
+a{color:var(--navy)}a:hover{color:var(--electric)}
+.frame{position:absolute;width:430px}
+.flabel{font-size:13px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.14em;color:#475569;margin:0 0 5px 4px}
+.flabel b{color:var(--electric);margin-right:8px}
+.fnote{font-size:11.5px;font-weight:600;color:#64748b;margin:0 0 14px 4px;line-height:1.5;max-width:392px}
+.screen{width:390px;height:780px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 14px 40px rgba(15,23,42,.16);display:flex;flex-direction:column}
+.hd{position:relative;background:var(--navy);padding:0 16px 18px;overflow:hidden;flex:none}
+.hd .dots{position:absolute;inset:0;background-image:radial-gradient(var(--electric) 1.7px,transparent 1.8px);background-size:11px 11px;-webkit-mask-image:radial-gradient(140% 130% at 92% 4%,#000 0%,transparent 52%);mask-image:radial-gradient(140% 130% at 92% 4%,#000 0%,transparent 52%);opacity:.5}
+.hd .glow{position:absolute;top:-60px;right:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(47,107,255,.55),transparent 68%)}
+.hd .rule{position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--electric);clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%)}
+.hd .in{position:relative;z-index:2}
+.sb{display:flex;align-items:center;justify-content:space-between;padding:12px 2px 10px;color:#fff;font-size:12px;font-weight:800}
+.bars{display:flex;gap:3px;align-items:flex-end}
+.bars i{display:block;width:3px;background:#fff;border-radius:1px}
+.hrow{display:flex;align-items:center;gap:12px}
+.back{width:38px;height:38px;border-radius:99px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex:none}
+.htitle{flex:1;font-size:21px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.01em;color:#fff;line-height:1}
+.chip{height:34px;padding:0 13px;border-radius:20px;display:flex;align-items:center;gap:6px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:#fff;background:rgba(255,255,255,.14);flex:none}
+.hsub{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.16em;color:#9db4ff;margin-top:10px}
+.body{flex:1;padding:16px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.secbar{flex:none;display:flex;align-items:center;gap:9px}
+.secttl{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);white-space:nowrap}
+.secn{font-size:9px;font-weight:900;color:var(--faint);letter-spacing:.12em}
+.secline{flex:1;height:1.5px;background:var(--line)}
+.txtbtn{font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;color:var(--electric);white-space:nowrap}
+.av{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;flex:none;letter-spacing:.02em}
+.nm{font-size:14px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+.pos{font-size:8.5px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:#8b96ab;margin-top:3px}
+.tagC{padding:0 6px;height:16px;border-radius:99px;background:var(--navy);color:#fff;font-size:7.5px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;display:flex;align-items:center;flex:none}
+.tagV{padding:0 6px;height:16px;border-radius:99px;border:1.5px solid var(--navy);color:var(--navy);font-size:7.5px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;display:flex;align-items:center;flex:none}
+.search{flex:none;display:flex;align-items:center;gap:8px;height:40px;padding:0 13px;border-radius:13px;border:1.5px solid var(--navy)}
+.search span{font-size:11.5px;font-weight:700;color:#a3adc2}
+svg{display:block}
+/* 1 — leadership block + hairline roster */
+.lead{flex:none;display:flex;gap:9px}
+.lcard{flex:1;border:1.5px solid var(--navy);border-radius:17px;padding:12px}
+.lcard.dark{background:var(--navy);border-color:var(--navy)}
+.lcard .k{font-size:7.5px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:var(--faint)}
+.lcard.dark .k{color:#7d92e8}
+.lcard .n{font-size:12.5px;font-weight:900;color:var(--ink);margin-top:8px;line-height:1.2}
+.lcard.dark .n{color:#fff}
+.lcard .r{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);margin-top:3px}
+.lcard.dark .r{color:#9db4ff}
+.hrow2{display:flex;align-items:center;gap:12px;padding:10px 0}
+.hrow2+.hrow2{border-top:1px solid var(--line)}
+.ini{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#fff;flex:none}
+/* 2 — grouped cards w/ role rail */
+.mcard{display:flex;align-items:center;gap:12px;border:1.5px solid var(--navy);border-radius:17px;padding:11px 13px}
+.mcard.lead{border-width:1.5px;background:var(--navy)}
+.mcard.lead .nm{color:#fff}
+.mcard.lead .pos{color:#9db4ff}
+.stack{display:flex;flex-direction:column;gap:9px}
+/* 3 — grid of member tiles */
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.tile{border:1.5px solid var(--navy);border-radius:16px;padding:11px 8px;display:flex;flex-direction:column;align-items:center;gap:7px;position:relative}
+.tile .av{width:38px;height:38px;border-radius:12px}
+.tile .n{font-size:10px;font-weight:900;color:var(--ink);text-align:center;line-height:1.15}
+.tile .p{font-size:7.5px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;color:#8b96ab}
+.tile .bg{position:absolute;top:6px;right:6px}
+.tile.dark{background:var(--navy);border-color:var(--navy)}
+.tile.dark .n{color:#fff}
+.tile.dark .p{color:#9db4ff}
+.pillrow{flex:none;display:flex;gap:7px}
+.pillrow b{padding:7px 11px;border-radius:9px;font-size:8.5px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--navy);border:1.5px solid var(--navy)}
+.pillrow b.on{background:var(--navy);color:#fff}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<div class="frame" style="left:60px;top:60px">
+  <p class="flabel"><b>1</b>Leadership block + hairline roster</p>
+  <p class="fnote">Coach, captain and vice are lifted into three small cards at the top — the answers people actually come here for — then the roster runs as a compact hairline list, so 16 members fit in one view instead of six.</p>
+  <div class="screen">
+    <div class="hd">
+      <div class="dots"></div><div class="glow"></div><div class="rule"></div>
+      <div class="in">
+        <div class="sb"><span>9:41</span><span class="bars"><i style="height:5px"></i><i style="height:8px"></i><i style="height:11px"></i><i style="height:13px;opacity:.4"></i></span></div>
+        <div class="hrow"><div class="back"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M15 18l-6-6 6-6"/></svg></div><div class="htitle">Team Management</div><div class="chip">Edit</div></div>
+        <p class="hsub">Kingsford United · 16 Members</p>
+      </div>
+    </div>
+    <div class="body">
+      <div class="lead">
+        <div class="lcard dark"><div class="k">Head Coach</div><div class="n">Daniel Reeve</div><div class="r">Coach</div></div>
+        <div class="lcard"><div class="k">Captain</div><div class="n">Jordan Pierce</div><div class="r">GK</div></div>
+        <div class="lcard"><div class="k">Vice</div><div class="n">Leo Faata</div><div class="r">DM</div></div>
+      </div>
+      <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a3adc2" stroke-width="2.4"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5"/></svg><span>Search members…</span></div>
+      <div class="secbar"><span class="secttl">Players</span><span class="secn">16</span><span class="secline"></span><span class="txtbtn">A–Z</span></div>
+      <div>
+        <div class="hrow2"><span class="ini" style="background:#8d2b4a">JP</span><div style="flex:1"><div class="nm" style="font-size:12.5px">Jordan Pierce</div><div class="pos">GK</div></div><span class="tagC">C</span></div>
+        <div class="hrow2"><span class="ini" style="background:#7a3a1e">MW</span><div style="flex:1"><div class="nm" style="font-size:12.5px">Marcus Webb</div><div class="pos">RB</div></div></div>
+        <div class="hrow2"><span class="ini" style="background:#2f6b5e">TW</span><div style="flex:1"><div class="nm" style="font-size:12.5px">Tane Wiremu</div><div class="pos">CB</div></div></div>
+        <div class="hrow2"><span class="ini" style="background:#8a3c1c">EB</span><div style="flex:1"><div class="nm" style="font-size:12.5px">Eli Brooks</div><div class="pos">CB</div></div></div>
+        <div class="hrow2"><span class="ini" style="background:#1f2a63">SO</span><div style="flex:1"><div class="nm" style="font-size:12.5px">Sam O'Connor</div><div class="pos">LB</div></div></div>
+        <div class="hrow2"><span class="ini" style="background:#28565e">LF</span><div style="flex:1"><div class="nm" style="font-size:12.5px">Leo Faata</div><div class="pos">DM</div></div><span class="tagV">VC</span></div>
+        <div class="hrow2"><span class="ini" style="background:#5b3a86">RS</span><div style="flex:1"><div class="nm" style="font-size:12.5px">Ravi Singh</div><div class="pos">CM</div></div></div>
+        <div class="hrow2"><span class="ini" style="background:#8d2b4a">NC</span><div style="flex:1"><div class="nm" style="font-size:12.5px">Noah Clarke</div><div class="pos">CAM</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="frame" style="left:560px;top:60px">
+  <p class="flabel"><b>2</b>Role filters + outlined cards</p>
+  <p class="fnote">Keeps the card feel but swaps grey fills for the hard navy outline, and adds a filter row (All · Coaches · Players) so a coach can jump to the group they need. Leadership cards invert to navy so they stay top of the list.</p>
+  <div class="screen">
+    <div class="hd">
+      <div class="dots"></div><div class="glow"></div><div class="rule"></div>
+      <div class="in">
+        <div class="sb"><span>9:41</span><span class="bars"><i style="height:5px"></i><i style="height:8px"></i><i style="height:11px"></i><i style="height:13px;opacity:.4"></i></span></div>
+        <div class="hrow"><div class="back"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M15 18l-6-6 6-6"/></svg></div><div class="htitle">Team Management</div><div class="chip">Edit</div></div>
+        <p class="hsub">Kingsford United · 16 Members</p>
+      </div>
+    </div>
+    <div class="body">
+      <div class="pillrow"><b class="on">All 18</b><b>Coaches 2</b><b>Players 16</b></div>
+      <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a3adc2" stroke-width="2.4"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5"/></svg><span>Search members…</span></div>
+      <div class="stack">
+        <div class="mcard lead"><span class="av" style="background:#4353e0">DR</span><div style="flex:1"><div class="nm">Daniel Reeve</div><div class="pos">Head Coach</div></div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9db4ff" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></div>
+        <div class="mcard"><span class="av" style="background:#8d2b4a">JP</span><div style="flex:1"><div class="nm">Jordan Pierce</div><div class="pos">GK · Captain</div></div><span class="tagC">C</span></div>
+        <div class="mcard"><span class="av" style="background:#28565e">LF</span><div style="flex:1"><div class="nm">Leo Faata</div><div class="pos">DM · Vice</div></div><span class="tagV">VC</span></div>
+        <div class="mcard"><span class="av" style="background:#7a3a1e">MW</span><div style="flex:1"><div class="nm">Marcus Webb</div><div class="pos">RB</div></div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c3ccdd" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></div>
+        <div class="mcard"><span class="av" style="background:#2f6b5e">TW</span><div style="flex:1"><div class="nm">Tane Wiremu</div><div class="pos">CB</div></div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c3ccdd" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></div>
+        <div class="mcard"><span class="av" style="background:#8a3c1c">EB</span><div style="flex:1"><div class="nm">Eli Brooks</div><div class="pos">CB</div></div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c3ccdd" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></div>
+        <div class="mcard"><span class="av" style="background:#1f2a63">SO</span><div style="flex:1"><div class="nm">Sam O'Connor</div><div class="pos">LB</div></div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c3ccdd" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="frame" style="left:1060px;top:60px">
+  <p class="flabel"><b>3</b>Squad grid</p>
+  <p class="fnote">A three-up grid of member tiles — the whole squad visible at a glance, like a team wall. Coach and captain tiles invert to navy with a C/VC mark; tapping a tile opens the member. Best when browsing faces, weakest for long positional detail.</p>
+  <div class="screen">
+    <div class="hd">
+      <div class="dots"></div><div class="glow"></div><div class="rule"></div>
+      <div class="in">
+        <div class="sb"><span>9:41</span><span class="bars"><i style="height:5px"></i><i style="height:8px"></i><i style="height:11px"></i><i style="height:13px;opacity:.4"></i></span></div>
+        <div class="hrow"><div class="back"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M15 18l-6-6 6-6"/></svg></div><div class="htitle">Team Management</div><div class="chip">Edit</div></div>
+        <p class="hsub">Kingsford United · 16 Members</p>
+      </div>
+    </div>
+    <div class="body">
+      <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a3adc2" stroke-width="2.4"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5"/></svg><span>Search members…</span></div>
+      <div class="secbar"><span class="secttl">Staff</span><span class="secn">2</span><span class="secline"></span></div>
+      <div class="g3">
+        <div class="tile dark"><span class="av" style="background:#4353e0">DR</span><div class="n">Daniel Reeve</div><div class="p">Head Coach</div></div>
+        <div class="tile"><span class="av" style="background:#5b3a86">AM</span><div class="n">Ana Muller</div><div class="p">Manager</div></div>
+      </div>
+      <div class="secbar"><span class="secttl">Players</span><span class="secn">16</span><span class="secline"></span><span class="txtbtn">A–Z</span></div>
+      <div class="g3">
+        <div class="tile dark"><span class="tagC bg">C</span><span class="av" style="background:#8d2b4a">JP</span><div class="n">Jordan Pierce</div><div class="p">GK</div></div>
+        <div class="tile"><span class="av" style="background:#7a3a1e">MW</span><div class="n">Marcus Webb</div><div class="p">RB</div></div>
+        <div class="tile"><span class="av" style="background:#2f6b5e">TW</span><div class="n">Tane Wiremu</div><div class="p">CB</div></div>
+        <div class="tile"><span class="av" style="background:#8a3c1c">EB</span><div class="n">Eli Brooks</div><div class="p">CB</div></div>
+        <div class="tile"><span class="av" style="background:#1f2a63">SO</span><div class="n">Sam O'Connor</div><div class="p">LB</div></div>
+        <div class="tile"><span class="tagV bg">VC</span><span class="av" style="background:#28565e">LF</span><div class="n">Leo Faata</div><div class="p">DM</div></div>
+        <div class="tile"><span class="av" style="background:#5b3a86">RS</span><div class="n">Ravi Singh</div><div class="p">CM</div></div>
+        <div class="tile"><span class="av" style="background:#8d2b4a">NC</span><div class="n">Noah Clarke</div><div class="p">CAM</div></div>
+        <div class="tile"><span class="av" style="background:#1f4f7a">KN</span><div class="n">Kai Nakamura</div><div class="p">RW</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

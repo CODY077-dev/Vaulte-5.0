@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="design_doc_mode" content="canvas">
+<title>Lineups — Published / Drafts / Saved</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#0a004f;--electric:#2f6bff;--ink:#0f172a;--muted:#64748b;--faint:#94a3b8;--line:#e8edf4;--lilac:#eef1ff}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Geist',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink)}
+a{color:var(--navy)}a:hover{color:var(--electric)}
+.frame{position:absolute;width:430px}
+.flabel{font-size:13px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.14em;color:#475569;margin:0 0 5px 4px}
+.flabel b{color:var(--electric);margin-right:8px}
+.fnote{font-size:11.5px;font-weight:600;color:#64748b;margin:0 0 14px 4px;line-height:1.5;max-width:392px}
+.screen{width:390px;min-height:640px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 14px 40px rgba(15,23,42,.16);display:flex;flex-direction:column}
+.hd{position:relative;background:var(--navy);padding:0 16px 16px;overflow:hidden;flex:none}
+.hd .dots{position:absolute;inset:0;background-image:radial-gradient(var(--electric) 1.7px,transparent 1.8px);background-size:11px 11px;-webkit-mask-image:radial-gradient(140% 130% at 92% 4%,#000 0%,transparent 52%);mask-image:radial-gradient(140% 130% at 92% 4%,#000 0%,transparent 52%);opacity:.5}
+.hd .glow{position:absolute;top:-60px;right:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(47,107,255,.55),transparent 68%)}
+.hd .rule{position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--electric);clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%)}
+.hd .in{position:relative;z-index:2}
+.sb{display:flex;align-items:center;justify-content:space-between;padding:12px 2px 10px;color:#fff;font-size:12px;font-weight:800}
+.bars{display:flex;gap:3px;align-items:flex-end}
+.bars i{display:block;width:3px;background:#fff;border-radius:1px}
+.hrow{display:flex;align-items:center;gap:12px}
+.back{width:38px;height:38px;border-radius:99px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex:none}
+.htitle{flex:1;font-size:22px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.01em;color:#fff;line-height:1}
+.chip{height:32px;padding:0 12px;border-radius:99px;display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:#fff;background:rgba(255,255,255,.14);flex:none}
+.body{flex:1;padding:16px 16px 84px;display:flex;flex-direction:column;gap:16px;position:relative}
+.secbar{display:flex;align-items:center;gap:10px}
+.secttl{font-size:13px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.04em;color:var(--navy);white-space:nowrap}
+.count{min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--navy);color:#fff;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.secline{flex:1;height:2px;background:linear-gradient(90deg,rgba(47,107,255,.3),var(--electric))}
+.txtbtn{font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;color:var(--electric);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.rt{flex:1;min-width:0}
+.rn{font-size:15px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+.rm{display:flex;gap:10px;margin-top:5px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.11em;color:var(--muted)}
+.rm s{text-decoration:none}
+.dot{display:inline-block;width:4px;height:4px;border-radius:99px;background:var(--electric);vertical-align:2px;margin-right:5px}
+.rows{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0}
+.row+.row{border-top:1px solid var(--line)}
+.rail{position:relative;padding-left:18px}
+.rail:before{content:'';position:absolute;left:0;top:13px;bottom:13px;width:4px;border-radius:99px;background:var(--electric)}
+.rail.draft:before{background:#cbd5e1}
+.rail.tpl:before{background:var(--navy)}
+.fab{position:absolute;left:16px;right:16px;bottom:18px;height:52px;border-radius:99px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;box-shadow:0 14px 30px -12px rgba(10,0,79,.7)}
+.usechip{height:26px;padding:0 10px;border-radius:99px;border:1.5px solid var(--navy);color:var(--navy);font-size:8.5px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;display:flex;align-items:center;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tile{border:1.5px solid var(--navy);border-radius:20px;padding:13px;min-height:124px;display:flex;flex-direction:column;justify-content:space-between}
+.tile .num{font-size:28px;font-weight:900;font-style:italic;color:var(--navy);line-height:1}
+.tile .lb{font-size:8.5px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;color:var(--faint);margin-top:2px}
+.tile .nm{font-size:12.5px;font-weight:900;color:var(--ink);line-height:1.25;letter-spacing:-.01em}
+.tile .sub{font-size:8.5px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-top:4px}
+.tile.dark{background:var(--navy);border-color:var(--navy)}
+.tile.dark .num,.tile.dark .nm{color:#fff}
+.tile.dark .lb{color:#7d92e8}
+.tile.dark .sub{color:#9db4ff}
+.tile.ghost{border-style:dashed;border-color:#c3ccdd}
+.tile.ghost .num{color:#8b96ab}
+.tile.new{border-style:dashed;border-color:#c3ccdd;align-items:center;justify-content:center;gap:8px;color:var(--electric);min-height:124px}
+.tile.new p{font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.16em}
+.tabs{display:flex;border:1.5px solid var(--navy);border-radius:14px;overflow:hidden}
+.tabs b{flex:1;text-align:center;padding:10px 0 9px;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--navy);display:flex;align-items:center;justify-content:center;gap:5px}
+.tabs b+b{border-left:1.5px solid var(--navy)}
+.tabs b.on{background:var(--navy);color:#fff}
+.tabs b u{text-decoration:none;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:rgba(10,0,79,.09);font-size:9px;display:flex;align-items:center;justify-content:center}
+.tabs b.on u{background:var(--electric);color:#fff}
+.live{display:inline-flex;align-items:center;gap:5px;font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;color:var(--electric)}
+.live s{text-decoration:none;width:5px;height:5px;border-radius:99px;background:var(--electric)}
+svg{display:block}
+</style>
+</head>
+<body>
+
+<!-- A -->
+<div class="frame" style="left:60px;top:60px">
+  <p class="flabel"><b>A</b>Three stacked sections · list</p>
+  <p class="fnote">Option 2's railed rows, split by three section bars with counts. Rail weight carries the state: electric for published, grey for drafts, navy for templates. Templates get a Use chip so reusing one is a single tap, and New stays docked at the thumb.</p>
+  <div class="screen">
+    <div class="hd">
+      <div class="dots"></div><div class="glow"></div><div class="rule"></div>
+      <div class="in">
+        <div class="sb"><span>9:41</span><span class="bars"><i style="height:5px"></i><i style="height:8px"></i><i style="height:11px"></i><i style="height:13px;opacity:.4"></i></span></div>
+        <div class="hrow"><div class="back"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M15 18l-6-6 6-6"/></svg></div><div class="htitle">Lineups</div><div class="chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>Edit</div></div>
+      </div>
+    </div>
+    <div class="body">
+      <div>
+        <div class="secbar"><span class="secttl">Published</span><span class="count">2</span><span class="secline"></span></div>
+        <div class="rows" style="margin-top:4px">
+          <div class="row rail"><div class="rt"><div class="rn">Vs Northshore · Sat</div><div class="rm"><s>18 Named</s><s><span class="dot"></span>2 Squads</s><s>Match</s></div></div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></div>
+          <div class="row rail"><div class="rt"><div class="rn">Small-Sided Groups</div><div class="rm"><s>14 Named</s><s><span class="dot"></span>3 Squads</s><s>Training</s></div></div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></div>
+        </div>
+      </div>
+      <div>
+        <div class="secbar"><span class="secttl">Drafts</span><span class="count">1</span><span class="secline"></span></div>
+        <div class="rows" style="margin-top:4px">
+          <div class="row rail draft"><div class="rt"><div class="rn">Cup Squad</div><div class="rm"><s>11 Named</s><s>Not Published</s></div></div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></div>
+        </div>
+      </div>
+      <div>
+        <div class="secbar"><span class="secttl">Saved</span><span class="count">2</span><span class="secline"></span><span class="txtbtn">Templates</span></div>
+        <div class="rows" style="margin-top:4px">
+          <div class="row rail tpl"><div class="rt"><div class="rn">Standard XI</div><div class="rm"><s>Used 6×</s><s><span class="dot"></span>4-3-3</s></div></div><span class="usechip">Use</span></div>
+          <div class="row rail tpl"><div class="rt"><div class="rn">Training Pods</div><div class="rm"><s>Used 3×</s><s><span class="dot"></span>3 Squads</s></div></div><span class="usechip">Use</span></div>
+        </div>
+      </div>
+      <div class="fab"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8"><path d="M12 5v14M5 12h14"/></svg>New Lineup</div>
+    </div>
+  </div>
+</div>
+
+<!-- B -->
+<div class="frame" style="left:560px;top:60px">
+  <p class="flabel"><b>B</b>Three stacked sections · tiles</p>
+  <p class="fnote">Option 3's tiles grouped under the same three headings. Published are solid navy, drafts dashed and grey-numbered, templates outlined with a use count. Scanning is visual — you read state from the tile's weight before reading a word.</p>
+  <div class="screen">
+    <div class="hd">
+      <div class="dots"></div><div class="glow"></div><div class="rule"></div>
+      <div class="in">
+        <div class="sb"><span>9:41</span><span class="bars"><i style="height:5px"></i><i style="height:8px"></i><i style="height:11px"></i><i style="height:13px;opacity:.4"></i></span></div>
+        <div class="hrow"><div class="back"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M15 18l-6-6 6-6"/></svg></div><div class="htitle">Lineups</div><div class="chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>Edit</div></div>
+      </div>
+    </div>
+    <div class="body" style="padding-bottom:20px">
+      <div>
+        <div class="secbar"><span class="secttl">Published</span><span class="count">2</span><span class="secline"></span></div>
+        <div class="grid" style="margin-top:10px">
+          <div class="tile dark"><div><div class="num">18</div><div class="lb">Named</div></div><div><div class="nm">Vs Northshore</div><div class="sub">Sat · Match</div></div></div>
+          <div class="tile dark"><div><div class="num">14</div><div class="lb">Named</div></div><div><div class="nm">Small-Sided Groups</div><div class="sub">Tue · Training</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="secbar"><span class="secttl">Drafts</span><span class="count">1</span><span class="secline"></span></div>
+        <div class="grid" style="margin-top:10px">
+          <div class="tile ghost"><div><div class="num">11</div><div class="lb">Named</div></div><div><div class="nm">Cup Squad</div><div class="sub">Not Published</div></div></div>
+          <div class="tile new"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#2f6bff" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg><p>New Lineup</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="secbar"><span class="secttl">Saved</span><span class="count">2</span><span class="secline"></span><span class="txtbtn">Templates</span></div>
+        <div class="grid" style="margin-top:10px">
+          <div class="tile"><div><div class="num">11</div><div class="lb">Named · 4-3-3</div></div><div><div class="nm">Standard XI</div><div class="sub">Used 6×</div></div></div>
+          <div class="tile"><div><div class="num">15</div><div class="lb">Named · 3 Squads</div></div><div><div class="nm">Training Pods</div><div class="sub">Used 3×</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C -->
+<div class="frame" style="left:1060px;top:60px">
+  <p class="flabel"><b>C</b>Boxy tab selector</p>
+  <p class="fnote">Same three groups as tabs, matching the boxy selector already used on Home. One group fills the screen at a time — tiles for Published, so the live one reads loudest — with counts on each tab and New docked below.</p>
+  <div class="screen">
+    <div class="hd">
+      <div class="dots"></div><div class="glow"></div><div class="rule"></div>
+      <div class="in">
+        <div class="sb"><span>9:41</span><span class="bars"><i style="height:5px"></i><i style="height:8px"></i><i style="height:11px"></i><i style="height:13px;opacity:.4"></i></span></div>
+        <div class="hrow"><div class="back"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M15 18l-6-6 6-6"/></svg></div><div class="htitle">Lineups</div><div class="chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>Edit</div></div>
+      </div>
+    </div>
+    <div class="body">
+      <div class="tabs"><b class="on">Published<u>2</u></b><b>Drafts<u>1</u></b><b>Saved<u>2</u></b></div>
+      <div class="grid">
+        <div class="tile dark"><div><div class="live"><s></s>Live</div><div class="num" style="margin-top:6px">18</div><div class="lb">Named</div></div><div><div class="nm">Vs Northshore</div><div class="sub">Sat · Match</div></div></div>
+        <div class="tile dark"><div><div class="live"><s></s>Live</div><div class="num" style="margin-top:6px">14</div><div class="lb">Named</div></div><div><div class="nm">Small-Sided Groups</div><div class="sub">Tue · Training</div></div></div>
+      </div>
+      <div class="rows">
+        <div class="row rail" style="padding-top:2px"><div class="rt"><div class="rn" style="font-size:13.5px">Vs Riverside · Sat 20</div><div class="rm"><s>11 Named</s><s><span class="dot"></span>1 Squad</s><s>Match</s></div></div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></div>
+      </div>
+      <div class="fab"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8"><path d="M12 5v14M5 12h14"/></svg>New Lineup</div>
+    </div>
+  </div>
+</div>
+
+<!-- C selector variants -->
+<div class="frame" style="left:1560px;top:60px">
+  <p class="flabel"><b>C</b>Selector variants</p>
+  <p class="fnote">Four takes on the Published / Drafts / Saved switch. Each shown at its real width inside the 16px content gutter.</p>
+  <div style="display:flex;flex-direction:column;gap:22px">
+
+    <div>
+      <p class="vlab">1 · Underline tabs</p>
+      <p class="vnote">No box at all. Labels on a hairline with an angled electric underline on the active one — the same underline language as the section bars.</p>
+      <div class="vwrap">
+        <div class="ut">
+          <b class="on">Published<u>2</u><span class="ul"></span></b>
+          <b>Drafts<u>1</u></b>
+          <b>Saved<u>2</u></b>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="vlab">2 · Navy strip</p>
+      <p class="vnote">Full navy bar like the bottom nav: inactive labels in periwinkle, active in white with an electric underline. Reads as a mode switch, not a form control.</p>
+      <div class="vwrap">
+        <div class="ns">
+          <b class="on">Published<u>2</u></b>
+          <b>Drafts<u>1</u></b>
+          <b>Saved<u>2</u></b>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="vlab">3 · Skewed pills</p>
+      <p class="vnote">Three separate speed-skewed lozenges. Active fills navy; counts ride inside. Sportiest option and the easiest to add a fourth group to later.</p>
+      <div class="vwrap">
+        <div class="sp">
+          <b class="on"><i>Published<u>2</u></i></b>
+          <b><i>Drafts<u>1</u></i></b>
+          <b><i>Saved<u>2</u></i></b>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="vlab">4 · Stat switch</p>
+      <p class="vnote">Counts lead as big italic numerals with the label beneath — the switch doubles as a stat strip. Active segment carries the navy fill and electric baseline.</p>
+      <div class="vwrap">
+        <div class="ss">
+          <b class="on"><i>2</i>Published</b>
+          <b><i>1</i>Drafts</b>
+          <b><i>2</i>Saved</b>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+.vlab{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;color:var(--navy);margin:0 0 4px 2px}
+.vnote{font-size:11px;font-weight:600;color:#64748b;line-height:1.5;margin:0 0 10px 2px;max-width:380px}
+.vwrap{width:390px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 10px 26px rgba(15,23,42,.1)}
+/* 1 underline tabs */
+.ut{display:flex;gap:20px;border-bottom:1.5px solid var(--line)}
+.ut b{position:relative;display:flex;align-items:center;gap:6px;padding:0 0 10px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:var(--faint)}
+.ut b.on{color:var(--navy)}
+.ut b u{text-decoration:none;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#eef1f6;color:var(--muted);font-size:9px;display:flex;align-items:center;justify-content:center}
+.ut b.on u{background:var(--electric);color:#fff}
+.ut .ul{position:absolute;left:0;right:0;bottom:-1.5px;height:3px;background:var(--electric);clip-path:polygon(0 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+/* 2 navy strip */
+.ns{display:flex;background:var(--navy);border-radius:14px;overflow:hidden}
+.ns b{flex:1;position:relative;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 0 13px;font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:rgba(157,180,255,.9)}
+.ns b.on{color:#fff}
+.ns b.on:after{content:'';position:absolute;left:8px;right:8px;bottom:0;height:3px;background:var(--electric);border-radius:3px 3px 0 0}
+.ns b u{text-decoration:none;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:rgba(255,255,255,.13);font-size:9px;display:flex;align-items:center;justify-content:center}
+.ns b.on u{background:var(--electric);color:#fff}
+/* 3 skewed pills */
+.sp{display:flex;gap:8px}
+.sp b{transform:skewX(-11deg);border:1.5px solid var(--navy);border-radius:9px;padding:9px 12px;display:flex;align-items:center}
+.sp b i{transform:skewX(11deg);display:flex;align-items:center;gap:6px;font-style:normal;font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--navy)}
+.sp b.on{background:var(--navy)}
+.sp b.on i{color:#fff}
+.sp b u{text-decoration:none;min-width:15px;height:15px;padding:0 4px;border-radius:99px;background:rgba(10,0,79,.09);color:var(--navy);font-size:9px;display:flex;align-items:center;justify-content:center}
+.sp b.on u{background:var(--electric);color:#fff}
+/* 4 stat switch */
+.ss{display:flex;border:1.5px solid var(--navy);border-radius:16px;overflow:hidden}
+.ss b{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 0 12px;font-size:8.5px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.ss b+b{border-left:1.5px solid var(--navy)}
+.ss b i{font-style:italic;font-size:20px;font-weight:900;line-height:1;color:var(--navy)}
+.ss b.on{background:var(--navy);color:#9db4ff}
+.ss b.on i{color:#fff}
+.ss b.on:after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--electric)}
+</style>
+
+</body>
+</html>

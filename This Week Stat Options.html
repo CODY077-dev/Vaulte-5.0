@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="design_doc_mode" content="canvas" />
+<title>Vaulte — This Week Stat Redesigns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#0a004f;--navy2:#1a1145;--electric:#2f6bff;--lime:#d6f24f;--ink:#0f172a;--muted:#64748b;--faint:#94a3b8;--line:#eef1f6;--go:#16a34a;--out:#e11d48}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Geist',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--electric)}a:hover{color:var(--navy)}
+svg{display:block}
+.cap{position:absolute;width:345px}
+.cap i{display:inline-block;font-style:normal;font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--navy);padding:4px 8px;border-radius:20px;margin-bottom:8px}
+.cap b{display:block;font-size:14px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.03em;color:var(--navy)}
+.cap span{display:block;font-size:11.5px;font-weight:500;line-height:1.5;color:var(--muted);margin-top:5px;text-wrap:pretty}
+.holder{position:absolute;width:345px;padding:14px;background:#f1f5f9;border-radius:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 15px}
+.hd{font-size:11px;font-weight:900;font-style:italic;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)}
+.hdrow{display:flex;align-items:baseline;justify-content:space-between}
+.hdrow .of{font-size:9px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+
+/* 1 — segmented bar */
+.seg{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-top:13px;gap:2px}
+.seg i{display:block;height:100%}
+.leg{display:flex;gap:16px;margin-top:12px}
+.leg div{display:flex;align-items:center;gap:7px}
+.leg em{width:8px;height:8px;border-radius:3px;display:block}
+.leg b{font-size:15px;font-weight:900;font-style:italic;color:var(--navy);line-height:1}
+.leg span{font-size:8.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+
+/* 2 — inline numerals, hairline dividers */
+.inl{display:flex;margin-top:12px}
+.inl div{flex:1;padding-left:13px;border-left:1px solid #edf1f7}
+.inl div:first-child{padding-left:0;border-left:0}
+.inl b{display:block;font-size:27px;font-weight:900;font-style:italic;line-height:.95;letter-spacing:-.03em}
+.inl span{display:block;font-size:8.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:6px}
+
+/* 3 — skewed sporty tiles */
+.skw{display:flex;gap:9px;margin-top:13px}
+.skw div{flex:1;position:relative;transform:skewX(-8deg);border-radius:9px;padding:11px 0 12px;text-align:center;overflow:hidden}
+.skw div>*{transform:skewX(8deg)}
+.skw b{display:block;font-size:22px;font-weight:900;font-style:italic;line-height:1}
+.skw span{display:block;font-size:8px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;margin-top:5px}
+.skw em{position:absolute;left:0;right:0;bottom:0;height:3px;display:block}
+
+/* 4 — lead number + micro bar */
+.lead{display:flex;align-items:flex-end;gap:11px;margin-top:12px}
+.lead .n{font-size:42px;font-weight:900;font-style:italic;color:var(--navy);line-height:.85;letter-spacing:-.035em}
+.lead .t{font-size:11px;font-weight:700;color:var(--muted);line-height:1.35;padding-bottom:3px}
+.lead .t b{color:var(--navy);font-weight:900}
+.mb{display:flex;height:7px;border-radius:4px;overflow:hidden;margin-top:14px;background:#edf1f7}
+.mb i{display:block;height:100%}
+.mlab{display:flex;justify-content:space-between;margin-top:9px}
+.mlab span{font-size:8.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+
+/* 5 — navy band */
+.band{position:relative;overflow:hidden;border-radius:20px;background:var(--navy);padding:15px 16px}
+.band .dots{position:absolute;inset:0;background-image:radial-gradient(var(--electric) 1.5px,transparent 1.6px);background-size:12px 12px;-webkit-mask-image:radial-gradient(120% 150% at 96% 20%,#000 0%,transparent 58%);mask-image:radial-gradient(120% 150% at 96% 20%,#000 0%,transparent 58%);opacity:.45}
+.band .h{position:relative;font-size:11px;font-weight:900;font-style:italic;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.band .r{position:relative;display:flex;align-items:flex-end;gap:0;margin-top:14px}
+.band .r div{flex:1;border-left:1px solid rgba(255,255,255,.16);padding-left:12px}
+.band .r div:first-child{border-left:0;padding-left:0}
+.band b{display:block;font-size:26px;font-weight:900;font-style:italic;line-height:.95;letter-spacing:-.03em}
+.band span{display:block;font-size:8px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:6px}
+
+/* 6 — donut + stack */
+.dn{display:flex;align-items:center;gap:16px;margin-top:12px}
+.dn .st{flex:1;display:flex;flex-direction:column;gap:8px}
+.dn .st div{display:flex;align-items:center;gap:9px}
+.dn .st em{width:7px;height:20px;border-radius:2px;transform:skewX(-12deg);display:block}
+.dn .st b{font-size:16px;font-weight:900;font-style:italic;color:var(--navy);line-height:1;min-width:22px}
+.dn .st span{font-size:8.5px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
+.dn .ctr{position:relative;width:92px;height:92px;flex-shrink:0}
+.dn .ctr .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dn .ctr .mid b{font-size:21px;font-weight:900;font-style:italic;color:var(--navy);line-height:1;letter-spacing:-.02em}
+.dn .ctr .mid span{font-size:7.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:3px}
+</style>
+</head>
+<body>
+
+<!-- CURRENT -->
+<div class="cap" style="left:60px;top:40px;"><i>Current</i><b>Three tinted boxes</b><span>Equal weight on all three numbers, so nothing leads. The tints read as buttons and the label sits far from the data.</span></div>
+<div class="holder" style="left:60px;top:150px;">
+  <div class="card">
+    <div class="hd">This week</div>
+    <div style="display:flex;gap:8px;margin-top:11px">
+      <div style="flex:1;background:#ecfdf5;border-radius:12px;padding:9px 0;text-align:center"><b style="display:block;font-size:19px;font-weight:900;color:var(--go);line-height:1">14</b><span style="display:block;font-size:7.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--go);margin-top:5px">Going</span></div>
+      <div style="flex:1;background:#fff1f2;border-radius:12px;padding:9px 0;text-align:center"><b style="display:block;font-size:19px;font-weight:900;color:var(--out);line-height:1">2</b><span style="display:block;font-size:7.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--out);margin-top:5px">Out</span></div>
+      <div style="flex:1;background:#f1f5f9;border-radius:12px;padding:9px 0;text-align:center"><b style="display:block;font-size:19px;font-weight:900;color:var(--muted);line-height:1">2</b><span style="display:block;font-size:7.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:5px">TBD</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 1 -->
+<div class="cap" style="left:475px;top:40px;"><i>Option 1</i><b>Segmented bar</b><span>The split becomes one bar you read in a glance; numbers move to a legend underneath. Shows proportion, not just counts.</span></div>
+<div class="holder" style="left:475px;top:150px;">
+  <div class="card">
+    <div class="hdrow"><span class="hd">This week</span><span class="of">18 invited</span></div>
+    <div class="seg" style="background:#edf1f7">
+      <i style="width:78%;background:var(--go)"></i><i style="width:11%;background:var(--out)"></i><i style="width:11%;background:#cbd5e1"></i>
+    </div>
+    <div class="leg">
+      <div><em style="background:var(--go)"></em><div><b>14</b><span style="margin-top:4px">Going</span></div></div>
+      <div><em style="background:var(--out)"></em><div><b>2</b><span style="margin-top:4px">Out</span></div></div>
+      <div><em style="background:#cbd5e1"></em><div><b>2</b><span style="margin-top:4px">TBD</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="cap" style="left:890px;top:40px;"><i>Option 2</i><b>Inline numerals</b><span>Boxes deleted entirely — hairline dividers and colour carry the meaning. Quietest, and the numbers get much bigger.</span></div>
+<div class="holder" style="left:890px;top:150px;">
+  <div class="card">
+    <div class="hdrow"><span class="hd">This week</span><span class="of">Of 18</span></div>
+    <div class="inl">
+      <div><b style="color:var(--go)">14</b><span>Going</span></div>
+      <div><b style="color:var(--out)">2</b><span>Out</span></div>
+      <div><b style="color:#94a3b8">2</b><span>TBD</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="cap" style="left:60px;top:400px;"><i>Option 3</i><b>Skewed speed tiles</b><span>Keeps three tiles but skews them and adds the electric baseline from your section bars — on-brand, sportier, same footprint.</span></div>
+<div class="holder" style="left:60px;top:510px;">
+  <div class="card">
+    <div class="hd">This week</div>
+    <div class="skw">
+      <div style="background:#ecfdf5"><b style="color:var(--go)">14</b><span style="color:var(--go)">Going</span><em style="background:var(--go)"></em></div>
+      <div style="background:#fff1f2"><b style="color:var(--out)">2</b><span style="color:var(--out)">Out</span><em style="background:var(--out)"></em></div>
+      <div style="background:#f1f5f9"><b style="color:var(--muted)">2</b><span style="color:var(--muted)">TBD</span><em style="background:#cbd5e1"></em></div>
+    </div>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="cap" style="left:475px;top:400px;"><i>Option 4</i><b>Lead number + micro bar</b><span>Commits to one headline — how many are in — and demotes out/TBD to a footnote. Best if the coach only needs one answer.</span></div>
+<div class="holder" style="left:475px;top:510px;">
+  <div class="card">
+    <div class="hd">This week</div>
+    <div class="lead">
+      <span class="n">14</span>
+      <span class="t">going of <b>18</b><br/>2 out · 2 yet to reply</span>
+    </div>
+    <div class="mb"><i style="width:78%;background:var(--go)"></i><i style="width:11%;background:var(--out)"></i></div>
+    <div class="mlab"><span style="color:var(--go)">78% confirmed</span><span style="color:var(--electric)">Send reminder</span></div>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="cap" style="left:890px;top:400px;"><i>Option 5</i><b>Navy halftone band</b><span>Turns the stat into a masthead element using the header's dot texture. Strong anchor, but it competes with the day card above it.</span></div>
+<div class="holder" style="left:890px;top:510px;">
+  <div class="band">
+    <div class="dots"></div>
+    <div class="h">This week</div>
+    <div class="r">
+      <div><b style="color:var(--lime)">14</b><span>Going</span></div>
+      <div><b style="color:#fff">2</b><span>Out</span></div>
+      <div><b style="color:rgba(255,255,255,.65)">2</b><span>TBD</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="cap" style="left:475px;top:760px;"><i>Option 6</i><b>Donut + stacked legend</b><span>Merges this pane with the attendance ring beside it, so the two panes become one wider card and the row stops feeling cramped.</span></div>
+<div class="holder" style="left:475px;top:870px;">
+  <div class="card">
+    <div class="hdrow"><span class="hd">This week</span><span class="of">2 teams</span></div>
+    <div class="dn">
+      <div class="ctr">
+        <svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" fill="none" stroke="#edf1f7" stroke-width="9"/><circle cx="46" cy="46" r="38" fill="none" stroke="var(--go)" stroke-width="9" stroke-linecap="round" stroke-dasharray="186 239" transform="rotate(-90 46 46)"/><circle cx="46" cy="46" r="38" fill="none" stroke="var(--out)" stroke-width="9" stroke-linecap="round" stroke-dasharray="24 239" transform="rotate(196 46 46)"/></svg>
+        <div class="mid"><b>78%</b><span>Confirmed</span></div>
+      </div>
+      <div class="st">
+        <div><em style="background:var(--go)"></em><b>14</b><span>Going</span></div>
+        <div><em style="background:var(--out)"></em><b>2</b><span>Out</span></div>
+        <div><em style="background:#cbd5e1"></em><b>2</b><span>TBD</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FIT TEST -->
+<div class="cap" style="left:60px;top:1130px;width:760px"><i>Fit test</i><b>At real pane widths</b><span>Coach home is a 3-up row (Broadcast · This Week · Add Event) so the pane is only 115px wide; player home is 2-up at 176px. Same component has to survive both.</span></div>
+<div class="holder" style="left:60px;top:1250px;width:760px">
+  <div style="display:flex;gap:26px">
+    <div>
+      <div style="font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:9px">Coach · 115px</div>
+      <div style="display:flex;gap:10px">
+        <div style="width:115px" class="card ft"><div class="hd" style="font-size:8.5px">This week</div><div style="display:flex;align-items:baseline;gap:4px;margin-top:9px"><span style="font-size:26px;font-weight:900;font-style:italic;color:var(--navy);line-height:.85;letter-spacing:-.03em">14</span><span style="font-size:9px;font-weight:800;color:var(--faint)">/18 in</span></div><div class="mb" style="margin-top:10px;height:6px"><i style="width:78%;background:var(--go)"></i><i style="width:11%;background:var(--out)"></i></div><div style="font-size:7.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:7px">2 out · 2 tbd</div></div>
+        <div style="width:115px" class="card"><div class="hd" style="font-size:8.5px">This week</div><div class="seg" style="margin-top:10px;height:8px;background:#edf1f7"><i style="width:78%;background:var(--go)"></i><i style="width:11%;background:var(--out)"></i><i style="width:11%;background:#cbd5e1"></i></div><div style="display:flex;justify-content:space-between;margin-top:9px"><span style="font-size:13px;font-weight:900;font-style:italic;color:var(--go)">14</span><span style="font-size:13px;font-weight:900;font-style:italic;color:var(--out)">2</span><span style="font-size:13px;font-weight:900;font-style:italic;color:#94a3b8">2</span></div></div>
+        <div style="width:115px" class="card"><div class="hd" style="font-size:8.5px">This week</div><div class="skw" style="margin-top:10px;gap:5px"><div style="background:#ecfdf5"><b style="color:var(--go);font-size:15px">14</b><span style="color:var(--go);font-size:6px">Going</span><em style="background:var(--go)"></em></div><div style="background:#fff1f2"><b style="color:var(--out);font-size:15px">2</b><span style="color:var(--out);font-size:6px">Out</span><em style="background:var(--out)"></em></div><div style="background:#f1f5f9"><b style="color:var(--muted);font-size:15px">2</b><span style="color:var(--muted);font-size:6px">TBD</span><em style="background:#cbd5e1"></em></div></div></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:8px"><span style="width:115px;font-size:8px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);text-align:center">Opt 4</span><span style="width:115px;font-size:8px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);text-align:center">Opt 1</span><span style="width:115px;font-size:8px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);text-align:center">Opt 3</span></div>
+    </div>
+    <div>
+      <div style="font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:9px">Player · 176px</div>
+      <div style="display:flex;gap:10px">
+        <div style="width:176px" class="card"><div class="hd" style="font-size:9px">This week</div><div style="display:flex;align-items:baseline;gap:6px;margin-top:10px"><span style="font-size:32px;font-weight:900;font-style:italic;color:var(--navy);line-height:.85;letter-spacing:-.03em">14</span><span style="font-size:10px;font-weight:800;color:var(--faint)">going of 18</span></div><div class="mb" style="margin-top:11px"><i style="width:78%;background:var(--go)"></i><i style="width:11%;background:var(--out)"></i></div><div style="font-size:8px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:8px">2 out · 2 yet to reply</div></div>
+        <div style="width:176px" class="card"><div class="hd" style="font-size:9px">This week</div><div class="seg" style="margin-top:11px;height:9px;background:#edf1f7"><i style="width:78%;background:var(--go)"></i><i style="width:11%;background:var(--out)"></i><i style="width:11%;background:#cbd5e1"></i></div><div class="leg" style="margin-top:10px;gap:11px"><div><em style="background:var(--go)"></em><div><b style="font-size:14px">14</b><span style="font-size:7.5px;margin-top:3px">Going</span></div></div><div><em style="background:var(--out)"></em><div><b style="font-size:14px">2</b><span style="font-size:7.5px;margin-top:3px">Out</span></div></div><div><em style="background:#cbd5e1"></em><div><b style="font-size:14px">2</b><span style="font-size:7.5px;margin-top:3px">TBD</span></div></div></div></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:8px"><span style="width:176px;font-size:8px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);text-align:center">Opt 4</span><span style="width:176px;font-size:8px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);text-align:center">Opt 1</span></div>
+    </div>
+  </div>
+</div>
+
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a004f"/><rect x="22" y="42" width="34" height="12" rx="6" fill="#16a34a"/><rect x="58" y="42" width="10" height="12" rx="5" fill="#e11d48"/><rect x="70" y="42" width="8" height="12" rx="4" fill="#cbd5e1"/></svg>
+</template>
+</body>
+</html>

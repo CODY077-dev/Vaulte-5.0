@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="design_doc_mode" content="canvas">
+<title>Lineup Detail — 3 Layouts</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#0a004f;--electric:#2f6bff;--ink:#0f172a;--muted:#64748b;--faint:#94a3b8;--line:#e8edf4;--lilac:#eef1ff;--go:#22c55e;--out:#ef4444;--tbd:#f59e0b}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Geist',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink)}
+a{color:var(--navy)}a:hover{color:var(--electric)}
+.frame{position:absolute;width:430px}
+.flabel{font-size:13px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.14em;color:#475569;margin:0 0 5px 4px}
+.flabel b{color:var(--electric);margin-right:8px}
+.fnote{font-size:11.5px;font-weight:600;color:#64748b;margin:0 0 14px 4px;line-height:1.5;max-width:392px}
+.screen{width:390px;height:800px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 14px 40px rgba(15,23,42,.16);display:flex;flex-direction:column}
+.hd{position:relative;background:var(--navy);padding:0 16px 16px;overflow:hidden;flex:none}
+.hd .dots{position:absolute;inset:0;background-image:radial-gradient(var(--electric) 1.7px,transparent 1.8px);background-size:11px 11px;-webkit-mask-image:radial-gradient(140% 130% at 92% 4%,#000 0%,transparent 52%);mask-image:radial-gradient(140% 130% at 92% 4%,#000 0%,transparent 52%);opacity:.5}
+.hd .glow{position:absolute;top:-60px;right:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(47,107,255,.55),transparent 68%)}
+.hd .rule{position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--electric);clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%)}
+.hd .in{position:relative;z-index:2}
+.sb{display:flex;align-items:center;justify-content:space-between;padding:12px 2px 10px;color:#fff;font-size:12px;font-weight:800}
+.bars{display:flex;gap:3px;align-items:flex-end}
+.bars i{display:block;width:3px;background:#fff;border-radius:1px}
+.hrow{display:flex;align-items:center;gap:12px}
+.back{width:38px;height:38px;border-radius:99px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex:none}
+.chip{height:32px;padding:0 12px;border-radius:99px;display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:#fff;background:rgba(255,255,255,.14);flex:none}
+.htitle{flex:1;font-size:21px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.01em;color:#fff;line-height:1}
+.hsub{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.16em;color:#9db4ff;margin-top:8px}
+.body{flex:1;padding:14px 16px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.secbar{flex:none;display:flex;align-items:center;gap:9px}
+.secttl{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);white-space:nowrap}
+.secn{font-size:9px;font-weight:900;color:var(--faint);letter-spacing:.12em}
+.secline{flex:1;height:1.5px;background:var(--line)}
+.txtbtn{font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;color:var(--electric);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.st{width:8px;height:8px;border-radius:99px;flex:none}
+.st.go{background:var(--go)}.st.out{background:var(--out)}.st.tbd{background:var(--tbd)}
+.nm{font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;color:var(--ink);line-height:1.1}
+.pos{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;color:#8b96ab;margin-top:2px}
+svg{display:block}
+/* A — masthead absorbs hero, availability strip, tight rows */
+.avail{flex:none;display:flex;gap:0;border-radius:14px;overflow:hidden;border:1.5px solid var(--navy)}
+.avail div{flex:1;padding:9px 0 10px;text-align:center}
+.avail div+div{border-left:1.5px solid var(--navy)}
+.avail b{display:block;font-size:19px;font-weight:900;font-style:italic;color:var(--navy);line-height:1}
+.avail span{display:block;font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);margin-top:3px}
+.tightrow{display:flex;align-items:center;gap:12px;padding:10px 2px}
+.tightrow+.tightrow{border-top:1px solid var(--line)}
+.numsm{width:26px;font-size:14px;font-weight:900;font-style:italic;color:var(--electric);text-align:center;flex:none}
+.pilltabs{flex:none;display:flex;gap:7px}
+.pilltabs b{padding:7px 12px;border-radius:9px;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--navy);border:1.5px solid var(--navy)}
+.pilltabs b.on{background:var(--navy);color:#fff}
+/* B — two-column cards */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pc{position:relative;border:1.5px solid var(--navy);border-radius:15px;padding:10px 11px 10px 14px;overflow:hidden}
+.pc i{position:absolute;left:0;top:0;bottom:0;width:5px}
+.pc i.go{background:var(--go)}.pc i.out{background:var(--out)}.pc i.tbd{background:var(--tbd)}
+.pc u{text-decoration:none;font-size:16px;font-weight:900;font-style:italic;color:var(--navy);display:block;line-height:1}
+.pc .nm{font-size:11px;margin-top:6px}
+.utabs{display:flex;gap:18px;border-bottom:1.5px solid var(--line)}
+.utabs b{position:relative;display:flex;align-items:center;gap:6px;padding-bottom:9px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:var(--faint)}
+.utabs b.on{color:var(--navy)}
+.utabs b u{text-decoration:none;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#eef1f6;color:var(--muted);font-size:9px;display:flex;align-items:center;justify-content:center}
+.utabs b.on u{background:var(--electric);color:#fff}
+.utabs .ul{position:absolute;left:0;right:0;bottom:-1.5px;height:3px;background:var(--electric);clip-path:polygon(0 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+/* C — big numeral column */
+.bigrow{display:flex;align-items:center;gap:14px;padding:11px 0}
+.bigrow+.bigrow{border-top:1px solid var(--line)}
+.bignum{width:34px;flex:none;font-size:26px;font-weight:900;font-style:italic;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--navy);text-align:center}
+.bigrow.out .bignum{-webkit-text-stroke:1.5px #cbd5e1}
+.slabel{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.18em;flex:none}
+.slabel.go{color:var(--go)}.slabel.out{color:var(--out)}.slabel.tbd{color:var(--tbd)}
+.notebox{border-left:4px solid var(--electric);padding:2px 0 2px 12px;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.5}
+.bar{display:flex;height:7px;border-radius:99px;overflow:hidden;background:var(--line)}
+.bar s{text-decoration:none}
+.blegend{display:flex;gap:14px;margin-top:8px;font-size:8.5px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.blegend span{display:flex;align-items:center;gap:5px}
+.foot{display:flex;gap:10px;padding:12px 16px 18px;border-top:1.5px solid var(--line);background:#fff;flex:none}
+.foot .save{height:48px;padding:0 22px;border-radius:15px;border:1.5px solid var(--navy);color:var(--navy);display:flex;align-items:center;justify-content:center;gap:8px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.16em}
+.foot .pub{flex:1;height:48px;border-radius:15px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;box-shadow:0 14px 30px -14px rgba(10,0,79,.7)}
+</style>
+</head>
+<body>
+
+<!-- A -->
+<div class="frame" style="left:60px;top:60px">
+  <p class="flabel"><b>1</b>Masthead absorbs the hero</p>
+  <p class="fnote">The duplicate title card is gone — the navy header carries the name, date and status, and the space it frees goes to an availability strip. Squads become pill tabs, players a tight numbered list on hairlines, so a full XI fits without scrolling.</p>
+  <div class="screen">
+    <div class="hd">
+      <div class="dots"></div><div class="glow"></div><div class="rule"></div>
+      <div class="in">
+        <div class="sb"><span>9:41</span><span class="bars"><i style="height:5px"></i><i style="height:8px"></i><i style="height:11px"></i><i style="height:13px;opacity:.4"></i></span></div>
+        <div class="hrow">
+          <div class="back"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M15 18l-6-6 6-6"/></svg></div>
+          <div class="htitle">Standard XI</div>
+          <div class="chip">Rename</div>
+        </div>
+        <p class="hsub">Tuesday 19 May · Template · Used 6×</p>
+      </div>
+    </div>
+    <div class="body">
+      <div class="avail">
+        <div><b>9</b><span>Going</span></div>
+        <div><b>1</b><span>Out</span></div>
+        <div><b>1</b><span>TBD</span></div>
+      </div>
+      <div class="pilltabs"><b class="on">Starting XI · 11</b><b>Reserves · 7</b></div>
+      <div class="secbar"><span class="secttl">Starting XI</span><span class="secn">11/11</span><span class="secline"></span><span class="txtbtn">Edit</span></div>
+      <div>
+        <div class="tightrow"><span class="numsm">1</span><div style="flex:1"><div class="nm">Jordan Pierce</div><div class="pos">GK</div></div><span class="st go"></span></div>
+        <div class="tightrow"><span class="numsm">2</span><div style="flex:1"><div class="nm">Marcus Webb</div><div class="pos">RB</div></div><span class="st go"></span></div>
+        <div class="tightrow"><span class="numsm">3</span><div style="flex:1"><div class="nm">Tane Wiremu</div><div class="pos">CB</div></div><span class="st go"></span></div>
+        <div class="tightrow"><span class="numsm">4</span><div style="flex:1"><div class="nm">Eli Brooks</div><div class="pos">CB</div></div><span class="st out"></span></div>
+        <div class="tightrow"><span class="numsm">5</span><div style="flex:1"><div class="nm">Sam O'Connor</div><div class="pos">LB</div></div><span class="st go"></span></div>
+        <div class="tightrow"><span class="numsm">6</span><div style="flex:1"><div class="nm">Leo Faata</div><div class="pos">DM</div></div><span class="st go"></span></div>
+        <div class="tightrow"><span class="numsm">7</span><div style="flex:1"><div class="nm">Ravi Singh</div><div class="pos">CM</div></div><span class="st tbd"></span></div>
+        <div class="tightrow"><span class="numsm">8</span><div style="flex:1"><div class="nm">Noah Clarke</div><div class="pos">CM</div></div><span class="st go"></span></div>
+        <div class="tightrow"><span class="numsm">9</span><div style="flex:1"><div class="nm">Tom Ellery</div><div class="pos">RW</div></div><span class="st go"></span></div>
+        <div class="tightrow"><span class="numsm">10</span><div style="flex:1"><div class="nm">Ari Vaega</div><div class="pos">ST</div></div><span class="st go"></span></div>
+      </div>
+    </div>
+      <div class="foot">
+        <div class="save"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0a004f" stroke-width="2.8"><path d="M20 6L9 17l-5-5"/></svg>Save</div>
+        <div class="pub"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M3 11l18-8-8 18-2-8z"/></svg>Publish Lineup</div>
+      </div>
+  </div>
+</div>
+
+<!-- B -->
+<div class="frame" style="left:560px;top:60px">
+  <p class="flabel"><b>2</b>Two-up roster cards</p>
+  <p class="fnote">Squads become underline tabs; players sit two per row as compact outlined cards with the shirt number leading and availability as a coloured left edge. Halves the vertical run of an XI and reads like a team sheet rather than a settings list.</p>
+  <div class="screen">
+    <div class="hd">
+      <div class="dots"></div><div class="glow"></div><div class="rule"></div>
+      <div class="in">
+        <div class="sb"><span>9:41</span><span class="bars"><i style="height:5px"></i><i style="height:8px"></i><i style="height:11px"></i><i style="height:13px;opacity:.4"></i></span></div>
+        <div class="hrow">
+          <div class="back"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M15 18l-6-6 6-6"/></svg></div>
+          <div class="htitle">Standard XI</div>
+          <div class="chip">Rename</div>
+        </div>
+        <p class="hsub">Tuesday 19 May · 18 Named</p>
+      </div>
+    </div>
+    <div class="body">
+      <div>
+        <div class="bar"><s style="flex:9;background:var(--go)"></s><s style="flex:1;background:var(--out)"></s><s style="flex:1;background:var(--tbd)"></s></div>
+        <div class="blegend"><span><i class="st go" style="display:block"></i>9 Going</span><span><i class="st out" style="display:block"></i>1 Out</span><span><i class="st tbd" style="display:block"></i>1 TBD</span></div>
+      </div>
+      <div class="utabs"><b class="on">Starting XI<u>11</u><span class="ul"></span></b><b>Reserves<u>7</u></b></div>
+      <div class="g2">
+        <div class="pc"><i class="go"></i><u>1</u><div class="nm">Jordan Pierce</div><div class="pos">GK</div></div>
+        <div class="pc"><i class="go"></i><u>2</u><div class="nm">Marcus Webb</div><div class="pos">RB</div></div>
+        <div class="pc"><i class="go"></i><u>3</u><div class="nm">Tane Wiremu</div><div class="pos">CB</div></div>
+        <div class="pc"><i class="out"></i><u>4</u><div class="nm">Eli Brooks</div><div class="pos">CB</div></div>
+        <div class="pc"><i class="go"></i><u>5</u><div class="nm">Sam O'Connor</div><div class="pos">LB</div></div>
+        <div class="pc"><i class="go"></i><u>6</u><div class="nm">Leo Faata</div><div class="pos">DM</div></div>
+        <div class="pc"><i class="tbd"></i><u>7</u><div class="nm">Ravi Singh</div><div class="pos">CM</div></div>
+        <div class="pc"><i class="go"></i><u>8</u><div class="nm">Noah Clarke</div><div class="pos">CM</div></div>
+        <div class="pc"><i class="go"></i><u>9</u><div class="nm">Tom Ellery</div><div class="pos">RW</div></div>
+        <div class="pc"><i class="go"></i><u>10</u><div class="nm">Ari Vaega</div><div class="pos">ST</div></div>
+        <div class="pc"><i class="go"></i><u>11</u><div class="nm">Dan Mercer</div><div class="pos">LW</div></div>
+        <div class="pc" style="border-style:dashed;border-color:#c3ccdd;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--electric)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2f6bff" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg><span style="font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.14em">Add</span></div>
+      </div>
+    </div>
+      <div class="foot">
+        <div class="save"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0a004f" stroke-width="2.8"><path d="M20 6L9 17l-5-5"/></svg>Save</div>
+        <div class="pub"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M3 11l18-8-8 18-2-8z"/></svg>Publish Lineup</div>
+      </div>
+  </div>
+</div>
+
+<!-- C -->
+<div class="frame" style="left:1060px;top:60px">
+  <p class="flabel"><b>3</b>Team-sheet column</p>
+  <p class="fnote">No cards at all. Outlined shirt numerals run down the left like a printed team sheet, availability is spelled out in words instead of dots, and notes sit on an electric rail under the header. Quietest and fastest to scan aloud on the sideline.</p>
+  <div class="screen">
+    <div class="hd">
+      <div class="dots"></div><div class="glow"></div><div class="rule"></div>
+      <div class="in">
+        <div class="sb"><span>9:41</span><span class="bars"><i style="height:5px"></i><i style="height:8px"></i><i style="height:11px"></i><i style="height:13px;opacity:.4"></i></span></div>
+        <div class="hrow">
+          <div class="back"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M15 18l-6-6 6-6"/></svg></div>
+          <div class="htitle">Standard XI</div>
+          <div class="chip">Rename</div>
+        </div>
+        <p class="hsub">Tuesday 19 May · 9 Going · 1 Out · 1 TBD</p>
+      </div>
+    </div>
+    <div class="body">
+      <p class="notebox">Meet 45 min before kick-off. Warm-up in thirds, Ravi confirming by Friday.</p>
+      <div class="secbar"><span class="secttl">Starting XI</span><span class="secn">11/11</span><span class="secline"></span><span class="txtbtn">Edit</span></div>
+      <div>
+        <div class="bigrow"><span class="bignum">1</span><div style="flex:1"><div class="nm">Jordan Pierce</div><div class="pos">GK</div></div><span class="slabel go">Going</span></div>
+        <div class="bigrow"><span class="bignum">2</span><div style="flex:1"><div class="nm">Marcus Webb</div><div class="pos">RB</div></div><span class="slabel go">Going</span></div>
+        <div class="bigrow"><span class="bignum">3</span><div style="flex:1"><div class="nm">Tane Wiremu</div><div class="pos">CB</div></div><span class="slabel go">Going</span></div>
+        <div class="bigrow out"><span class="bignum">4</span><div style="flex:1"><div class="nm" style="color:#8b96ab">Eli Brooks</div><div class="pos">CB</div></div><span class="slabel out">Out</span></div>
+        <div class="bigrow"><span class="bignum">5</span><div style="flex:1"><div class="nm">Sam O'Connor</div><div class="pos">LB</div></div><span class="slabel go">Going</span></div>
+        <div class="bigrow"><span class="bignum">6</span><div style="flex:1"><div class="nm">Leo Faata</div><div class="pos">DM</div></div><span class="slabel go">Going</span></div>
+        <div class="bigrow"><span class="bignum">7</span><div style="flex:1"><div class="nm">Ravi Singh</div><div class="pos">CM</div></div><span class="slabel tbd">TBD</span></div>
+        <div class="bigrow"><span class="bignum">8</span><div style="flex:1"><div class="nm">Noah Clarke</div><div class="pos">CM</div></div><span class="slabel go">Going</span></div>
+        <div class="bigrow"><span class="bignum">9</span><div style="flex:1"><div class="nm">Tom Ellery</div><div class="pos">RW</div></div><span class="slabel go">Going</span></div>
+        <div class="bigrow"><span class="bignum">10</span><div style="flex:1"><div class="nm">Ari Vaega</div><div class="pos">ST</div></div><span class="slabel go">Going</span></div>
+      </div>
+      <div class="secbar"><span class="secttl">Reserves</span><span class="secn">7</span><span class="secline"></span></div>
+    </div>
+      <div class="foot">
+        <div class="save"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0a004f" stroke-width="2.8"><path d="M20 6L9 17l-5-5"/></svg>Save</div>
+        <div class="pub"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M3 11l18-8-8 18-2-8z"/></svg>Publish Lineup</div>
+      </div>
+  </div>
+</div>
+
+</body>
+</html>
